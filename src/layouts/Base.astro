@@ -1,0 +1,40 @@
+---
+import '@fontsource/vt323';
+import '@fontsource/silkscreen';
+import '@fontsource/permanent-marker';
+import '../styles/global.css';
+import { profile } from '../data/profile.js';
+
+const { lang } = Astro.props;
+const t = profile.ui[lang];
+const title = `${profile.name} — ${profile.tagline[lang]}`;
+const site = Astro.site ?? new URL('https://h-peri.github.io');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.metaDescription} />
+    <meta name="theme-color" content="#07060f" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.metaDescription} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="fr" href={new URL('/', site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', site)} />
+    {lang === 'fr' && (
+      <script is:inline>
+        // Première visite avec un navigateur non francophone → version anglaise
+        try {
+          if (!localStorage.getItem('lang') && !(navigator.language || 'fr').toLowerCase().startsWith('fr')) {
+            location.replace('/en/');
+          }
+        } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

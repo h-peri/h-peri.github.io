@@ -1,0 +1,58 @@
+---
+import Scene from './Scene.astro';
+import Panels from './Panels.astro';
+import { profile } from '../data/profile.js';
+import { getRepos } from '../lib/github.js';
+
+const { lang } = Astro.props;
+const t = profile.ui[lang];
+const repos = await getRepos();
+const other = lang === 'fr' ? { code: 'en', href: '/en/' } : { code: 'fr', href: '/' };
+const menu = [
+  ['projects', 'paper', t.objects.prints],
+  ['about', 'shutter', t.objects.camera],
+  ['passions', 'paper', t.objects.moodboard],
+  ['skills', 'film', t.objects.film],
+  ['vinyls', 'vinyl', t.objects.vinyls],
+  ['contact', 'door', t.objects.door],
+];
+---
+<header class="topbar">
+  <h1><span class="glitch" data-text={profile.name}>{profile.name}</span> <small>// {profile.tagline[lang]}</small></h1>
+  <div class="controls">
+    <a class="chip" href={other.href} hreflang={other.code} lang={other.code} data-lang-link={other.code}>{t.switchLang}</a>
+    <button class="chip" type="button" data-sound-toggle aria-pressed="false" data-on={t.soundOn} data-off={t.soundOff}>
+      <span class="ico" aria-hidden="true"></span><span class="txt">{t.soundOff}</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="scene-wrap">
+      <Scene lang={lang} />
+      <div class="dust" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+      <div class="flash" aria-hidden="true"></div>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">{t.swipeHint}</p>
+  </div>
+
+  <nav class="quick" aria-label={t.menuTitle}>
+    <p class="hint">✦ {t.hint} ✦</p>
+    <ul>
+      {menu.map(([id, sound, label]) => (
+        <li><button type="button" data-open={id} data-sound={sound} data-vinyl={id === 'vinyls' ? 0 : undefined}>{label}</button></li>
+      ))}
+    </ul>
+  </nav>
+</main>
+
+<Panels lang={lang} repos={repos} />
+
+<footer class="foot">
+  <span>{t.footer}</span> · <a href={profile.contacts.github} target="_blank" rel="noopener">github.com/{profile.githubUser}</a> · {new Date().getFullYear()}
+</footer>
+
+<script>
+  import '../scripts/studio.js';
+</script>

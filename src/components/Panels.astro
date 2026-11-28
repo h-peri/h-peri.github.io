@@ -1,0 +1,174 @@
+---
+import { profile } from '../data/profile.js';
+import { sprite, sleeve } from '../lib/pixel.js';
+
+const { lang, repos } = Astro.props;
+const t = profile.ui[lang];
+const tr = (v) => (v && typeof v === 'object' ? v[lang] ?? v.fr ?? v.en : v);
+const fmtDate = (d) => new Date(d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const featuredNames = new Set(profile.featured.flatMap((f) => [f.title.toLowerCase(), (f.url || '').split('/').pop().toLowerCase()]).filter(Boolean));
+
+// Icônes pixel 8x8 pour les passions
+const icons = {
+  art: ['..####..', '.#....#.', '#.a..b.#', '#......#', '#.c...##', '#....#..', '.#..#...', '..##....'],
+  drawing: ['......aa', '.....a#a', '....###.', '...###..', '..###...', '.###....', 'b##.....', 'bb......'],
+  fashion: ['...##...', '..#..#..', '....#...', '...#.#..', '..#...#.', '.#.....#', '########', '........'],
+  coding: ['....a...', '..#.a#..', '.#..a.#.', '#..a...#', '.#.a..#.', '..#a.#..', '...a....', '........'],
+  reading: ['##......', '##aa....', '##aa..cc', '##aabbcc', '##aabbcc', '##aabbcc', '##aabbcc', '########'],
+  sport: ['..####..', '.#.##.#.', '#..##..#', '########', '#..##..#', '.#.##.#.', '..####..', '........'],
+};
+const iconSvg = (name, color) =>
+  `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${sprite(icons[name] ?? icons.art, { '#': color, a: '#ff3ea5', b: '#3ef2ff', c: '#f5d547' })}</svg>`;
+const sleeveSvg = (v, i) =>
+  `<svg viewBox="0 0 30 30" shape-rendering="crispEdges" aria-hidden="true">${sleeve(v, 0, 0, 30, 10 + i)}</svg>`;
+const passionColors = ['#ff3ea5', '#3ef2ff', '#f5d547', '#a35cff', '#ff8fb0', '#7dffb0'];
+---
+
+<!-- PROJETS -->
+<dialog class="panel" id="panel-projects" aria-labelledby="projects-title">
+  <div class="sheet">
+    <button class="close" data-close aria-label={t.close}>✕</button>
+    <span class="tape tl"></span><span class="tape tr"></span>
+    <h2 id="projects-title">{t.projectsTitle}</h2>
+
+    <h3>{t.featuredTitle}</h3>
+    <div class="polaroids">
+      {profile.featured.map((p, i) => (
+        <article class="polaroid" style={`--r:${[-2, 1.5, -1, 2][i % 4]}deg`}>
+          <span class="tape"></span>
+          {p.image ? <img src={p.image} alt="" loading="lazy" width="320" height="200" /> : <div class="ph"></div>}
+          <h4>{p.title}</h4>
+          {p.role && <p class="role">{tr(p.role)}</p>}
+          <p>{tr(p.description)}</p>
+          {p.tags?.length > 0 && <ul class="tags">{p.tags.map((tg) => <li>{tg}</li>)}</ul>}
+          {p.url
+            ? <a class="btn" href={p.url} target="_blank" rel="noopener">{t.seeProject} →</a>
+            : <span class="btn disabled">{t.noLinkYet}</span>}
+        </article>
+      ))}
+    </div>
+
+    <h3>{t.allReposTitle} <span class="count">{repos.length}</span></h3>
+    {repos.length === 0 ? (
+      <p class="muted">{t.reposEmpty}</p>
+    ) : (
+      <ul class="contact-sheet">
+        {repos.map((repo, i) => (
+          <li>
+            <a href={repo.url} target="_blank" rel="noopener">
+              <span class="frame-no">{String(i + 1).padStart(2, '0')}A</span>
+              <strong>{repo.name}{featuredNames.has(repo.name.toLowerCase()) && ' ★'}</strong>
+              {repo.description && <span class="desc">{repo.description}</span>}
+              <span class="meta">
+                {repo.language && <span class="lang">● {repo.language}</span>}
+                {repo.stars > 0 && <span>★ {repo.stars}</span>}
+                <span>{t.updated} {fmtDate(repo.pushedAt)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</dialog>
+
+<!-- À PROPOS -->
+<dialog class="panel" id="panel-about" aria-labelledby="about-title">
+  <div class="sheet">
+    <button class="close" data-close aria-label={t.close}>✕</button>
+    <span class="tape tl"></span>
+    <h2 id="about-title">{t.aboutTitle}</h2>
+    <div class="about">
+      <figure class="viewfinder">
+        <img src={`https://avatars.githubusercontent.com/${profile.githubUser}?size=240`} alt={profile.name} width="160" height="160" />
+        <span class="rec">● REC</span>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </figure>
+      <div>
+        <p class="name">{profile.name}</p>
+        <p class="tagline">{tr(profile.tagline)}</p>
+        {tr(profile.about).map((para) => <p>{para}</p>)}
+        <a class="btn" href={profile.contacts.github} target="_blank" rel="noopener">GitHub →</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- PASSIONS -->
+<dialog class="panel" id="panel-passions" aria-labelledby="passions-title">
+  <div class="sheet cork">
+    <button class="close" data-close aria-label={t.close}>✕</button>
+    <h2 id="passions-title">{t.passionsTitle}</h2>
+    <ul class="pins">
+      {profile.passions.map((p, i) => (
+        <li style={`--r:${[-4, 3, -2, 5, -3, 2][i % 6]}deg`}>
+          <span class="pin" style={`background:${passionColors[i % passionColors.length]}`}></span>
+          <span class="icon" set:html={iconSvg(p.icon, '#1a1426')} />
+          <span>{tr(p)}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</dialog>
+
+<!-- COMPÉTENCES -->
+<dialog class="panel" id="panel-skills" aria-labelledby="skills-title">
+  <div class="sheet">
+    <button class="close" data-close aria-label={t.close}>✕</button>
+    <span class="tape tr"></span>
+    <h2 id="skills-title">{t.skillsTitle}</h2>
+    {profile.skills.map((group) => (
+      <section class="skill-group">
+        <h3>{tr(group.title)}</h3>
+        <ul class="rolls">
+          {group.items.map((item) => (
+            <li><span class="can"></span><span class="label">{tr(item)}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</dialog>
+
+<!-- CONTACT -->
+<dialog class="panel" id="panel-contact" aria-labelledby="contact-title">
+  <div class="sheet red">
+    <button class="close" data-close aria-label={t.close}>✕</button>
+    <span class="tape tl"></span>
+    <h2 id="contact-title">{t.contactTitle}</h2>
+    <p>{t.contactIntro}</p>
+    <ul class="links">
+      <li><a href={profile.contacts.github} target="_blank" rel="noopener"><b>GitHub</b> github.com/{profile.githubUser}</a></li>
+      {profile.contacts.linkedin && <li><a href={profile.contacts.linkedin} target="_blank" rel="noopener"><b>LinkedIn</b> {profile.name}</a></li>}
+      {profile.contacts.email && <li><a href={`mailto:${profile.contacts.email}`}><b>Email</b> {profile.contacts.email}</a></li>}
+    </ul>
+  </div>
+</dialog>
+
+<!-- VINYLES -->
+<dialog class="panel" id="panel-vinyls" aria-labelledby="vinyls-title">
+  <div class="sheet">
+    <button class="close" data-close aria-label={t.close}>✕</button>
+    <span class="tape tr"></span>
+    <h2 id="vinyls-title">{t.vinylsTitle}</h2>
+    {profile.vinyls.map((v, i) => (
+      <article class="record" data-vinyl-item={i} hidden={i !== 0}>
+        <div class="deck">
+          <div class="disc"><span class="label" style={`background:${v.colors?.[1] ?? '#ff3ea5'}`}></span></div>
+          <div class="cover" set:html={sleeveSvg(v, i)} />
+        </div>
+        <div>
+          <p class="album">{v.album}</p>
+          <p class="artist">{v.artist}</p>
+          {v.note && <p>{tr(v.note)}</p>}
+          {v.spotify && <a class="btn spotify" href={v.spotify} target="_blank" rel="noopener">▶ {t.listen}</a>}
+        </div>
+      </article>
+    ))}
+    <div class="crate" role="tablist">
+      {profile.vinyls.map((v, i) => (
+        <button role="tab" data-pick={i} aria-selected={i === 0 ? 'true' : 'false'} aria-label={`${v.album} — ${v.artist}`} set:html={sleeveSvg(v, i)} />
+      ))}
+    </div>
+  </div>
+</dialog>

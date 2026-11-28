@@ -1,0 +1,209 @@
+// =====================================================================
+//  📸  TOUS LES TEXTES DU SITE SONT ICI
+//  Modifie ce fichier pour changer ce qui s'affiche, sans toucher au code.
+//  Chaque texte existe en deux langues : { fr: '...', en: '...' }.
+//  Après une modification : sauvegarde, puis git add / commit / push.
+// =====================================================================
+
+export const profile = {
+  // Ton pseudo GitHub : les dépôts publics sont lus automatiquement.
+  githubUser: 'h-peri',
+
+  // Dépôts à NE PAS afficher dans la liste automatique (ex. le site lui-même).
+  hiddenRepos: ['h-peri.github.io'],
+
+  name: 'Peri',
+
+  tagline: {
+    fr: 'Étudiante en intelligence artificielle · France',
+    en: 'Artificial intelligence student · France',
+  },
+
+  // --- À propos (s'ouvre en cliquant sur l'appareil photo) ---------------
+  about: {
+    fr: [
+      "Salut, moi c'est Peri ! Je suis étudiante en intelligence artificielle en France.",
+      "J'aime quand la technique rencontre la créativité : coder des modèles le jour, dessiner et imaginer des tenues le soir.",
+    ],
+    en: [
+      "Hi, I'm Peri! I'm an artificial intelligence student based in France.",
+      'I love it when tech meets creativity: training models by day, drawing and dreaming up outfits by night.',
+    ],
+  },
+
+  // --- Passions (s'ouvrent avec le moodboard épinglé au mur) -------------
+  // icon possibles : art, drawing, fashion, coding, reading, sport
+  passions: [
+    { icon: 'art', fr: 'Art', en: 'Art' },
+    { icon: 'drawing', fr: 'Dessin', en: 'Drawing' },
+    { icon: 'fashion', fr: 'Mode', en: 'Fashion' },
+    { icon: 'coding', fr: 'Code', en: 'Coding' },
+    { icon: 'reading', fr: 'Lecture', en: 'Reading' },
+    { icon: 'sport', fr: 'Sport', en: 'Sports' },
+  ],
+
+  // --- Compétences (s'ouvrent avec la boîte de pellicules) ---------------
+  skills: [
+    {
+      title: { fr: 'Code', en: 'Code' },
+      items: ['Python', 'Java', 'HTML'],
+    },
+    {
+      title: { fr: 'IA & data', en: 'AI & data' },
+      items: [
+        { fr: 'Machine learning', en: 'Machine learning' },
+        { fr: 'Mathématiques', en: 'Mathematics' },
+        { fr: 'Prompting', en: 'Prompting' },
+        { fr: "Outils d'IA", en: 'AI tools' },
+      ],
+    },
+    {
+      title: { fr: 'Langues', en: 'Languages' },
+      items: [
+        { fr: 'Français', en: 'French' },
+        { fr: 'Anglais', en: 'English' },
+        { fr: 'Arabe', en: 'Arabic' },
+      ],
+    },
+  ],
+
+  // --- Projets vedettes (les tirages accrochés au fil) -------------------
+  // image : un fichier dans le dossier public/images (png, jpg ou svg)
+  // url   : le lien du projet. Laisse '' s'il n'y a pas encore de lien.
+  // role  : optionnel, ex. "Collaboratrice"
+  featured: [
+    {
+      title: 'AniMe Display',
+      description: {
+        fr: "Une appli Linux pour afficher une image ou un GIF sur l'écran LED AniMe Matrix au dos des PC portables ASUS, avec un aperçu en LED avant l'envoi.",
+        en: 'A Linux app that shows a picture or GIF on the AniMe Matrix LED display on the back of ASUS laptops, with an LED preview before sending.',
+      },
+      image: '/images/anime-app.svg',
+      url: 'https://github.com/h-peri/anime-display',
+      tags: ['Python', 'GTK 4'],
+    },
+    {
+      title: 'Brainomiet',
+      description: {
+        fr: 'Projet réalisé en équipe. (À compléter : décris le projet et ta contribution.)',
+        en: 'A team project. (To do: describe the project and your contribution.)',
+      },
+      role: { fr: 'Collaboratrice', en: 'Collaborator' },
+      image: '/images/brainomiet.svg',
+      url: '',
+      tags: [],
+    },
+  ],
+
+  // --- Vinyles (l'étagère à gauche) --------------------------------------
+  // colors : 3 couleurs pour la pochette stylisée [fond, motif, détail]
+  // motif  : 'circle', 'stripes', 'wave' ou 'diamond'
+  // spotify : lien vers l'album (clic droit sur l'album dans Spotify → Partager → Copier le lien)
+  vinyls: [
+    {
+      album: 'Nostalgia',
+      motif: 'circle',
+      artist: 'Chase Atlantic',
+      colors: ['#2a0a12', '#d1284f', '#ffb3c7'],
+      spotify: 'https://open.spotify.com/search/Nostalgia%20Chase%20Atlantic',
+    },
+    {
+      album: 'Wiped Out!',
+      motif: 'stripes',
+      artist: 'The Neighbourhood',
+      colors: ['#111111', '#e8e8e8', '#7a7a7a'],
+      spotify: 'https://open.spotify.com/search/Wiped%20Out%20The%20Neighbourhood',
+    },
+    {
+      album: 'AM',
+      motif: 'wave',
+      artist: 'Arctic Monkeys',
+      colors: ['#050505', '#f4f4f4', '#3a3a3a'],
+      spotify: 'https://open.spotify.com/search/AM%20Arctic%20Monkeys',
+    },
+    {
+      album: 'Diamond Eyes',
+      motif: 'diamond',
+      artist: 'Deftones',
+      colors: ['#cfe3ee', '#1c2a3a', '#ffffff'],
+      spotify: 'https://open.spotify.com/search/Diamond%20Eyes%20Deftones',
+    },
+  ],
+
+  // --- Contacts (la porte de la chambre noire) ---------------------------
+  contacts: {
+    email: 'hanna.peri@aivancity.education',
+    linkedin: 'https://www.linkedin.com/in/peri-hanna-1b2b32372/',
+    github: 'https://github.com/h-peri',
+  },
+
+  // --- Textes de l'interface ---------------------------------------------
+  ui: {
+    fr: {
+      metaDescription: 'Portfolio de Peri, étudiante en intelligence artificielle.',
+      hint: 'Clique sur les objets du studio',
+      swipeHint: '← glisse pour explorer →',
+      menuTitle: 'Accès rapide',
+      soundOn: 'Son : activé',
+      soundOff: 'Son : coupé',
+      close: 'Fermer',
+      switchLang: 'English',
+      objects: {
+        prints: 'Projets',
+        camera: 'À propos',
+        film: 'Compétences',
+        moodboard: 'Passions',
+        door: 'Contact',
+        vinyls: 'Vinyles',
+      },
+      projectsTitle: 'Tirages développés',
+      featuredTitle: 'Projets vedettes',
+      allReposTitle: 'Tous mes dépôts GitHub',
+      reposEmpty: 'Les dépôts apparaîtront ici automatiquement.',
+      noLinkYet: 'Lien bientôt',
+      seeProject: 'Voir le projet',
+      updated: 'mis à jour le',
+      aboutTitle: 'Portrait',
+      passionsTitle: 'Moodboard',
+      skillsTitle: 'Pellicules',
+      contactTitle: 'Chambre noire',
+      contactIntro: 'La lumière rouge est allumée, mais tu peux frapper :',
+      vinylsTitle: 'Sur la platine',
+      listen: 'Écouter sur Spotify',
+      footer: 'Développé en chambre noire avec Astro',
+    },
+    en: {
+      metaDescription: 'Portfolio of Peri, artificial intelligence student.',
+      hint: 'Click the objects in the studio',
+      swipeHint: '← swipe to explore →',
+      menuTitle: 'Quick access',
+      soundOn: 'Sound: on',
+      soundOff: 'Sound: off',
+      close: 'Close',
+      switchLang: 'Français',
+      objects: {
+        prints: 'Projects',
+        camera: 'About',
+        film: 'Skills',
+        moodboard: 'Passions',
+        door: 'Contact',
+        vinyls: 'Vinyls',
+      },
+      projectsTitle: 'Developed prints',
+      featuredTitle: 'Featured projects',
+      allReposTitle: 'All my GitHub repos',
+      reposEmpty: 'Repositories will show up here automatically.',
+      noLinkYet: 'Link coming soon',
+      seeProject: 'See project',
+      updated: 'updated',
+      aboutTitle: 'Portrait',
+      passionsTitle: 'Moodboard',
+      skillsTitle: 'Film rolls',
+      contactTitle: 'Darkroom',
+      contactIntro: "The red light is on, but feel free to knock:",
+      vinylsTitle: 'On the turntable',
+      listen: 'Listen on Spotify',
+      footer: 'Developed in the darkroom with Astro',
+    },
+  },
+};

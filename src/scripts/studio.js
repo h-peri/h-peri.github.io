@@ -1,0 +1,86 @@
+import { play, setSound } from './sound.js';
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+// ---------- Ouvrir / fermer les panneaux ----------
+let lastTrigger = null;
+
+function selectVinyl(index) {
+  const panel = document.getElementById('panel-vinyls');
+  panel.querySelectorAll('[data-vinyl-item]').forEach((el) => {
+    el.hidden = el.dataset.vinylItem !== String(index);
+    el.classList.remove('spin-in');
+    if (!el.hidden) requestAnimationFrame(() => el.classList.add('spin-in'));
+  });
+  panel.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pick === String(index))));
+}
+
+function openPanel(trigger) {
+  const name = trigger.dataset.open;
+  const dialog = document.getElementById(`panel-${name}`);
+  if (!dialog) return;
+  lastTrigger = trigger;
+  play(trigger.dataset.sound);
+  if (name === 'vinyls') selectVinyl(trigger.dataset.vinyl ?? 0);
+  if ('flash' in trigger.dataset) {
+    const flash = document.querySelector('.flash');
+    flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+  }
+  dialog.showModal();
+  dialog.querySelector('.sheet').scrollTop = 0;
+}
+
+document.querySelectorAll('[data-open]').forEach((el) => {
+  el.addEventListener('click', () => openPanel(el));
+  el.addEventListener('keydown', (e) => {
+    if (el.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPanel(el); }
+  });
+});
+
+document.querySelectorAll('dialog.panel').forEach((dialog) => {
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
+  });
+  dialog.addEventListener('close', () => { play('blip'); lastTrigger?.focus({ preventScroll: true }); });
+});
+
+document.querySelectorAll('[data-pick]').forEach((b) =>
+  b.addEventListener('click', () => { play('vinyl'); selectVinyl(b.dataset.pick); }),
+);
+
+// ---------- Son ----------
+const soundBtn = document.querySelector('[data-sound-toggle]');
+let soundOn = store.get('sound') === 'on';
+const renderSound = () => {
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.querySelector('.txt').textContent = soundOn ? soundBtn.dataset.on : soundBtn.dataset.off;
+};
+renderSound();
+soundBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  store.set('sound', soundOn ? 'on' : 'off');
+  setSound(soundOn);
+  renderSound();
+  if (soundOn) play('blip');
+});
+// Les navigateurs exigent un geste avant de jouer du son : on reprend au premier clic.
+if (soundOn) {
+  const resume = (e) => { if (!e.target.closest('[data-sound-toggle]')) setSound(true); };
+  window.addEventListener('pointerdown', resume, { once: true });
+}
+
+// ---------- Langue ----------
+document.querySelectorAll('[data-lang-link]').forEach((a) =>
+  a.addEventListener('click', () => store.set('lang', a.dataset.langLink)),
+);
+
+// ---------- Mobile : centrer la scène ----------
+const wrap = document.querySelector('.scene-wrap');
+if (wrap && wrap.scrollWidth > wrap.clientWidth) {
+  wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2;
+  // on attend un peu : le centrage ci-dessus déclenche lui aussi un événement scroll
+  setTimeout(() => wrap.addEventListener('scroll', () => wrap.classList.add('scrolled'), { once: true }), 400);
+}

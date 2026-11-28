@@ -153,6 +153,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
 @media (hover: none) { .tag { opacity: .9; } }
 .spark { animation: blink 1.4s steps(2) infinite; pointer-events: none; }
 .sleeve:hover { transform: translateY(-2px); }
+.book:hover, .book:focus-visible { transform: translateY(-3px); }
 
 .flicker { animation: flicker 6s infinite; }
 .flicker-slow { animation: flicker 9s infinite 1s; }
@@ -437,6 +438,15 @@ dialog.panel[open] { animation: drop .28s cubic-bezier(.2, 1.4, .4, 1); }
 .crate button { width: 64px; padding: 0; border: 2px solid #000; cursor: pointer; background: none; box-shadow: 3px 3px 0 #000; }
 .crate button[aria-selected='true'] { outline: 2px solid var(--pink); outline-offset: 2px; transform: translateY(-4px); }
 @media (max-width: 560px) { .record { grid-template-columns: 1fr; } .deck { max-width: 300px; } }
+
+/* Livres */
+.books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px; }
+.books li { transform: rotate(var(--r)); transition: transform .15s; }
+.books li:hover, .books li.picked { transform: rotate(0) translateY(-4px); }
+.books img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: 2px solid #000; box-shadow: 5px 5px 0 #000; }
+.books li.picked img { outline: 2px solid var(--pink); outline-offset: 3px; }
+.book-title { font-family: var(--marker); color: var(--pink); font-size: 1.05rem; line-height: 1.2; margin: 12px 0 2px; }
+.book-author { font-family: var(--pixel); color: var(--cyan); font-size: .75rem; margin: 0; }
 
 /* Moins d'animations si l'utilisateur le demande */
 @media (prefers-reduced-motion: reduce) {

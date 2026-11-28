@@ -25,12 +25,15 @@ function openPanel(trigger) {
   lastTrigger = trigger;
   play(trigger.dataset.sound);
   if (name === 'vinyls') selectVinyl(trigger.dataset.vinyl ?? 0);
+  dialog.querySelectorAll('[data-book-item]').forEach((el) =>
+    el.classList.toggle('picked', el.dataset.bookItem === trigger.dataset.book));
   if ('flash' in trigger.dataset) {
     const flash = document.querySelector('.flash');
     flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
   }
   dialog.showModal();
   dialog.querySelector('.sheet').scrollTop = 0;
+  dialog.querySelector('.picked')?.scrollIntoView({ block: 'nearest' });
 }
 
 document.querySelectorAll('[data-open]').forEach((el) => {

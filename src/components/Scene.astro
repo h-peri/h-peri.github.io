@@ -171,14 +171,18 @@ const bulb = r(302, 70, 7, 2, '#2b2840') + disc(305, 76, 3, '#ff2a3a') + r(304, 
 // ---------- Étagère à vinyles ----------
 let shelf = r(8, 60, 72, 106, '#120f22') + r(8, 60, 3, 106, '#3a2533') + r(77, 60, 3, 106, '#3a2533');
 for (const y of [60, 97, 134, 163]) shelf += r(8, y, 72, 3, '#4a3040') + r(8, y, 72, 1, '#5e3e50');
-// tranches de disques en bas
-const spineTones = ['#d1284f', '#e8e8e8', '#2b4a7a', '#f5d547', '#a35cff', '#3ef2ff', '#1a1a1a', '#ff8fb0', '#6b4a32'];
-for (let x = 12; x < 74; ) {
-  const w = 2 + Math.floor(rand() * 3);
-  const h = 19 + Math.floor(rand() * 6);
-  shelf += r(x, 163 - h, w, h, spineTones[Math.floor(rand() * spineTones.length)]) + r(x, 163 - h, 1, h, '#00000040');
-  x += w + (rand() < 0.15 ? 2 : 0);
-}
+// livres préférés en bas (tranches dessinées, cliquables)
+const bookSpines = profile.books.slice(0, 5).map((b, i) => {
+  const [bg, fg] = b.spine ?? ['#e8e8e8', '#1a1a1a'];
+  const w = [10, 12, 11, 12, 10][i], h = [22, 25, 21, 24, 23][i];
+  const x = 13 + [0, 11, 24, 36, 49][i], y = 163 - h;
+  const svg =
+    r(x, y, w, h, bg) + r(x, y, 1, h, '#00000040') + r(x + w - 1, y, 1, h, '#ffffff30') +
+    r(x + 2, y + 3, w - 4, 1, fg) + r(x + 2, y + h - 4, w - 4, 1, fg) +
+    r(x + Math.floor(w / 2) - 1, y + 6, 2, h - 12, fg + 'aa');
+  return { i, x, y, w, h, svg, label: `${b.title} — ${b.author}` };
+});
+
 // platine
 const turntable =
   r(12, 50, 52, 10, '#1a1726') + r(12, 50, 52, 1, '#2e2a40') + r(14, 58, 48, 1, '#0c0a14') +
@@ -256,6 +260,15 @@ const spark = (x, y, d = 0) =>
     <g class="hotspot sleeve" data-open="vinyls" data-vinyl={s.i} data-sound="vinyl" role="button" tabindex="0" aria-label={`${t.objects.vinyls} : ${s.label}`}>
       <rect class="hit" x={s.x} y={s.y - 2} width="30" height="32" />
       <Fragment set:html={s.svg} />
+    </g>
+  ))}
+
+  <!-- Livres préférés -->
+  {bookSpines.map((b) => (
+    <g class="hotspot book" data-open="books" data-book={b.i} data-sound="paper" role="button" tabindex="0" aria-label={`${t.objects.books} : ${b.label}`}>
+      <rect class="hit" x={b.x} y={b.y - 2} width={b.w} height={b.h + 2} />
+      <Fragment set:html={b.svg} />
+      <Fragment set:html={tag(44, 128, t.objects.books)} />
     </g>
   ))}
 

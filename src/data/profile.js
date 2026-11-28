@@ -135,6 +135,17 @@ export const profile = {
     },
   ],
 
+  // --- Livres (en bas de l'étagère à vinyles) ---------------------------
+  // cover : couverture (dans public/images/books/)
+  // spine : couleurs de la tranche dessinée dans la scène [fond, détail]
+  books: [
+    { title: "L'Étranger", author: 'Albert Camus', cover: '/images/books/etranger.jpg', spine: ['#efeae0', '#d1284f'] },
+    { title: "L'Incolore Tsukuru Tazaki et ses années de pèlerinage", author: 'Haruki Murakami', cover: '/images/books/tsukuru.jpg', spine: ['#dfe6ee', '#2b4a7a'] },
+    { title: 'The Perks of Being a Wallflower', author: 'Stephen Chbosky', cover: '/images/books/perks.jpg', spine: ['#d8e33a', '#1a1a1a'] },
+    { title: 'A Court of Thorns and Roses', author: 'Sarah J. Maas', cover: '/images/books/acotar.jpg', spine: ['#e0303c', '#f5d547'] },
+    { title: 'The Metamorphosis', author: 'Franz Kafka', cover: '/images/books/metamorphosis.jpg', spine: ['#e6dcc2', '#1a1426'] },
+  ],
+
   // --- Contacts (la porte de la chambre noire) ---------------------------
   contacts: {
     email: 'hanna.peri@aivancity.education',
@@ -160,6 +171,7 @@ export const profile = {
         moodboard: 'Passions',
         door: 'Contact',
         vinyls: 'Vinyles',
+        books: 'Livres',
       },
       projectsTitle: 'Tirages développés',
       featuredTitle: 'Projets vedettes',
@@ -174,6 +186,7 @@ export const profile = {
       contactTitle: 'Chambre noire',
       contactIntro: 'La lumière rouge est allumée, mais tu peux frapper :',
       vinylsTitle: 'Sur la platine',
+      booksTitle: 'Ma bibliothèque',
       listen: 'Écouter sur Spotify',
       footer: 'Développé en chambre noire avec Astro',
     },
@@ -193,6 +206,7 @@ export const profile = {
         moodboard: 'Passions',
         door: 'Contact',
         vinyls: 'Vinyls',
+        books: 'Books',
       },
       projectsTitle: 'Developed prints',
       featuredTitle: 'Featured projects',
@@ -207,6 +221,7 @@ export const profile = {
       contactTitle: 'Darkroom',
       contactIntro: "The red light is on, but feel free to knock:",
       vinylsTitle: 'On the turntable',
+      booksTitle: 'My bookshelf',
       listen: 'Listen on Spotify',
       footer: 'Developed in the darkroom with Astro',
     },

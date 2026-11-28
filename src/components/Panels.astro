@@ -111,6 +111,24 @@ const passionColors = ['#ff3ea5', '#3ef2ff', '#f5d547', '#a35cff', '#ff8fb0', '#
   </div>
 </dialog>
 
+<!-- LIVRES -->
+<dialog class="panel" id="panel-books" aria-labelledby="books-title">
+  <div class="sheet">
+    <button class="close" data-close aria-label={t.close}>✕</button>
+    <span class="tape tl"></span>
+    <h2 id="books-title">{t.booksTitle}</h2>
+    <ul class="books">
+      {profile.books.map((b, i) => (
+        <li data-book-item={i} style={`--r:${[-2, 1.5, -1, 2, -1.5][i % 5]}deg`}>
+          <img src={b.cover} alt="" loading="lazy" width="200" height="300" />
+          <p class="book-title">{b.title}</p>
+          <p class="book-author">{b.author}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</dialog>
+
 <!-- COMPÉTENCES -->
 <dialog class="panel" id="panel-skills" aria-labelledby="skills-title">
   <div class="sheet">

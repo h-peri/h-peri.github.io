@@ -120,6 +120,12 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
 }
 .scene { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .swipe-hint { display: none; }
+.scene-wrap:has(.scene.photo) { background: #2e2d33; box-shadow: 0 0 40px #fff3a01a, 0 0 0 6px #0d0b1a, 8px 10px 0 6px #000; }
+.scene.photo { aspect-ratio: 1219 / 1049; width: min(100%, calc(80svh * 1.162)); margin: 0 auto; }
+.scene.photo .hit { transition: fill .15s; }
+.scene.photo .hotspot:hover .hit, .scene.photo .hotspot:focus-visible .hit { fill: #fff3a01f; stroke: #fff3a0; stroke-width: 4; stroke-dasharray: 14 10; }
+.credit { text-align: right; margin: 10px 4px 0; font-size: .8rem; opacity: .75; }
+.credit a { color: inherit; }
 
 /* Mobile : la scène garde une bonne taille et on la fait glisser */
 @media (max-width: 760px) {

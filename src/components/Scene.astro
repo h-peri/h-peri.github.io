@@ -1,380 +1,49 @@
 ---
-// La chambre en pixel art, vue de face en coupe (SVG 384 x 216 pixels).
-// Ambiance cosy vert / jaune chaud : mezzanine, escalier, guirlandes, tapis en zigzag.
-// Chaque objet cliquable a data-open="nom-du-panneau".
+// La chambre : room 3D de miriammmm sur rooms.xyz (utilisée avec son accord),
+// avec des zones cliquables par-dessus qui ouvrent les panneaux.
+// Pour déplacer une zone : modifier x, y, w, h (en pixels de l'image 1219 x 1049).
 import { profile } from '../data/profile.js';
-import { r, sprite, disc, line, text, textWidth, sleeve, rng } from '../lib/pixel.js';
+import { sprite } from '../lib/pixel.js';
 
 const { lang } = Astro.props;
 const t = profile.ui[lang];
-const W = 384, H = 216;
-const rand = rng(42);
+const W = 1219, H = 1049;
 
-// ---------- Palette ----------
-const C = {
-  out: '#232129', ceil: '#3a3628',
-  wall: '#d6cf8e', wallLow: '#b3ad70', wallLine: '#c9c27f',
-  cream: '#efe8c4', creamDark: '#d9cf9e', trim: '#8a7f50',
-  wood: '#d9b97c', woodDark: '#c49e60', woodDeep: '#7a5a36', brown: '#5a3e22',
-  green: '#3f8f3a', greenDark: '#2f6e2c', greenLight: '#7cc46a', leaf: '#4fa046',
-  glass: '#eef3c6', glassLow: '#dce8ae', light: '#fff3a0', gold: '#b08a3a',
-};
-
-// Dessine une zone pixel par pixel (fusionnée par lignes) : fn(x, y) → couleur ou null
-function pattern(x0, y0, w, h, fn) {
-  let out = '';
-  for (let yy = 0; yy < h; yy++) {
-    let xx = 0;
-    while (xx < w) {
-      const c = fn(xx, yy);
-      let n = 1;
-      while (xx + n < w && fn(xx + n, yy) === c) n++;
-      if (c) out += r(x0 + xx, y0 + yy, n, 1, c);
-      xx += n;
-    }
-  }
-  return out;
-}
-const zigzag = (c1, c2, s = 3) => (xx, yy) => (Math.floor((yy + Math.abs((xx % 8) - 4)) / s) % 2 ? c1 : c2);
-
-// Fenêtre en arc
-function archWindow(x, y, w, h) {
-  const rad = Math.floor(w / 2);
-  const inside = (xx, yy, inset) => {
-    if (xx < inset || xx >= w - inset || yy < inset || yy >= h - inset) return false;
-    if (yy >= rad) return true;
-    const dx = xx + 0.5 - w / 2, dy = yy + 0.5 - rad;
-    return dx * dx + dy * dy <= (rad - inset) ** 2;
-  };
-  const mullion = (xx, yy) =>
-    xx === Math.floor(w / 2) || (yy >= rad && (xx === Math.floor(w / 4) || xx === Math.floor((3 * w) / 4) || (yy - rad) % 14 === 0));
-  return pattern(x, y, w, h, (xx, yy) =>
-    !inside(xx, yy, 0) ? null : !inside(xx, yy, 2) || mullion(xx, yy) ? C.cream : yy < h * 0.45 ? C.glass : C.glassLow,
-  ) + r(x - 2, y + h, w + 4, 2, C.creamDark);
-}
-
-// ---------- Pièce ----------
-let room = r(0, 0, W, H, C.out) + r(6, 4, 372, 4, C.ceil);
-// mur du fond (haut et partie gauche sur double hauteur)
-room += r(6, 8, 372, 170, C.wall);
-for (let x = 14; x < 378; x += 16) room += r(x, 8, 1, 170, C.wallLine);
-// sous la mezzanine, mur plus sombre
-room += r(176, 103, 202, 75, C.wallLow);
-// plinthe
-room += r(6, 175, 372, 3, C.creamDark);
-// parquet
-room += r(6, 178, 372, 24, C.wood);
-for (let y = 181; y < 202; y += 4) room += r(6, y, 372, 1, C.woodDark);
-for (let y = 178; y < 202; y += 4) for (let i = 0; i < 8; i++) room += r(6 + Math.floor(rand() * 366), y, 1, 3, C.woodDark);
-for (let i = 0; i < 26; i++) room += r(8 + Math.floor(rand() * 360), 179 + Math.floor(rand() * 22), 3 + Math.floor(rand() * 8), 1, '#e6c88c');
-room += r(6, 202, 372, 4, '#4a3a22') + r(6, 206, 372, 6, C.out);
-
-// halos de lumière chaude
-const glows = `
-  <ellipse cx="152" cy="66" rx="70" ry="56" fill="url(#glowWarm)"/>
-  <ellipse cx="326" cy="34" rx="64" ry="34" fill="url(#glowWarm)"/>
-  <ellipse cx="262" cy="148" rx="40" ry="30" fill="url(#glowWarm)"/>`;
-
-// ---------- Fenêtres en arc (gauche) ----------
-const windows = archWindow(14, 78, 40, 97) + archWindow(66, 86, 40, 62);
-// plante en pot devant la grande fenêtre
-const plant =
-  r(18, 164, 12, 11, '#b8894a') + r(17, 163, 14, 2, '#d0a060') +
-  sprite(['..#..#..', '.##.##.#', '#.###.##', '.######.', '..####..', '...##...'], { '#': C.leaf }, 16, 154) +
-  r(20, 151, 2, 4, C.greenDark) + r(26, 150, 2, 5, C.greenDark);
-
-// ---------- Néon du nom ----------
-const nameText = profile.name.slice(0, 10);
-const nameScale = nameText.length > 6 ? 2 : 4;
-const nameW = textWidth(nameText, nameScale, 1);
-const nameX = Math.round(70 - nameW / 2);
-const neonName = text(nameText, nameX, 14, '#3f8f3a', nameScale, 1);
-const neonCore = text(nameText, nameX, 14, '#a6e08e', nameScale, 1);
-
-// ---------- Posters (projets) ----------
-const printInners = [
-  `${r(0, 0, 16, 14, '#1d2350')}${r(0, 10, 16, 4, '#2c1a3a')}${disc(10, 4, 2, '#f5e9b8')}${r(3, 2, 1, 1, '#fff')}${r(6, 6, 1, 1, '#fff')}`,
-  `${r(0, 0, 16, 14, '#3f8f3a')}${sprite(['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'], { '#': '#ff8fb0' }, 4, 4)}`,
-  `${r(0, 0, 16, 14, '#0b2026')}${text('<', 2, 4, '#7cc46a')}${r(7, 4, 1, 5, '#7cc46a')}${sprite(['#..', '.#.', '..#', '.#.', '#..'], { '#': '#7cc46a' }, 11, 4)}`,
-  `${r(0, 0, 16, 14, '#f5d547')}${sprite(['.....#..........', '....###....#....', '...#####..###...', '..#######.####..', '.##############.', '################'], { '#': '#2f6e2c' }, 0, 8)}${disc(4, 3, 1, '#fff')}`,
-  `${r(0, 0, 16, 14, '#efe8c4')}${disc(8, 5, 3, '#2f6e2c')}${r(4, 9, 9, 5, '#2f6e2c')}`,
+const zones = [
+  { open: 'projects', sound: 'paper', label: t.objects.prints, x: 335, y: 12, w: 370, h: 312 },
+  { open: 'passions', sound: 'paper', label: t.objects.moodboard, x: 22, y: 272, w: 306, h: 286 },
+  { open: 'books', sound: 'paper', label: t.objects.books, x: 532, y: 332, w: 146, h: 116 },
+  { open: 'contact', sound: 'door', label: t.objects.door, x: 587, y: 522, w: 166, h: 296 },
+  { open: 'vinyls', sound: 'vinyl', label: t.objects.vinyls, x: 1062, y: 617, w: 122, h: 172, vinyl: 0 },
+  { open: 'skills', sound: 'film', label: t.objects.film, x: 372, y: 807, w: 186, h: 102 },
+  { open: 'about', sound: 'shutter', label: t.objects.camera, x: 12, y: 862, w: 286, h: 182, flash: true },
 ];
-let posters = '';
-printInners.forEach((inner, i) => {
-  const x = 12 + i * 24, y = 40 + [2, 0, 4, 1, 3][i];
-  posters += `<g class="sway" style="--tilt:${[-2, 1.5, -1, 2, -1.5][i]}deg;animation-delay:${-i * 0.7}s">
-    ${r(x, y, 20, 22, '#f7f2dc')}${r(x, y + 20, 20, 2, '#e0d7b4')}
-    <g transform="translate(${x + 2} ${y + 2})">${inner}</g>
-    ${r(x + 8, y - 1, 4, 2, '#d8c27acc')}${r(x + 1, y + 22, 18, 1, '#00000025')}
-  </g>`;
-});
 
-// ---------- Lustre ----------
-const chandelier =
-  r(139, 8, 2, 48, C.trim) + r(132, 56, 16, 3, C.gold) + r(136, 59, 8, 6, C.gold) + r(138, 65, 4, 3, C.brown) +
-  line(132, 57, 124, 60, C.gold) + line(124, 60, 124, 54, C.gold) + line(148, 57, 156, 60, C.gold) + line(156, 60, 156, 54, C.gold) +
-  r(123, 49, 3, 5, C.cream) + r(131, 51, 3, 5, C.cream) + r(146, 51, 3, 5, C.cream) + r(155, 49, 3, 5, C.cream);
-const flames = r(124, 47, 1, 2, C.light) + r(132, 49, 1, 2, C.light) + r(147, 49, 1, 2, C.light) + r(156, 47, 1, 2, C.light);
-
-// ---------- Bureau + appareil photo (à propos) ----------
-const desk =
-  r(60, 150, 56, 4, C.woodDeep) + r(60, 150, 56, 1, '#9a744a') + r(62, 154, 3, 24, C.brown) + r(111, 154, 3, 24, C.brown) +
-  r(92, 154, 19, 12, C.woodDeep) + r(93, 159, 17, 1, C.brown) + r(100, 156, 3, 1, C.gold) +
-  // ordinateur portable
-  r(68, 136, 22, 14, '#2b2b33') + r(70, 138, 18, 10, '#3d6b46') + r(71, 139, 9, 1, '#9ce08a') + r(71, 141, 13, 1, '#9ce08a') + r(71, 143, 6, 1, '#9ce08a') +
-  r(65, 149, 28, 1, '#8a8a96') +
-  // mug
-  r(94, 144, 5, 6, '#ff8fb0') + r(99, 145, 2, 3, '#ff8fb0');
-const camera =
-  r(103, 140, 14, 10, '#24223a') + r(103, 140, 14, 1, '#3c3a5c') + r(106, 137, 6, 3, '#2e2c48') +
-  disc(110, 145, 3, '#0c0b16') + disc(110, 145, 2, '#1d2a50') + r(109, 144, 1, 1, '#7cc46a') + r(114, 141, 2, 1, '#cfd3ff');
-const recLight = r(104, 141, 1, 1, '#ff2a3a');
-
-// ---------- Escalier ----------
-let stairs = '';
-const steps = 10;
-for (let i = 0; i < steps; i++) {
-  const x = 116 + i * 6, y = 178 - Math.round(((i + 1) * 82) / steps);
-  stairs += r(x, y, 6, 178 - y, C.creamDark) + r(x, y, 6, 2, C.cream) + r(x, y + 2, 6, 1, '#00000018');
-}
-stairs += line(116, 177, 176, 95, '#b5a774');
-// rampe
-let rail = '';
-for (let i = 0; i < steps; i += 2) {
-  const x = 118 + i * 6, y = 178 - Math.round(((i + 1) * 82) / steps);
-  rail += r(x, y - 13, 1, 13, C.cream);
-}
-rail += line(116, 164, 176, 82, C.cream, 2) + line(117, 166, 176, 85, C.trim) + r(115, 162, 3, 16, C.cream) + r(114, 161, 5, 2, C.gold);
-
-// ---------- Panier de pellicules (compétences) ----------
-let basket =
-  r(124, 168, 7, 10, '#151515') + r(124, 171, 7, 4, '#ff8fb0') + r(125, 167, 5, 1, '#888') +
-  r(133, 165, 7, 13, '#151515') + r(133, 168, 7, 5, '#7cc46a') + r(134, 164, 5, 1, '#888') +
-  r(142, 169, 7, 9, '#151515') + r(142, 171, 7, 4, '#f5d547') + r(143, 168, 5, 1, '#888') +
-  r(120, 176, 34, 16, '#b8894a') + r(120, 176, 34, 2, '#d0a060') + r(120, 190, 34, 2, '#8a6232');
-for (let y = 179; y < 190; y += 3) for (let x = 121 + ((y / 3) % 2) * 2; x < 153; x += 4) basket += r(x, y, 2, 1, '#9a7038');
-basket += r(126, 182, 22, 5, C.cream) + text('FILM', 129, 182, C.brown, 1, 1) +
-  disc(160, 190, 3, '#151515') + disc(160, 190, 1, '#3a3858') + r(160, 192, 20, 2, '#8a4a1a');
-
-// ---------- Mezzanine : armoire, moodboard, fenêtre, guirlandes, lit ----------
-const wardrobe =
-  r(182, 34, 34, 62, C.cream) + r(182, 34, 34, 2, '#f7f2dc') + r(183, 38, 15, 56, '#e6dcb2') + r(200, 38, 15, 56, '#e6dcb2') +
-  r(196, 60, 1, 6, C.gold) + r(201, 60, 1, 6, C.gold) + r(185, 41, 11, 18, '#cfe0c2') + r(202, 41, 11, 18, '#cfe0c2') +
-  // boîtes et plante sur l'armoire
-  r(184, 26, 12, 8, '#ff8fb0') + r(184, 26, 12, 1, '#ffb3c7') + r(198, 28, 10, 6, '#d9b97c') +
-  sprite(['.#.#.', '#####', '.###.', '.###.'], { '#': C.leaf }, 209, 24) + r(210, 28, 3, 6, '#b8894a');
-
-let mood = r(224, 34, 54, 40, '#8a5e3c') + r(226, 36, 50, 36, '#b07a4c');
-for (let i = 0; i < 30; i++) mood += r(227 + Math.floor(rand() * 48), 37 + Math.floor(rand() * 34), 1, 1, rand() < 0.5 ? '#9a6a40' : '#c48a58');
-mood +=
-  r(229, 39, 14, 16, '#f7f2dc') + r(231, 41, 10, 9, '#7cc46a') + disc(236, 45, 2, '#fff3a0') + r(235, 38, 2, 2, '#ff8fb0') +
-  r(246, 40, 14, 18, '#f7f2dc') + line(249, 44, 257, 48, '#333') + line(257, 48, 251, 54, '#333') + r(252, 39, 2, 2, '#3f8f3a') +
-  r(263, 39, 9, 12, '#d1284f') + r(263, 42, 9, 1, '#ff8fb0') + r(263, 46, 9, 1, '#ff8fb0') + r(266, 38, 2, 2, '#f5d547') +
-  r(230, 59, 18, 7, '#f5d547') + r(231, 61, 16, 1, '#a08020') +
-  r(252, 60, 11, 11, '#2b4a7a') + r(253, 60, 1, 11, '#1a2c4a') + r(255, 63, 6, 1, '#d8c27a') +
-  r(266, 56, 8, 8, '#7cc46a') + sprite(['#.#', '###', '.#.'], { '#': '#ff8fb0' }, 268, 58);
-
-const upperWindow = archWindow(298, 16, 50, 70);
-
-// guirlandes lumineuses qui tombent du plafond (deux groupes qui scintillent en décalé)
-let lights = r(282, 8, 94, 1, '#5a5236'), lightsB = '';
-for (let x = 284, k = 0; x < 374; x += 5, k++) {
-  const len = 10 + Math.floor(rand() * 22);
-  let bulbs = '';
-  for (let y = 11; y < 8 + len; y += 5) bulbs += r(x - 1, y, 3, 2, C.light);
-  lights += r(x, 8, 1, len, '#5a5236');
-  if (k % 2) lightsB += bulbs; else lights += bulbs;
-  if (k % 3 === 0) lightsB += sprite(['.#.', '###', '.#.'], { '#': '#f5d547' }, x - 1, 8 + len);
-  else if (k % 3 === 1) lights += sprite(['.##', '#..', '.##'], { '#': '#fff8d0' }, x - 1, 8 + len);
-}
-
-const bed =
-  // tête de lit en bois sombre
-  r(360, 58, 4, 38, C.brown) + r(370, 58, 4, 38, C.brown) + r(362, 62, 10, 3, C.woodDeep) + r(362, 70, 10, 3, C.woodDeep) +
-  r(359, 56, 6, 3, C.woodDeep) + r(369, 56, 6, 3, C.woodDeep) +
-  // pied de lit
-  r(280, 72, 4, 24, C.brown) + r(279, 70, 6, 3, C.woodDeep) +
-  // oreillers + couette verte en zigzag
-  r(340, 68, 18, 8, '#f7f2dc') + r(340, 68, 18, 1, '#ffffff') + r(330, 71, 12, 6, '#cfe0c2') +
-  pattern(284, 74, 76, 22, zigzag(C.green, C.greenLight)) + r(284, 74, 76, 1, '#a6e08e') +
-  // peluche
-  disc(312, 72, 3, '#e9d8b0') + r(309, 68, 2, 2, '#e9d8b0') + r(314, 68, 2, 2, '#e9d8b0') + r(311, 72, 1, 1, '#333') + r(313, 72, 1, 1, '#333');
-
-// dalle + garde-corps de la mezzanine
-let mezz = r(176, 96, 202, 7, '#cbbf86') + r(176, 96, 202, 1, C.cream) + r(176, 103, 202, 3, '#00000030');
-mezz += r(176, 84, 202, 2, C.cream) + r(176, 94, 202, 2, C.creamDark);
-for (let x = 178; x < 376; x += 5) mezz += r(x, 86, 2, 8, '#e3d9a6') + r(x + 1, 86, 1, 8, '#c9bd88');
-mezz += r(176, 84, 3, 12, C.cream);
-// plante suspendue
-const hangPlant =
-  r(249, 103, 1, 6, C.trim) + r(245, 109, 10, 6, '#b8894a') +
-  sprite(['#.#..#.#', '.######.', '#.####.#', '..#..#..', '..#...#.', '.#....#.', '.#.....#'], { '#': C.leaf }, 245, 112);
-
-// ---------- Sous la mezzanine : porte (contact), meuble + platine, bibliothèque ----------
-const door =
-  r(184, 116, 32, 62, C.cream) + r(187, 119, 26, 59, '#e3d9a6') +
-  pattern(189, 121, 22, 40, (xx, yy) => (xx % 11 === 10 || yy % 10 === 9 ? '#e3d9a6' : yy < 20 ? '#d9ead0' : '#c8dfc0')) +
-  r(207, 150, 3, 2, C.gold) + r(207, 150, 1, 1, '#f5d58a') +
-  // papier « KNOCK » scotché
-  r(190, 164, 22, 9, '#f7f2dc') + text('KNOCK', 191, 166, C.brown, 1, 0) + r(189, 163, 4, 2, '#d8c27aaa') +
-  // paillasson
-  r(182, 200, 36, 2, '#7a6a3a');
-const doorGlow = r(184, 176, 32, 2, '#fff3a088');
-
-const cabinet =
-  r(226, 158, 60, 20, C.woodDeep) + r(226, 158, 60, 2, '#9a744a') + r(229, 163, 26, 12, '#8a6440') + r(257, 163, 26, 12, '#8a6440') +
-  r(241, 168, 2, 1, C.gold) + r(269, 168, 2, 1, C.gold) + r(228, 175, 3, 3, C.brown) + r(281, 175, 3, 3, C.brown) +
-  // petite lampe
-  r(276, 146, 2, 12, C.trim) + r(271, 140, 12, 7, '#f5e6a0') + r(272, 140, 10, 1, '#fff8d0') + r(273, 157, 8, 1, C.trim);
-const turntable =
-  r(230, 150, 40, 8, '#2e2a26') + r(230, 150, 40, 1, '#4a4440') + disc(244, 151, 5, '#0a0a0a') + r(243, 150, 3, 2, '#7cc46a') +
-  line(264, 149, 256, 153, '#c0c0c0') + r(263, 147, 3, 3, '#6a6a6a') + r(233, 155, 2, 1, '#7cc46a') + r(237, 155, 2, 1, '#f5d547');
-
-let shelf = r(296, 106, 78, 72, '#f2ecd0') + r(300, 109, 70, 66, '#5a4a32');
-for (const y of [127, 156]) shelf += r(300, y, 70, 3, '#f2ecd0');
-shelf += r(296, 106, 78, 1, '#fffaf0') + r(373, 106, 1, 72, '#d9cf9e');
-// étage du bas : panier + plante
-shelf += r(304, 163, 22, 12, '#b8894a') + r(304, 163, 22, 2, '#d0a060') + r(342, 166, 9, 9, '#ff8fb0') +
-  sprite(['#.#.#', '.###.', '..#..'], { '#': C.leaf }, 344, 161) + r(356, 168, 10, 7, '#efe8c4') + r(357, 170, 8, 1, '#c9bd88');
-
-const sleeves = profile.vinyls.slice(0, 4).map((v, i) => {
-  const x = 302 + i * 17, y = 110;
-  return { i, x, y, svg: sleeve(v, x, y, 16, 10 + i), label: `${v.album} — ${v.artist}` };
-});
-
-const bookSpines = profile.books.slice(0, 5).map((b, i) => {
-  const [bg, fg] = b.spine ?? ['#e8e8e8', '#1a1a1a'];
-  const w = [10, 12, 11, 12, 10][i], h = [20, 24, 19, 22, 21][i];
-  const x = 304 + [0, 11, 24, 36, 49][i], y = 156 - h;
-  const svg =
-    r(x, y, w, h, bg) + r(x, y, 1, h, '#00000040') + r(x + w - 1, y, 1, h, '#ffffff30') +
-    r(x + 2, y + 3, w - 4, 1, fg) + r(x + 2, y + h - 4, w - 4, 1, fg) +
-    r(x + Math.floor(w / 2) - 1, y + 6, 2, h - 12, fg + 'aa');
-  return { i, x, y, w, h, svg, label: `${b.title} — ${b.author}` };
-});
-
-// ---------- Tapis vert en zigzag ----------
-const rug = pattern(40, 186, 220, 12, zigzag(C.green, C.greenLight, 2)) + r(40, 186, 220, 1, '#a6e08e') + r(40, 197, 220, 1, C.greenDark);
-let fringe = '';
-for (let x = 40; x < 260; x += 3) fringe += r(x, 198, 1, 2, C.cream);
-
-// ---------- Notes de musique ----------
-const note = sprite(['.##', '.#.', '.#.', '##.', '##.'], { '#': '#2f6e2c' });
-
-// Étiquettes
+// Étiquette (agrandie pour la taille de l'image)
 function tag(cx, y, label) {
   const w = Math.max(24, Math.round(label.length * 4.2) + 8);
-  return `<g class="tag" aria-hidden="true"><rect x="${cx - w / 2}" y="${y}" width="${w}" height="11" fill="#07060f" stroke="#7cc46a" stroke-width="1"/><text x="${cx}" y="${y + 8.5}" text-anchor="middle">${label}</text></g>`;
+  return `<g class="tag" aria-hidden="true" transform="translate(${cx} ${y}) scale(3.2)"><rect x="${-w / 2}" y="0" width="${w}" height="11" fill="#07060f" stroke="#fff3a0" stroke-width="1"/><text x="0" y="8.5" text-anchor="middle">${label}</text></g>`;
 }
 const spark = (x, y, d = 0) =>
-  `<g class="spark" style="animation-delay:${d}s" aria-hidden="true">${sprite(['.#.', '###', '.#.'], { '#': '#fff6a8' }, x, y)}</g>`;
+  `<g class="spark" style="animation-delay:${d}s" aria-hidden="true" transform="translate(${x} ${y}) scale(5)">${sprite(['.#.', '###', '.#.'], { '#': '#fff6a8' })}</g>`;
 ---
 
-<svg
-  class="scene"
-  viewBox={`0 0 ${W} ${H}`}
-  shape-rendering="crispEdges"
-  role="group"
-  aria-label={t.hint}
->
-  <defs>
-    <radialGradient id="glowWarm"><stop offset="0" stop-color="#fff3a0" stop-opacity=".45" /><stop offset="1" stop-color="#fff3a0" stop-opacity="0" /></radialGradient>
-    <filter id="neon" x="-20%" y="-50%" width="140%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="b" />
-      <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-    </filter>
-  </defs>
-
-  <Fragment set:html={room + windows + plant} />
-  <g class="glows" shape-rendering="auto"><Fragment set:html={glows} /></g>
-
-  <!-- Néon du nom -->
-  <g class="neon flicker" filter="url(#neon)"><Fragment set:html={neonName} /></g>
-  <g class="neon-core flicker" opacity=".55"><Fragment set:html={neonCore} /></g>
-
-  <!-- Posters (projets) -->
-  <g class="hotspot" data-open="projects" data-sound="paper" role="button" tabindex="0" aria-label={t.objects.prints}>
-    <rect class="hit" x="10" y="36" width="124" height="32" />
-    <Fragment set:html={posters} />
-    <Fragment set:html={tag(70, 70, t.objects.prints)} />
-    <Fragment set:html={spark(130, 38, 0)} />
-  </g>
-
-  <!-- Lustre -->
-  <g transform="translate(12 0)">
-    <Fragment set:html={chandelier} />
-    <g class="twinkle"><Fragment set:html={flames} /></g>
-  </g>
-
-  <!-- Mezzanine -->
-  <Fragment set:html={wardrobe + upperWindow} />
-  <g class="twinkle"><Fragment set:html={lights} /></g>
-  <g class="twinkle late"><Fragment set:html={lightsB} /></g>
-
-  <g class="hotspot" data-open="passions" data-sound="paper" role="button" tabindex="0" aria-label={t.objects.moodboard}>
-    <rect class="hit" x="222" y="32" width="58" height="44" />
-    <Fragment set:html={mood} />
-    <Fragment set:html={tag(251, 22, t.objects.moodboard)} />
-    <Fragment set:html={spark(276, 30, 1.1)} />
-  </g>
-
-  <Fragment set:html={bed + mezz + hangPlant} />
-
-  <!-- Porte (contact) -->
-  <g class="hotspot" data-open="contact" data-sound="door" role="button" tabindex="0" aria-label={t.objects.door}>
-    <rect class="hit" x="182" y="114" width="36" height="66" />
-    <Fragment set:html={door} />
-    <g class="pulse"><Fragment set:html={doorGlow} /></g>
-    <Fragment set:html={tag(200, 104, t.objects.door)} />
-    <Fragment set:html={spark(216, 114, 0.2)} />
-  </g>
-
-  <!-- Meuble + platine (vinyles) -->
-  <Fragment set:html={cabinet} />
-  <g class="hotspot" data-open="vinyls" data-vinyl="0" data-sound="vinyl" role="button" tabindex="0" aria-label={t.objects.vinyls}>
-    <rect class="hit" x="228" y="138" width="44" height="22" />
-    <Fragment set:html={turntable} />
-    <g class="notes" aria-hidden="true">
-      <g class="note" style="animation-delay:0s"><g transform="translate(240 140)"><Fragment set:html={note} /></g></g>
-      <g class="note" style="animation-delay:1.3s"><g transform="translate(252 138)"><Fragment set:html={note} /></g></g>
-      <g class="note" style="animation-delay:2.6s"><g transform="translate(234 136)"><Fragment set:html={note} /></g></g>
-    </g>
-    <Fragment set:html={tag(250, 124, t.objects.vinyls)} />
-    <Fragment set:html={spark(268, 140, 0.4)} />
-  </g>
-
-  <!-- Bibliothèque : vinyles + livres -->
-  <Fragment set:html={shelf} />
-  {sleeves.map((s) => (
-    <g class="hotspot sleeve" data-open="vinyls" data-vinyl={s.i} data-sound="vinyl" role="button" tabindex="0" aria-label={`${t.objects.vinyls} : ${s.label}`}>
-      <rect class="hit" x={s.x} y={s.y - 2} width="16" height="18" />
-      <Fragment set:html={s.svg} />
-      <Fragment set:html={tag(335, 112, t.objects.vinyls)} />
+<svg class="scene photo" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t.hint}>
+  <image href="/images/room.webp" x="0" y="0" width={W} height={H} />
+  {zones.map((z, i) => (
+    <g
+      class="hotspot"
+      data-open={z.open}
+      data-sound={z.sound}
+      data-vinyl={z.vinyl}
+      data-flash={z.flash ? '' : undefined}
+      role="button"
+      tabindex="0"
+      aria-label={z.label}
+    >
+      <rect class="hit" x={z.x} y={z.y} width={z.w} height={z.h} rx="10" />
+      <Fragment set:html={spark(z.x + z.w - 22, z.y + 6, (i * 0.37) % 1.5)} />
+      <Fragment set:html={tag(z.x + z.w / 2, Math.max(4, z.y - 40), z.label)} />
     </g>
   ))}
-  {bookSpines.map((b) => (
-    <g class="hotspot book" data-open="books" data-book={b.i} data-sound="paper" role="button" tabindex="0" aria-label={`${t.objects.books} : ${b.label}`}>
-      <rect class="hit" x={b.x} y={b.y - 2} width={b.w} height={b.h + 2} />
-      <Fragment set:html={b.svg} />
-      <Fragment set:html={tag(335, 158, t.objects.books)} />
-    </g>
-  ))}
-
-  <!-- Bas gauche : bureau, appareil photo, escalier, tapis -->
-  <Fragment set:html={desk + stairs} />
-  <g class="hotspot" data-open="about" data-sound="shutter" data-flash role="button" tabindex="0" aria-label={t.objects.camera}>
-    <rect class="hit" x="64" y="132" width="56" height="20" />
-    <Fragment set:html={camera} />
-    <g class="rec"><Fragment set:html={recLight} /></g>
-    <Fragment set:html={tag(90, 122, t.objects.camera)} />
-    <Fragment set:html={spark(116, 132, 0.8)} />
-  </g>
-  <Fragment set:html={rail + rug + fringe} />
-
-  <g class="hotspot" data-open="skills" data-sound="film" role="button" tabindex="0" aria-label={t.objects.film}>
-    <rect class="hit" x="118" y="162" width="64" height="32" />
-    <Fragment set:html={basket} />
-    <Fragment set:html={tag(137, 152, t.objects.film)} />
-    <Fragment set:html={spark(152, 164, 1.5)} />
-  </g>
 </svg>

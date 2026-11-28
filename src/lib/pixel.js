@@ -98,7 +98,9 @@ export function sleeve(v, x, y, w = 30, seed = 3) {
   const rand = rng(seed);
   const cx = x + Math.floor(w / 2), cy = y + Math.floor(w / 2);
   let out = rect(x, y, w, w, bg);
-  switch (v.motif) {
+  // vraie pochette si une image est fournie, sinon motif dessiné
+  if (v.cover) out += `<image href="${v.cover}" x="${x}" y="${y}" width="${w}" height="${w}" preserveAspectRatio="xMidYMid slice"/>`;
+  else switch (v.motif) {
     case 'stripes':
       for (let i = 3; i < w - 3; i += 4) out += rect(x + 3, y + i, w - 6, 2, i % 8 === 3 ? fg : accent);
       break;

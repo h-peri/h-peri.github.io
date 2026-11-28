@@ -96,12 +96,14 @@ export const profile = {
   ],
 
   // --- Vinyles (l'étagère à gauche) --------------------------------------
-  // colors : 3 couleurs pour la pochette stylisée [fond, motif, détail]
-  // motif  : 'circle', 'stripes', 'wave' ou 'diamond'
+  // cover  : image de la pochette (dans public/images/covers/)
+  // colors : 3 couleurs [fond, motif, détail] — la 2e colore l'étiquette du disque
+  // motif  : 'circle', 'stripes', 'wave' ou 'diamond' (utilisé seulement s'il n'y a pas de cover)
   // spotify : lien vers l'album (clic droit sur l'album dans Spotify → Partager → Copier le lien)
   vinyls: [
     {
       album: 'Nostalgia',
+      cover: '/images/covers/nostalgia.jpg',
       motif: 'circle',
       artist: 'Chase Atlantic',
       colors: ['#2a0a12', '#d1284f', '#ffb3c7'],
@@ -109,6 +111,7 @@ export const profile = {
     },
     {
       album: 'Wiped Out!',
+      cover: '/images/covers/wiped-out.jpg',
       motif: 'stripes',
       artist: 'The Neighbourhood',
       colors: ['#111111', '#e8e8e8', '#7a7a7a'],
@@ -116,6 +119,7 @@ export const profile = {
     },
     {
       album: 'AM',
+      cover: '/images/covers/am.jpg',
       motif: 'wave',
       artist: 'Arctic Monkeys',
       colors: ['#050505', '#f4f4f4', '#3a3a3a'],
@@ -123,6 +127,7 @@ export const profile = {
     },
     {
       album: 'Diamond Eyes',
+      cover: '/images/covers/diamond-eyes.jpg',
       motif: 'diamond',
       artist: 'Deftones',
       colors: ['#cfe3ee', '#1c2a3a', '#ffffff'],

@@ -1,99 +1,55 @@
 ---
-// La chambre : room 3D de miriammmm sur rooms.xyz (utilisée avec son accord).
-// On n'a que des captures d'écran, donc la « 3D » est simulée : 4 vues de la room
-// (face, coin, côté, arrière) entre lesquelles on tourne en glissant, et l'image
-// s'incline avec la souris. Des zones cliquables par-dessus ouvrent les panneaux.
-// Pour déplacer une zone : modifier x, y, w, h (en pixels de l'image de la vue).
+// La chambre : room 3D de miriammmm sur rooms.xyz (utilisée avec son accord),
+// vue de face en plein écran. L'image s'incline un peu avec la souris.
+// Des zones cliquables par-dessus ouvrent les panneaux.
+// Pour déplacer une zone : modifier x, y, w, h (en pixels de l'image 1141 x 909).
 import { profile } from '../data/profile.js';
 import { sprite } from '../lib/pixel.js';
 
 const { lang } = Astro.props;
 const t = profile.ui[lang];
 const o = t.objects;
+const W = 1141, H = 909;
 
-const views = [
-  {
-    name: t.views.front, src: '/images/room-front.webp', W: 1141, H: 909,
-    zones: [
-      { open: 'projects', sound: 'paper', label: o.prints, x: 445, y: 6, w: 390, h: 230 },
-      { open: 'passions', sound: 'paper', label: o.moodboard, x: 15, y: 15, w: 420, h: 240 },
-      { open: 'books', sound: 'paper', label: o.books, x: 728, y: 288, w: 156, h: 108 },
-      { open: 'contact', sound: 'door', label: o.door, x: 702, y: 612, w: 110, h: 150 },
-      { open: 'vinyls', sound: 'vinyl', label: o.vinyls, x: 815, y: 612, w: 285, h: 105, vinyl: 0 },
-      { open: 'skills', sound: 'film', label: o.film, x: 335, y: 770, w: 95, h: 95 },
-      { open: 'about', sound: 'shutter', label: o.camera, x: 4, y: 545, w: 140, h: 160, flash: true },
-    ],
-  },
-  {
-    name: t.views.corner, src: '/images/room.webp', W: 1219, H: 1049,
-    zones: [
-      { open: 'projects', sound: 'paper', label: o.prints, x: 335, y: 12, w: 370, h: 312 },
-      { open: 'passions', sound: 'paper', label: o.moodboard, x: 22, y: 272, w: 306, h: 286 },
-      { open: 'books', sound: 'paper', label: o.books, x: 532, y: 332, w: 146, h: 116 },
-      { open: 'contact', sound: 'door', label: o.door, x: 587, y: 522, w: 166, h: 296 },
-      { open: 'vinyls', sound: 'vinyl', label: o.vinyls, x: 1062, y: 617, w: 122, h: 172, vinyl: 0 },
-      { open: 'skills', sound: 'film', label: o.film, x: 372, y: 807, w: 186, h: 102 },
-      { open: 'about', sound: 'shutter', label: o.camera, x: 12, y: 862, w: 286, h: 182, flash: true },
-    ],
-  },
-  {
-    name: t.views.side, src: '/images/room-side.webp', W: 451, H: 773,
-    zones: [
-      { open: 'passions', sound: 'paper', label: o.moodboard, x: 30, y: 4, w: 395, h: 150 },
-      { open: 'books', sound: 'paper', label: o.books, x: 200, y: 395, w: 110, h: 80 },
-      { open: 'contact', sound: 'door', label: o.door, x: 192, y: 478, w: 110, h: 100 },
-      { open: 'vinyls', sound: 'vinyl', label: o.vinyls, x: 328, y: 420, w: 95, h: 105, vinyl: 0 },
-      { open: 'about', sound: 'shutter', label: o.camera, x: 28, y: 615, w: 260, h: 125, flash: true },
-    ],
-  },
-  { name: t.views.back, src: '/images/room-back.webp', W: 888, H: 733, zones: [] },
+const zones = [
+  { open: 'projects', sound: 'paper', label: o.prints, x: 445, y: 6, w: 390, h: 230 },
+  { open: 'passions', sound: 'paper', label: o.moodboard, x: 15, y: 15, w: 420, h: 240 },
+  { open: 'books', sound: 'paper', label: o.books, x: 728, y: 288, w: 156, h: 108 },
+  { open: 'contact', sound: 'door', label: o.door, x: 702, y: 612, w: 110, h: 150 },
+  { open: 'vinyls', sound: 'vinyl', label: o.vinyls, x: 815, y: 612, w: 285, h: 105, vinyl: 0 },
+  { open: 'skills', sound: 'film', label: o.film, x: 335, y: 770, w: 95, h: 95 },
+  { open: 'about', sound: 'shutter', label: o.camera, x: 4, y: 545, w: 140, h: 160, flash: true },
 ];
 
+const k = H / 330; // taille des étiquettes
+
 // Étiquette (agrandie pour la taille de l'image)
-function tag(cx, y, label, k) {
+function tag(cx, y, label) {
   const w = Math.max(24, Math.round(label.length * 4.2) + 8);
   return `<g class="tag" aria-hidden="true" transform="translate(${cx} ${y}) scale(${k})"><rect x="${-w / 2}" y="0" width="${w}" height="11" fill="#07060f" stroke="#fff3a0" stroke-width="1"/><text x="0" y="8.5" text-anchor="middle">${label}</text></g>`;
 }
-const spark = (x, y, k, d = 0) =>
-  `<g class="spark" style="animation-delay:${d}s" aria-hidden="true" transform="translate(${x} ${y}) scale(${k})">${sprite(['.#.', '###', '.#.'], { '#': '#fff6a8' })}</g>`;
+const spark = (x, y, d = 0) =>
+  `<g class="spark" style="animation-delay:${d}s" aria-hidden="true" transform="translate(${x} ${y}) scale(${k * 1.5})">${sprite(['.#.', '###', '.#.'], { '#': '#fff6a8' })}</g>`;
 ---
 
-<div class="room3d" data-room3d tabindex="0" role="region" aria-roledescription={t.views.role} aria-label={t.hint}>
-  {views.map((v, vi) => {
-    const k = v.H / 330; // taille des étiquettes : l’image est souvent limitée par sa hauteur
-    return (
-      <svg
-        class="scene photo view"
-        data-view={vi}
-        viewBox={`0 0 ${v.W} ${v.H}`}
-        role="group"
-        aria-label={v.name}
-        aria-hidden={vi === 0 ? undefined : 'true'}
-        inert={vi === 0 ? undefined : true}
+<div class="room3d" data-room3d>
+  <svg class="scene photo view" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t.hint}>
+    <image href="/images/room-front.webp" x="0" y="0" width={W} height={H} />
+    {zones.map((z, i) => (
+      <g
+        class="hotspot"
+        data-open={z.open}
+        data-sound={z.sound}
+        data-vinyl={z.vinyl}
+        data-flash={z.flash ? '' : undefined}
+        role="button"
+        tabindex="0"
+        aria-label={z.label}
       >
-        <image href={v.src} x="0" y="0" width={v.W} height={v.H} />
-        {v.zones.map((z, i) => (
-          <g
-            class="hotspot"
-            data-open={z.open}
-            data-sound={z.sound}
-            data-vinyl={z.vinyl}
-            data-flash={z.flash ? '' : undefined}
-            role="button"
-            tabindex="0"
-            aria-label={z.label}
-          >
-            <rect class="hit" x={z.x} y={z.y} width={z.w} height={z.h} rx={k * 3} style={`stroke-width:${k * 1.2};stroke-dasharray:${k * 4} ${k * 3}`} />
-            <Fragment set:html={spark(z.x + z.w - k * 7, z.y + k * 2, k * 1.5, (i * 0.37) % 1.5)} />
-            <Fragment set:html={tag(z.x + z.w / 2, Math.max(4, z.y - k * 12.5), z.label, k)} />
-          </g>
-        ))}
-      </svg>
-    );
-  })}
-</div>
-<div class="view-dots" role="tablist" aria-label={t.views.role}>
-  {views.map((v, vi) => (
-    <button type="button" role="tab" data-go={vi} aria-selected={vi === 0 ? 'true' : 'false'} aria-label={v.name}></button>
-  ))}
+        <rect class="hit" x={z.x} y={z.y} width={z.w} height={z.h} rx={k * 3} style={`stroke-width:${k * 1.2};stroke-dasharray:${k * 4} ${k * 3}`} />
+        <Fragment set:html={spark(z.x + z.w - k * 7, z.y + k * 2, (i * 0.37) % 1.5)} />
+        <Fragment set:html={tag(z.x + z.w / 2, Math.max(4, z.y - k * 12.5), z.label)} />
+      </g>
+    ))}
+  </svg>
 </div>

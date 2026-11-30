@@ -1,0 +1,190 @@
+---
+// Intro façon jeu : « SYSTEM REBOOTING » → fenêtres d'alerte → « ACCESS GRANTED ».
+// Joue à chaque visite. Clic / touche / tap = passer.
+import { profile } from '../data/profile.js';
+
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const kv = (k, v) => k.padEnd(12) + v;
+const log = fr
+  ? ['Synchronisation du corps physique 100%', 'Utilisateur : INCONNU', 'Création d\'un nouveau profil', kv('Hôte', profile.name.toUpperCase()), kv('Langue', 'FR'), kv('Mode', 'NUIT'), 'Aucune mutation génétique détectée', '/']
+  : ['Physical Body Synchronize 100%', 'User: UNKNOWN', 'Creating New Profile', kv('Host', profile.name.toUpperCase()), kv('Language', 'EN'), kv('Mode', 'NIGHT'), 'No Genetic Mutation found', '/'];
+const t = fr
+  ? { reboot: 'SYSTEM REBOOTING', warn1: 'ALERTE :', warn2: 'SURCHARGE SYSTÈME', granted: 'ACCÈS AUTORISÉ', skip: 'cliquer pour passer' }
+  : { reboot: 'SYSTEM REBOOTING', warn1: 'WARNING:', warn2: 'SYSTEM OVERLOAD', granted: 'ACCESS GRANTED', skip: 'click to skip' };
+---
+<div class="boot" id="boot" aria-hidden="true">
+  <pre class="boot-log" data-lines={JSON.stringify(log)}></pre>
+
+  <div class="boot-reboot">
+    <div class="boot-frame">
+      <p class="boot-title">{t.reboot}</p>
+      <p class="boot-pct"><span>%</span><b>0</b></p>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="boot-warns" data-w1={t.warn1} data-w2={t.warn2}></div>
+  <div class="boot-granted"><p>{t.granted}</p></div>
+
+  <p class="boot-skip">{t.skip} ▸</p>
+</div>
+<noscript><style>.boot { display: none !important; }</style></noscript>
+
+<style>
+  .boot {
+    position: fixed; inset: 0; z-index: 9999;
+    background: radial-gradient(ellipse at 50% 55%, #2a0c22 0%, #10060f 55%, #050308 100%);
+    overflow: hidden; cursor: pointer;
+    font-family: var(--body);
+    animation: boot-on .35s steps(6) both;
+  }
+  /* lignes CRT + vignette */
+  .boot::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, #0000 0 2px, #0000004d 2px 3px);
+    box-shadow: inset 0 0 160px #000;
+  }
+  @keyframes boot-on {
+    0% { clip-path: inset(50% 0 50% 0); filter: brightness(3); }
+    60% { clip-path: inset(49% 0 49% 0); }
+    100% { clip-path: inset(0 0 0 0); filter: none; }
+  }
+
+  .boot-log {
+    position: absolute; top: 12px; left: 14px; margin: 0;
+    font: 1.15rem/1.15 var(--body); color: #ff4a4a;
+    text-shadow: 0 0 6px #ff2a3a99; white-space: pre;
+  }
+
+  .boot-reboot { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; }
+  .boot-frame {
+    width: min(560px, 100%);
+    border: 3px solid #ff4fa8; outline: 3px solid #ff4fa8; outline-offset: 7px;
+    box-shadow: 0 0 18px #ff3ea5, inset 0 0 18px #ff3ea580, 0 0 60px #ff3ea540;
+    padding: 22px 26px 26px; text-align: center;
+  }
+  .boot-title {
+    margin: 0; font: clamp(1.9rem, 6vw, 2.9rem) var(--body); letter-spacing: .06em;
+    color: #ffd2ea; text-shadow: 0 0 6px #ff3ea5, 0 0 18px #ff3ea5;
+    animation: boot-flick 2.2s infinite steps(1);
+  }
+  .boot-pct {
+    margin: 6px 0 10px; font: 1.8rem var(--body); color: #d9f4ff;
+    text-shadow: 0 0 6px #3ef2ff, 0 0 14px #3ef2ff88;
+  }
+  .boot-bar {
+    position: relative; height: 18px; margin: 0 4px;
+    border-inline: 3px solid #bfefff;
+    background: radial-gradient(circle, #bfefff 1.2px, #0000 1.6px) 0 50% / 6px 6px repeat-x;
+    box-shadow: 0 0 8px #3ef2ff88;
+  }
+  .boot-bar i {
+    position: absolute; inset: 2px auto 2px 4px; width: 0;
+    background: #f2fcff; box-shadow: 0 0 10px #3ef2ff, 0 0 20px #3ef2ff99;
+  }
+  @keyframes boot-flick { 0%, 100% { opacity: 1 } 47% { opacity: .55 } 49% { opacity: 1 } 83% { opacity: .8 } }
+
+  .boot-warns { position: absolute; inset: 0; }
+  .boot-warns :global(div) {
+    position: absolute; padding: .3em 1em; text-align: center; white-space: nowrap;
+    font: clamp(1rem, 2.6vw, 1.7rem)/1.05 var(--pixel); color: #c45ab8;
+    background: #1b1019; border: 3px solid #9c3f8f;
+    animation: boot-pop .08s steps(2) both;
+  }
+  @keyframes boot-pop { from { transform: scale(.85); opacity: 0 } to { transform: none; opacity: 1 } }
+
+  .boot-granted { position: absolute; inset: 0; display: none; place-items: center; padding: 16px; }
+  .boot-granted p {
+    margin: 0; padding: .5em 1em; max-width: 100%;
+    font: clamp(1.6rem, 7vw, 4rem) var(--pixel); color: #ff5fe0; white-space: nowrap;
+    background: #1d121c; border: 5px solid #ff5fe0;
+    box-shadow: 0 0 22px #ff5fe0aa, 0 0 0 8px #0008;
+    animation: boot-slam .25s steps(4) both, boot-blink .5s .3s 2 steps(1);
+  }
+  @keyframes boot-slam { from { transform: scale(1.6); opacity: 0 } to { transform: none; opacity: 1 } }
+  @keyframes boot-blink { 50% { color: #fff; border-color: #fff } }
+
+  .boot-skip {
+    position: absolute; right: 14px; bottom: 10px; margin: 0;
+    font: 1rem var(--body); color: #ffffff55; animation: boot-flick 1.4s infinite steps(1);
+  }
+
+  .boot[data-phase="warn"] .boot-reboot,
+  .boot[data-phase="warn"] .boot-log,
+  .boot[data-phase="granted"] .boot-reboot,
+  .boot[data-phase="granted"] .boot-log { display: none; }
+  .boot[data-phase="granted"] .boot-granted { display: grid; }
+  .boot[data-phase="granted"] .boot-warns { filter: brightness(.6); }
+
+  /* sortie : glitch puis extinction façon CRT */
+  .boot.out { animation: boot-off .45s steps(7) forwards; pointer-events: none; }
+  @keyframes boot-off {
+    0% { transform: none; filter: none; }
+    30% { transform: translateX(-12px) skewX(8deg); filter: hue-rotate(90deg) brightness(1.6); }
+    50% { transform: translateX(10px); clip-path: inset(30% 0 20% 0); }
+    100% { transform: scaleY(.005); clip-path: inset(49.5% 0 49.5% 0); filter: brightness(4); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boot, .boot *, .boot.out { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+
+<script is:inline>
+(() => {
+  const boot = document.getElementById('boot');
+  if (!boot) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => boot.querySelector(s);
+  const timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  document.documentElement.style.overflow = 'hidden';
+
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    timers.forEach(clearTimeout);
+    boot.classList.add('out');
+    setTimeout(() => { boot.remove(); document.documentElement.style.overflow = ''; }, reduce ? 50 : 480);
+  };
+  boot.addEventListener('pointerdown', finish);
+  addEventListener('keydown', finish, { once: true });
+
+  if (reduce) { boot.dataset.phase = 'granted'; at(900, finish); return; }
+
+  // 1) journal qui s'écrit ligne par ligne
+  const lines = JSON.parse($('.boot-log').dataset.lines);
+  lines.forEach((l, i) => at(250 + i * 190, () => { $('.boot-log').textContent += (i ? '\n' : '{') + l; }));
+
+  // 2) pourcentage qui grimpe par à-coups
+  const pct = $('.boot-pct b'), bar = $('.boot-bar i');
+  let p = 0, t = 400;
+  while (p < 100) {
+    p = Math.min(100, p + 3 + Math.floor(Math.random() * 12));
+    t += 60 + Math.random() * 150 + (Math.random() < .12 ? 260 : 0);
+    const v = p;
+    at(t, () => { pct.textContent = v; bar.style.width = `calc(${v}% - 8px)`; });
+  }
+
+  // 3) fenêtres d'alerte en cascade
+  const warns = $('.boot-warns');
+  const w1 = warns.dataset.w1, w2 = warns.dataset.w2;
+  const tWarn = t + 350;
+  at(tWarn, () => { boot.dataset.phase = 'warn'; });
+  const n = innerHeight > innerWidth ? 30 : 18;
+  for (let i = 0; i < n; i++) {
+    at(tWarn + i * 55, () => {
+      const d = document.createElement('div');
+      d.innerHTML = `${w1}<br>${w2}`;
+      d.style.left = `${Math.random() * 90 - 15}%`;
+      d.style.top = `${Math.random() * 95 - 8}%`;
+      warns.appendChild(d);
+    });
+  }
+
+  // 4) ACCESS GRANTED puis sortie
+  at(tWarn + n * 55 + 150, () => { boot.dataset.phase = 'granted'; });
+  at(tWarn + n * 55 + 1500, finish);
+})();
+</script>

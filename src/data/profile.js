@@ -158,7 +158,7 @@ export const profile = {
     fr: {
       metaDescription: 'Portfolio de Peri, étudiante en intelligence artificielle.',
       hint: 'Clique sur les objets du studio',
-      swipeHint: '← glisse pour tourner autour de la chambre →',
+      swipeHint: '← glisse pour explorer →',
       menuTitle: 'Accès rapide',
       soundOn: 'Son : activé',
       soundOff: 'Son : coupé',
@@ -186,7 +186,6 @@ export const profile = {
       contactTitle: 'Chambre noire',
       contactIntro: 'La lumière rouge est allumée, mais tu peux frapper :',
       vinylsTitle: 'Sur la platine',
-      roomCredit: 'Chambre 3D créée par',
       booksTitle: 'Ma bibliothèque',
       listen: 'Écouter sur Spotify',
       footer: 'Développé en chambre noire avec Astro',
@@ -194,7 +193,7 @@ export const profile = {
     en: {
       metaDescription: 'Portfolio of Peri, artificial intelligence student.',
       hint: 'Click the objects in the studio',
-      swipeHint: '← drag to look around the room →',
+      swipeHint: '← swipe to explore →',
       menuTitle: 'Quick access',
       soundOn: 'Sound: on',
       soundOff: 'Sound: off',
@@ -222,7 +221,6 @@ export const profile = {
       contactTitle: 'Darkroom',
       contactIntro: "The red light is on, but feel free to knock:",
       vinylsTitle: 'On the turntable',
-      roomCredit: '3D room made by',
       booksTitle: 'My bookshelf',
       listen: 'Listen on Spotify',
       footer: 'Developed in the darkroom with Astro',

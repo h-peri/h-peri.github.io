@@ -80,19 +80,10 @@ document.querySelectorAll('[data-lang-link]').forEach((a) =>
   a.addEventListener('click', () => store.set('lang', a.dataset.langLink)),
 );
 
-// ---------- Chambre : l'image s'incline un peu avec la souris ou le téléphone ----------
-const room = document.querySelector('[data-room3d]');
-const view = room?.querySelector('.view');
-if (view && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const tilt = (x, y) => { view.style.transform = `scale(1.04) rotateX(${x}deg) rotateY(${y}deg)`; };
-  room.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const r = room.getBoundingClientRect();
-    tilt(-((e.clientY - r.top) / r.height - 0.5) * 7, ((e.clientX - r.left) / r.width - 0.5) * 10);
-  });
-  room.addEventListener('pointerleave', () => tilt(0, 0));
-  window.addEventListener('deviceorientation', (e) => {
-    if (e.gamma == null) return;
-    tilt(Math.max(-6, Math.min(6, -(e.beta - 45) / 6)), Math.max(-8, Math.min(8, e.gamma / 4)));
-  });
+// ---------- Mobile : centrer la scène ----------
+const wrap = document.querySelector('.scene-wrap');
+if (wrap && wrap.scrollWidth > wrap.clientWidth) {
+  wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2;
+  // on attend un peu : le centrage ci-dessus déclenche lui aussi un événement scroll
+  setTimeout(() => wrap.addEventListener('scroll', () => wrap.classList.add('scrolled'), { once: true }), 400);
 }

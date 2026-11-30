@@ -40,6 +40,14 @@ const skyline = (base, tones, minH, maxH, lit) => {
 back += skyline(124, ['#1a1038', '#1d123f', '#181033'], 30, 70, 0.18);
 back += skyline(124, ['#0f0a24', '#120c2b', '#0d081f'], 12, 44, 0.28);
 back += r(46, 70, 3, 16, '#ff3ea5') + r(45, 69, 5, 1, '#ff3ea566') + r(300, 78, 12, 3, '#3ef2ff') + r(90, 88, 8, 2, '#f5d547aa');
+// enseigne lumineuse, pluie, véhicules volants
+back += r(24, 52, 34, 12, '#07040f') + r(25, 53, 32, 10, '#2a0d33') + r(25, 53, 32, 1, '#ff3ea5') + r(25, 62, 32, 1, '#ff3ea5') + r(28, 56, 26, 4, '#3ef2ff55') + r(40, 64, 1, 8, '#07040f');
+back += r(232, 40, 4, 22, '#2a0d33') + r(233, 42, 2, 18, '#f5d547aa');
+[[150, 30], [210, 22], [280, 44], [60, 38]].forEach(([x, y]) => (back += r(x, y, 2, 1, '#ff2a3a') + r(x + 4, y, 2, 1, '#fff6d8') + r(x - 3, y, 3, 1, '#ff2a3a33')));
+for (let i = 0; i < 70; i++) {
+  const x = 8 + Math.floor(rand() * 368), y = 6 + Math.floor(rand() * 112), l = 3 + Math.floor(rand() * 4);
+  back += line(x, y, x - 1, y + l, rand() < 0.5 ? '#9fa8ff26' : '#c9b8ff1a');
+}
 // stores : lattes horizontales
 let blinds = '';
 for (let y = 4; y < 124; y += 7) {
@@ -68,8 +76,11 @@ function frond(x0, y0, len, angle, droop, seed) {
   return s;
 }
 let plants = '';
+plants += frond(-2, -2, 30, 0.9, 0.6, 5) + frond(-2, -2, 26, 0.3, 0.5, 6) + frond(386, -2, 26, Math.PI - 0.35, -0.5, 7);
 [[0.15, 0.9, 52], [0.55, 1.1, 46], [1.0, 0.7, 38], [-0.15, 1.3, 40]].forEach(([a, d, l], i) => (plants += frond(-2, -2, l, a, d, 11 + i)));
 [[Math.PI - 0.2, -0.9, 48], [Math.PI - 0.6, -1.0, 40], [Math.PI - 1.0, -0.6, 30]].forEach(([a, d, l], i) => (plants += frond(386, -2, l, a, d, 31 + i)));
+plants += r(-2, -2, 18, 10, '#07040f') + r(-2, -2, 17, 9, '#6b3a2e') + r(-2, 4, 17, 2, '#4a271f') + r(0, -2, 1, 8, '#9a5a44') + r(4, 1, 10, 1, '#ff6bbd55');
+plants += r(370, -2, 16, 9, '#07040f') + r(371, -2, 15, 8, '#6b3a2e') + r(371, 3, 15, 2, '#4a271f') + r(371, -2, 1, 7, '#ff6bbd');
 
 // ---------- Néon rose vertical à droite ----------
 const neonTube = r(370, 0, 4, 150, '#ff3ea5') + r(371, 0, 2, 150, '#ffd6ee');
@@ -77,6 +88,19 @@ const neonTube = r(370, 0, 4, 150, '#ff3ea5') + r(371, 0, 2, 150, '#ffd6ee');
 // ---------- Bureau ----------
 let desk = r(0, 150, W, 66, '#1a1430') + r(0, 150, W, 2, '#3a2d5c') + r(0, 152, W, 1, '#0d0a1c');
 for (let i = 0; i < 26; i++) desk += r(Math.floor(rand() * W), 156 + Math.floor(rand() * 58), 6 + Math.floor(rand() * 20), 1, '#ffffff07');
+for (let y = 161; y < H; y += 10) desk += r(0, y, W, 1, '#120e24');
+for (let i = 0; i < 40; i++) {
+  const x = Math.floor(rand() * W), y = 154 + Math.floor(rand() * 60);
+  desk += r(x, y, 3 + Math.floor(rand() * 10), 1, rand() < 0.5 ? '#231b3d' : '#150f28');
+}
+// rayons de lumière qui passent entre les lattes
+let lightRays = '';
+[[150, 22], [196, 16], [232, 26], [286, 14]].forEach(([x0, w]) => {
+  for (let y = 153; y < H; y++) lightRays += r(Math.round(x0 + (y - 153) * 0.55), y, w, 1, '#ff8fd016');
+});
+// ombres (tramées) sous les objets
+const shadow = (x, y, w, h) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="url(#dDark)" opacity=".55"/>`;
+const shadows = shadow(52, 203, 50, 6) + shadow(212, 213, 112, 6) + shadow(349, 206, 34, 5) + shadow(300, 152, 12, 2) + shadow(99, 152, 9, 2) + shadow(57, 151, 32, 3) + shadow(334, 152, 22, 2) + shadow(192, 165, 50, 4);
 
 // ---------- Écran cathodique ----------
 const MX = 108, MY = 10, MW = 168, MH = 146;
@@ -86,6 +110,15 @@ let monitor =
   rr(MX + 1, MY + 1, MW - 2, MH - 3, '#b4adc9', 4) +
   r(MX + 4, MY + 2, MW - 8, 1, '#ddd7ea') + r(MX + 2, MY + 4, 1, MH - 10, '#cfc8de') +
   r(MX + MW - 3, MY + 4, 1, MH - 8, '#79728f') + r(MX + 4, MY + MH - 3, MW - 8, 2, '#6c6584');
+// modelé du boîtier : haut éclairé, bas dans l'ombre, bord droit rosé par le néon
+monitor += r(MX + 3, MY + 3, MW - 6, 8, '#c3bdd6') + r(MX + 3, MY + 11, MW - 6, 2, '#bab4cf');
+monitor += `<rect x="${MX + 3}" y="${MY + 11}" width="${MW - 6}" height="2" fill="url(#dLight)" opacity=".25"/>`;
+monitor += r(MX + 3, MY + MH - 24, MW - 6, 20, '#a8a1bf') + `<rect x="${MX + 3}" y="${MY + MH - 28}" width="${MW - 6}" height="4" fill="url(#dDark)" opacity=".12"/>`;
+monitor += r(MX + MW - 5, MY + 6, 2, MH - 12, '#d6a6d8') + r(MX + MW - 3, MY + 6, 1, MH - 12, '#ff8fd0');
+monitor += `<rect x="${MX + MW - 9}" y="${MY + 6}" width="4" height="${MH - 12}" fill="url(#dPink)" opacity=".35"/>`;
+monitor += r(MX + 3, MY + 6, 1, MH - 14, '#e6e1f0');
+for (let i = 0; i < 12; i++) monitor += r(MX + 22 + i * 4, MY + MH - 7, 2, 3, '#7d7696') + r(MX + 22 + i * 4, MY + MH - 7, 2, 1, '#5f5878');
+for (let i = 0; i < 12; i++) monitor += r(MX + 98 + i * 4, MY + MH - 7, 2, 3, '#7d7696') + r(MX + 98 + i * 4, MY + MH - 7, 2, 1, '#5f5878');
 monitor += rr(MX + 12, MY + 16, MW - 24, 104, '#6c6584', 3) + rr(MX + 13, MY + 17, MW - 26, 102, '#2a2338', 3);
 monitor += r(MX + 54, MY + MH, 60, 4, '#6c6584') + r(MX + 46, MY + MH + 3, 76, 3, '#4d4763') + r(MX + 46, MY + MH + 3, 76, 1, '#8f88a8');
 const stickers =
@@ -128,6 +161,38 @@ const menu = [
 ];
 const menuX = SX + 40, menuY = SY + 44, menuStep = 7.6;
 
+// reflets et coins sombres de la vitre bombée
+let glass = `<rect x="${SX + 2}" y="${SY + 2}" width="${SW - 4}" height="5" fill="url(#dDark)" opacity=".35"/><rect x="${SX + 2}" y="${SY + SH - 7}" width="${SW - 4}" height="5" fill="url(#dDark)" opacity=".35"/>`;
+glass += `<rect x="${SX + 2}" y="${SY + 2}" width="4" height="${SH - 4}" fill="url(#dDark)" opacity=".3"/><rect x="${SX + SW - 6}" y="${SY + 2}" width="4" height="${SH - 4}" fill="url(#dDark)" opacity=".3"/>`;
+for (let i = 0; i < 26; i++) glass += r(SX + SW - 40 + i, SY + 4 + i, 6, 1, '#ffffff0d');
+for (let i = 0; i < 12; i++) glass += r(SX + SW - 24 + i, SY + 4 + i, 3, 1, '#ffffff12');
+glass += r(SX + 6, SY + 4, 18, 1, '#ffffff14') + r(SX + 4, SY + 6, 1, 12, '#ffffff10');
+
+// ---------- Casque audio accroché au coin de l'écran ----------
+let headphones = '';
+for (let a = Math.PI; a < Math.PI * 1.62; a += 0.04) {
+  const x = Math.round(MX + 8 + Math.cos(a) * 13), y = Math.round(MY + 30 + Math.sin(a) * 26);
+  headphones += r(x, y, 3, 3, '#141022') + r(x, y, 2, 1, '#3a3352');
+}
+headphones += rr(MX - 9, MY + 30, 9, 16, '#07040f', 2) + rr(MX - 8, MY + 30, 8, 15, '#2b2540', 2) + r(MX - 6, MY + 32, 2, 11, '#ff3ea5') + r(MX - 2, MY + 31, 1, 13, '#4a4166');
+
+// ---------- Petits objets sur le bureau ----------
+const floppy = (x, y, c, lab) =>
+  r(x + 1, y + 1, 15, 14, '#07040f') + r(x, y, 15, 14, c) + r(x + 4, y, 7, 5, '#c9c4d6') + r(x + 8, y + 1, 2, 3, '#4d4763') +
+  r(x + 2, y + 7, 11, 7, '#efe9dc') + r(x + 3, y + 9, 8, 1, lab) + r(x + 3, y + 11, 5, 1, lab) + r(x, y, 15, 1, '#ffffff33');
+const cassette =
+  r(119, 162, 26, 13, '#07040f') + r(118, 161, 26, 12, '#2b2540') + r(120, 163, 22, 6, '#f5d547') + r(120, 163, 22, 2, '#ff3ea5') +
+  disc(126, 167, 2, '#1a1426') + disc(136, 167, 2, '#1a1426') + r(129, 166, 4, 2, '#3a2d5c') + r(118, 161, 26, 1, '#5d527f');
+const sticky = r(221, 163, 13, 11, '#07040f') + r(220, 162, 13, 11, '#7dff9a') + r(222, 165, 9, 1, '#2f8a5c') + r(222, 168, 6, 1, '#2f8a5c') + r(220, 162, 13, 1, '#b7ffc8');
+const penCup =
+  line(281, 132, 279, 118, '#f5d547', 2) + r(278, 116, 2, 2, '#ff8fd0') + line(285, 132, 287, 120, '#3ef2ff', 2) + r(287, 118, 2, 2, '#1a1426') +
+  line(283, 132, 283, 114, '#ff3ea5', 1) + r(278, 131, 12, 21, '#07040f') + r(278, 130, 11, 21, '#5b3d8a') + r(279, 131, 2, 19, '#8a6bc4') +
+  r(278, 130, 11, 2, '#3a2560') + r(282, 138, 4, 4, '#ff3ea5');
+const deskBits = floppy(244, 157, '#ff3ea5', '#3a3352') + floppy(258, 159, '#3ef2ff', '#d1284f') + cassette + sticky;
+// câble de l'écran qui traverse le bureau
+let cable = '';
+for (let x = 92; x < 112; x++) cable += r(x, Math.round(158 + Math.sin((x - 92) / 4) * 2), 1, 2, '#07040f');
+
 // ---------- Clavier ----------
 let keyboard = rr(104, 176, 214, 40, '#0a0814', 3) + rr(106, 174, 210, 40, '#2b2540', 3) + r(108, 175, 206, 1, '#4a4166');
 for (let row = 0; row < 5; row++) {
@@ -138,6 +203,7 @@ for (let row = 0; row < 5; row++) {
     if (w < 6) break;
     const c = rand() < 0.05 ? '#ff3ea5' : row === 4 ? '#453c63' : '#3c3456';
     keyboard += r(x, 179 + row * 7, w - 1, 6, '#1a1528') + r(x, 179 + row * 7, w - 1, 5, c) + r(x + 1, 179 + row * 7, w - 3, 1, '#5d527f');
+    if (w < 20 && rand() < 0.7) keyboard += r(x + 2, 181 + row * 7, 2, 1, c === '#ff3ea5' ? '#ffd6ee' : '#8a80b0');
     x += w + 1;
   }
 }
@@ -170,8 +236,10 @@ const flashLed = r(49, camY + 3, 2, 1, '#fff6a8');
 // ---------- Platine vinyle (premier plan gauche) ----------
 const v0 = profile.vinyls[0];
 let turntable = rr(6, 166, 90, 40, '#0a0814', 3) + rr(6, 164, 90, 38, '#5a3a2a', 3) + r(8, 165, 86, 1, '#8a5c40') + r(8, 196, 86, 4, '#3d271c');
+for (let y = 168; y < 196; y += 3) turntable += r(10 + ((y * 7) % 20), y, 20 + ((y * 13) % 30), 1, '#4d3122');
 turntable += disc(40, 182, 15, '#111018') + disc(40, 182, 13, '#1c1a26');
 for (let k = 5; k < 13; k += 3) turntable += `<circle cx="40.5" cy="182.5" r="${k}" fill="none" stroke="#2a2836" stroke-width=".6"/>`;
+turntable += line(30, 172, 36, 169, '#ffffff22') + line(46, 195, 52, 191, '#ffffff14');
 turntable += disc(40, 182, 4, '#ff3ea5') + r(40, 182, 1, 1, '#ffd6ee');
 turntable += r(76, 170, 5, 5, '#b4adc9') + line(78, 172, 70, 194, '#ddd7ea') + r(66, 192, 6, 3, '#b4adc9');
 turntable += r(84, 192, 4, 2, '#7dff9a') + r(84, 186, 4, 2, '#3a3352');
@@ -226,6 +294,10 @@ const spark = (x, y, d = 0) =>
     <radialGradient id="glowPink"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".35" /><stop offset="1" stop-color="#ff3ea5" stop-opacity="0" /></radialGradient>
     <radialGradient id="glowScreen"><stop offset="0" stop-color="#b04bff" stop-opacity=".28" /><stop offset="1" stop-color="#b04bff" stop-opacity="0" /></radialGradient>
     <radialGradient id="screenFill" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a0f3e" /><stop offset="1" stop-color="#0d0418" /></radialGradient>
+    <pattern id="dDark" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" /><rect x="1" y="1" width="1" height="1" fill="#000" /></pattern>
+    <pattern id="dLight" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" /><rect x="1" y="1" width="1" height="1" fill="#fff" /></pattern>
+    <pattern id="dPink" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#ff3ea5" /><rect x="1" y="1" width="1" height="1" fill="#ff3ea5" /></pattern>
+    <pattern id="dPurple" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#b04bff" /><rect x="1" y="1" width="1" height="1" fill="#b04bff" /></pattern>
     <filter id="neon" x="-20%" y="-50%" width="140%" height="200%">
       <feGaussianBlur stdDeviation="1.6" result="b" />
       <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -242,10 +314,12 @@ const spark = (x, y, d = 0) =>
   <Fragment set:html={plants} />
 
   <!-- Bureau -->
-  <Fragment set:html={desk} />
+  <Fragment set:html={desk + lightRays} />
+  <ellipse cx="192" cy="170" rx="120" ry="14" fill="url(#dPurple)" opacity=".12" />
+  <Fragment set:html={shadows + cable} />
 
   <!-- Écran -->
-  <Fragment set:html={monitor + stickers + bezelBottom} />
+  <Fragment set:html={monitor + stickers + bezelBottom + headphones} />
   <g class="pulse"><Fragment set:html={powerLed} /></g>
   <Fragment set:html={screenBg} />
   <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
@@ -261,8 +335,10 @@ const spark = (x, y, d = 0) =>
       <text x={menuX} y={menuY + i * menuStep}>{label}</text>
     </g>
   ))}
+  <Fragment set:html={glass} />
   <text class="screen-ver" x={SX + SW - 5} y={SY + SH - 3} text-anchor="end">v.{new Date().getFullYear()}</text>
 
+  <Fragment set:html={penCup + deskBits} />
   <!-- Canette -->
   <Fragment set:html={can} />
 

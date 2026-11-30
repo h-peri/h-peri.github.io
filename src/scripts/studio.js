@@ -84,7 +84,7 @@ document.querySelectorAll('[data-lang-link]').forEach((a) =>
 const room = document.querySelector('[data-room3d]');
 const view = room?.querySelector('.view');
 if (view && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const tilt = (x, y) => { view.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`; };
+  const tilt = (x, y) => { view.style.transform = `scale(1.04) rotateX(${x}deg) rotateY(${y}deg)`; };
   room.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     const r = room.getBoundingClientRect();

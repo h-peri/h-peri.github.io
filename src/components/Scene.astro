@@ -2,26 +2,26 @@
 // La chambre : room 3D de miriammmm sur rooms.xyz (utilisée avec son accord),
 // vue de face en plein écran. L'image s'incline un peu avec la souris.
 // Des zones cliquables par-dessus ouvrent les panneaux.
-// Pour déplacer une zone : modifier x, y, w, h (en pixels de l'image 1141 x 909).
+// Pour déplacer une zone : modifier x, y, w, h (en pixels de l'image 1088 x 872).
 import { profile } from '../data/profile.js';
 import { sprite } from '../lib/pixel.js';
 
 const { lang } = Astro.props;
 const t = profile.ui[lang];
 const o = t.objects;
-const W = 1141, H = 909;
+const W = 1088, H = 872;
 
 const zones = [
-  { open: 'projects', sound: 'paper', label: o.prints, x: 445, y: 6, w: 390, h: 230 },
-  { open: 'passions', sound: 'paper', label: o.moodboard, x: 15, y: 15, w: 420, h: 240 },
-  { open: 'books', sound: 'paper', label: o.books, x: 728, y: 288, w: 156, h: 108 },
-  { open: 'contact', sound: 'door', label: o.door, x: 702, y: 612, w: 110, h: 150 },
-  { open: 'vinyls', sound: 'vinyl', label: o.vinyls, x: 815, y: 612, w: 285, h: 105, vinyl: 0 },
-  { open: 'skills', sound: 'film', label: o.film, x: 335, y: 770, w: 95, h: 95 },
-  { open: 'about', sound: 'shutter', label: o.camera, x: 4, y: 545, w: 140, h: 160, flash: true },
+  { open: 'projects', sound: 'paper', label: o.prints, x: 437, y: 6, w: 390, h: 230 },
+  { open: 'passions', sound: 'paper', label: o.moodboard, x: 7, y: 15, w: 420, h: 240 },
+  { open: 'books', sound: 'paper', label: o.books, x: 720, y: 288, w: 156, h: 108 },
+  { open: 'contact', sound: 'door', label: o.door, x: 694, y: 612, w: 110, h: 150 },
+  { open: 'vinyls', sound: 'vinyl', label: o.vinyls, x: 807, y: 612, w: 278, h: 105, vinyl: 0 },
+  { open: 'skills', sound: 'film', label: o.film, x: 327, y: 770, w: 95, h: 95 },
+  { open: 'about', sound: 'shutter', label: o.camera, x: 0, y: 545, w: 140, h: 160, flash: true },
 ];
 
-const k = H / 330; // taille des étiquettes
+const k = H / 480; // taille des étiquettes
 
 // Étiquette (agrandie pour la taille de l'image)
 function tag(cx, y, label) {
@@ -48,7 +48,7 @@ const spark = (x, y, d = 0) =>
       >
         <rect class="hit" x={z.x} y={z.y} width={z.w} height={z.h} rx={k * 3} style={`stroke-width:${k * 1.2};stroke-dasharray:${k * 4} ${k * 3}`} />
         <Fragment set:html={spark(z.x + z.w - k * 7, z.y + k * 2, (i * 0.37) % 1.5)} />
-        <Fragment set:html={tag(z.x + z.w / 2, Math.max(4, z.y - k * 12.5), z.label)} />
+        <Fragment set:html={tag(z.x + z.w / 2, Math.max(26, z.y - k * 12.5), z.label)} />
       </g>
     ))}
   </svg>

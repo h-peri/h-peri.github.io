@@ -5,7 +5,7 @@
 import { profile } from '../data/profile.js';
 import { r, sprite, disc, line, text, textWidth, sleeve, rng } from '../lib/pixel.js';
 
-const { lang } = Astro.props;
+const { lang, repoCount = 0 } = Astro.props;
 const t = profile.ui[lang];
 const o = t.objects;
 const W = 384, H = 216;
@@ -154,24 +154,50 @@ const menu = [
 ];
 // Écran façon vieil ordinateur : barre date/heure, liste de fichiers, fiche détail, aide en bas
 const fr = lang === 'fr';
-const INK = '#ff8fd0', DIM = '#b45a96', INV = '#1a0614';
+const plain = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // pas d'accents sur un vieil écran
+const INK = '#ff8fd0', DIM = '#a04a86', INV = '#1a0614';
 const actions = fr
-  ? { projects: 'LANCER', about: 'PROFIL', passions: 'VOIR', skills: 'LISTE', vinyls: 'JOUER', books: 'LIRE', contact: 'ÉCRIRE' }
+  ? { projects: 'LANCER', about: 'PROFIL', passions: 'VOIR', skills: 'LISTE', vinyls: 'JOUER', books: 'LIRE', contact: 'ECRIRE' }
   : { projects: 'RUN', about: 'PROFILE', passions: 'VIEW', skills: 'LIST', vinyls: 'PLAY', books: 'READ', contact: 'MAIL' };
 const kinds = fr
   ? { projects: 'PROGRAMMES', about: 'PROFIL', passions: 'IMAGES', skills: 'POLICE', vinyls: 'AUDIO', books: 'TEXTE', contact: 'MESSAGE' }
   : { projects: 'PROGRAMS', about: 'PROFILE', passions: 'IMAGES', skills: 'FONT', vinyls: 'AUDIO', books: 'TEXT', contact: 'MESSAGE' };
+// nombre d'éléments réels dans chaque section
+const counts = {
+  projects: repoCount || profile.featured.length,
+  about: 1,
+  passions: profile.passions.length,
+  skills: profile.skills.reduce((n, g) => n + g.items.length, 0),
+  vinyls: profile.vinyls.length,
+  books: profile.books.length,
+  contact: Object.keys(profile.contacts).length,
+};
 const L = SX + 6, R = SX + SW - 6;
-const menuY = SY + 13, menuStep = 7;
+const AR = R - 5; // bord droit de la colonne action (la barre de défilement est à droite)
+const QX = SX + 80; // bord droit de la colonne quantité
+const menuY = SY + 19, menuStep = 6;
 const rowY = (i) => menuY + i * menuStep;
-const right = (str, y, c) => text(str, R - textWidth(str), y, c);
+const rightAt = (str, xr, y, c) => text(str, xr - textWidth(str), y, c);
+const right = (str, y, c) => rightAt(str, R, y, c);
+const pad = (n) => String(n).padStart(2, '0');
 // partie fixe (peinte avec le décor)
-let osStatic = r(SX + 4, SY + 10, SW - 8, 1, INK) + r(SX + 4, SY + 63, SW - 8, 1, INK);
-const fLabels = fr ? ['PROPRIO', 'SUJET', 'TITRE', 'TYPE'] : ['OWNER', 'SUBJECT', 'TITLE', 'KIND'];
-const DX = L + 34, detY = SY + 65, rowsY = [0, 6, 13, 21];
-osStatic += fLabels.map((f, i) => text(f, L, detY + rowsY[i], INK)).join('');
-osStatic += text(profile.name, DX, detY, INK) + text('PORTFOLIO', DX, detY + 6, INK);
-osStatic += r(DX - 2, detY + 11, 66, 1, INK) + r(DX - 2, detY + 19, 66, 1, INK) + r(DX - 2, detY + 11, 1, 9, INK) + r(DX + 63, detY + 11, 1, 9, INK);
+const osTitle = 'PERI.OS';
+let osStatic = text(osTitle, Math.round(SX + (SW - textWidth(osTitle)) / 2), SY + 2, DIM);
+osStatic += r(SX + 4, SY + 9, SW - 8, 1, INK) + r(SX + 4, SY + 62, SW - 8, 1, INK);
+// en-têtes de colonnes
+const heads = fr ? ['NOM', 'QTE', 'ACTION'] : ['NAME', 'QTY', 'ACTION'];
+osStatic += text(heads[0], L, SY + 12, DIM) + rightAt(heads[1], QX, SY + 12, DIM) + rightAt(heads[2], AR, SY + 12, DIM);
+// barre de défilement
+for (let y = menuY; y < menuY + menu.length * menuStep - 1; y += 2) osStatic += r(SX + SW - 7, y, 2, 1, DIM);
+osStatic += r(SX + SW - 7, menuY, 2, 16, INK);
+// fiche détail
+const DX = L + 36, detY = SY + 64;
+const fLabels = fr ? ['PROPRIO', 'TITRE', 'TYPE', 'CODE'] : ['OWNER', 'TITLE', 'KIND', 'PASSWORD'];
+const fRows = [0, 7, 15, 21];
+osStatic += fLabels.map((f, i) => text(f, L, detY + fRows[i], INK)).join('');
+osStatic += text(profile.name, DX, detY, INK) + text(fr ? 'DISQUE' : 'DISK', SX + 84, detY, INK) + right('PX-87', detY, INK);
+osStatic += r(DX - 2, detY + 5, 66, 1, INK) + r(DX - 2, detY + 13, 66, 1, INK) + r(DX - 2, detY + 5, 1, 9, INK) + r(DX + 63, detY + 5, 1, 9, INK);
+osStatic += text('********', DX, detY + 21, INK);
 const help = fr ? 'CHOISIS UN FICHIER ET VALIDE' : 'SELECT A FILE AND CONFIRM';
 osStatic += r(SX + 4, SY + SH - 8, SW - 8, 7, '#4a1040') + text(help, Math.round(SX + (SW - textWidth(help)) / 2), SY + SH - 7, INK);
 // date et heure (mises à jour en direct par le script)
@@ -396,6 +422,7 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
       <pattern id="dLight" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" /><rect x="1" y="1" width="1" height="1" fill="#fff" /></pattern>
       <pattern id="dPink" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#ff3ea5" /><rect x="1" y="1" width="1" height="1" fill="#ff3ea5" /></pattern>
       <pattern id="dPurple" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#b04bff" /><rect x="1" y="1" width="1" height="1" fill="#b04bff" /></pattern>
+      <filter id="phos" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".45" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       <filter id="neon" x="-20%" y="-50%" width="140%" height="200%">
         <feGaussianBlur stdDeviation="1.6" result="b" />
         <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -411,7 +438,8 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     <ellipse cx="192" cy="170" rx="120" ry="14" fill="url(#dPurple)" opacity=".12" />
     <Fragment set:html={shadows + cable + monitor + stickers + bezelBottom + headphones + screenBg} />
     <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
-    <Fragment set:html={osStatic + glass + cat + catZ + cereal + penCup + mat.replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${x}" y="${y - 8}"`) + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + robot + alien + keyboard.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + controller.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + turntable + leanSleeve + joystick + donut + phone + bits} />
+    <g filter="url(#phos)"><Fragment set:html={osStatic} /></g>
+    <Fragment set:html={glass + cat + catZ + cereal + penCup + mat.replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${x}" y="${y - 8}"`) + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + robot + alien + keyboard.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + controller.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + turntable + leanSleeve + joystick + donut + phone + bits} />
   </svg>
 
   <canvas class="desk-canvas" data-canvas width={VW} height={VH} data-cover={coverSrc} data-cover-x={34 - VX} data-cover-y={150 - VY} data-cover-size="24" hidden aria-hidden="true"></canvas>
@@ -422,20 +450,21 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     <g class="steam"><Fragment set:html={steam} /></g>
     <g class="steam" style="animation-delay:-1.4s"><Fragment set:html={noodleSteam} /></g>
 
-    <g class="os" data-os>
-      <g class="os-clock" data-clock data-x={L} data-r={R} data-y={SY + 3} data-c={INK}>
-        <Fragment set:html={text(fmtDate(stamp), L, SY + 3, INK) + right(fmtTime(stamp), SY + 3, INK)} />
+    <g class="os" data-os filter="url(#phos)">
+      <g class="caret"><Fragment set:html={r(Math.round(SX + (SW + textWidth(osTitle)) / 2) + 2, SY + 3, 2, 2, INK)} /></g>
+      <g class="os-clock" data-clock data-x={L} data-r={R} data-y={SY + 2} data-c={INK}>
+        <Fragment set:html={text(fmtDate(stamp), L, SY + 2, INK) + right(fmtTime(stamp), SY + 2, INK)} />
       </g>
       {menu.map(([id, sound, label], i) => (
         <g class={`hotspot menu-item${i === 0 ? ' on' : ''}`} data-open={id} data-sound={sound} data-vinyl={id === 'vinyls' ? 0 : undefined} data-flash={id === 'about' ? '' : undefined} role="button" tabindex="0" aria-label={label}>
-          <rect class="hit" x={SX + 4} y={rowY(i) - 1} width={SW - 8} height={menuStep} />
-          <g class="row"><Fragment set:html={text(label, L, rowY(i), INK) + right(actions[id], rowY(i), INK)} /></g>
+          <rect class="hit" x={SX + 4} y={rowY(i) - 1} width={SW - 13} height={menuStep + 1} />
+          <g class="row"><Fragment set:html={text(plain(label), L, rowY(i), INK) + rightAt(pad(counts[id]), QX, rowY(i), INK) + rightAt(actions[id], AR, rowY(i), INK)} /></g>
         </g>
       ))}
       {menu.map(([id, , label], i) => (
         <g class={`os-detail${i === 0 ? ' on' : ''}`} data-for={id}>
-          <Fragment set:html={text(label, DX, detY + 13, INK) + text(kinds[id], DX, detY + 21, INK)} />
-          <g class="caret"><Fragment set:html={r(DX + textWidth(label) + 2, detY + 13, 3, 5, INK)} /></g>
+          <Fragment set:html={text(plain(label), DX, detY + 7, INK) + text(kinds[id], DX, detY + 15, INK)} />
+          <g class="caret"><Fragment set:html={r(DX + textWidth(plain(label)) + 2, detY + 7, 3, 5, INK)} /></g>
         </g>
       ))}
     </g>

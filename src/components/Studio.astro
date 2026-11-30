@@ -33,7 +33,7 @@ const menu = [
 <main>
   <div class="stage">
     <div class="scene-wrap">
-      <Scene lang={lang} />
+      <Scene lang={lang} repoCount={repos.length} />
       <div class="dust" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
       <div class="flash" aria-hidden="true"></div>
     </div>

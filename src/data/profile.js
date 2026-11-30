@@ -157,7 +157,7 @@ export const profile = {
   ui: {
     fr: {
       metaDescription: 'Portfolio de Peri, étudiante en intelligence artificielle.',
-      hint: 'Clique sur les objets du studio',
+      hint: "Clique sur l'écran ou les objets du bureau",
       swipeHint: '← glisse pour explorer →',
       menuTitle: 'Accès rapide',
       soundOn: 'Son : activé',
@@ -192,7 +192,7 @@ export const profile = {
     },
     en: {
       metaDescription: 'Portfolio of Peri, artificial intelligence student.',
-      hint: 'Click the objects in the studio',
+      hint: 'Click the screen or the objects on the desk',
       swipeHint: '← swipe to explore →',
       menuTitle: 'Quick access',
       soundOn: 'Sound: on',

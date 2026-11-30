@@ -126,6 +126,18 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
 .hotspot:hover .tag, .hotspot:focus-visible .tag { opacity: 1; }
 @media (hover: none) { .tag { opacity: .9; } }
 .spark { animation: blink 1.4s steps(2) infinite; pointer-events: none; }
+
+/* Menu sur l'écran du bureau */
+.screen-sub { font-family: var(--pixel); font-size: 4.2px; fill: #3ef2ff; letter-spacing: .3px; text-transform: uppercase; }
+.screen-ver { font-family: var(--pixel); font-size: 3.6px; fill: #8f86c9; }
+.menu-item text { font-family: var(--pixel); font-size: 5.6px; fill: #eadfff; text-transform: uppercase; letter-spacing: .2px; }
+.menu-item .cursor { fill: #ff3ea5; opacity: 0; }
+.menu-item:hover, .menu-item:focus-visible { filter: drop-shadow(0 0 1.5px #ff3ea5); }
+.menu-item:hover text, .menu-item:focus-visible text { fill: #ff8fd0; }
+.menu-item:hover .cursor, .menu-item:focus-visible .cursor { opacity: 1; animation: blink .8s steps(2) infinite; }
+.menu-item:focus-visible .hit { stroke: none; }
+.steam { animation: steam 3s ease-in-out infinite; }
+@keyframes steam { 0%, 100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 .sleeve:hover { transform: translateY(-2px); }
 .book:hover, .book:focus-visible { transform: translateY(-3px); }
 

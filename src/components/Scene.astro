@@ -287,6 +287,73 @@ const phone =
   [0, 1, 2, 3, 4, 5, 6, 7].map((i) => r(Math.round(348 + Math.cos(i * 0.75 - 2.4) * 8), Math.round(190 + Math.sin(i * 0.75 - 2.4) * 8), 1, 1, '#4a1029')).join('') +
   line(318, 176, 308, 200, '#b8336c') + line(308, 200, 314, 212, '#b8336c');
 
+// ================= Le bazar : plein de petits objets =================
+// guirlande lumineuse en haut de la fenêtre
+let fairy = '';
+const fy = (x) => 7 + Math.round(6 * Math.sin(Math.PI * (((x - 8) % 92) / 92)));
+for (let x = 8; x < 376; x++) fairy += r(x, fy(x), 1, 1, '#07040f');
+const bulbs = ['#ff3ea5', '#f5d547', '#3ef2ff', '#7dff9a', '#ff8fd0'];
+for (let x = 14, k = 0; x < 372; x += 11, k++) {
+  const c = bulbs[k % bulbs.length], y = fy(x) + 1;
+  fairy += r(x - 1, y - 1, 4, 5, c + '33') + r(x, y, 2, 3, c) + r(x, y, 1, 1, '#ffffff');
+}
+// photos scotchées sur les stores
+const tapedPhoto = (x, y, bg, fg) => r(x, y, 12, 10, '#efe9dc') + r(x + 1, y + 1, 10, 7, bg) + r(x + 3, y + 3, 4, 4, fg) + r(x + 4, y - 1, 4, 2, '#f5d54799');
+const blindsStuff =
+  tapedPhoto(10, 40, '#2c1a4a', '#ff8fd0') + tapedPhoto(13, 54, '#0b2026', '#7dff9a') + tapedPhoto(9, 68, '#3a0f22', '#f5d547') +
+  r(250, 60, 10, 10, '#f5d547') + r(251, 62, 8, 1, '#b39a1e') + r(251, 65, 6, 1, '#b39a1e') + // post-it sur la vitre
+  r(262, 66, 9, 9, '#ff8fd0') + text('<3', 263, 68, '#7a1f55');
+// chat endormi sur l'écran
+const cat =
+  rr(186, 2, 32, 9, '#07040f', 3) + rr(187, 2, 30, 8, '#e0782f', 3) + r(190, 2, 24, 1, '#ffb070') + r(196, 5, 3, 4, '#b35a1e') + r(204, 4, 3, 5, '#b35a1e') + r(211, 5, 2, 4, '#b35a1e') + r(187, 9, 30, 1, '#8a3a12') +
+  rr(178, 3, 12, 8, '#e0782f', 2) + r(179, 1, 3, 3, '#e0782f') + r(186, 1, 3, 3, '#e0782f') + r(180, 2, 1, 1, '#ff8fd0') + r(187, 2, 1, 1, '#ff8fd0') +
+  r(181, 7, 2, 1, '#5a2a10') + r(185, 7, 2, 1, '#5a2a10') + r(183, 9, 1, 1, '#ff8fd0') +
+  line(216, 8, 219, 14, '#e0782f', 2) + line(219, 14, 217, 24, '#e0782f', 2) + r(217, 24, 2, 1, '#efe9dc');
+const catZ = text('Z', 170, -1, '#8f86c9') + r(165, 2, 2, 1, '#8f86c9');
+// petit robot en figurine
+const robot =
+  r(358, 128, 1, 3, '#b4adc9') + r(357, 127, 3, 1, '#ff3ea5') +
+  rr(354, 131, 10, 8, '#07040f', 1) + rr(354, 131, 9, 7, '#b4adc9', 1) + r(356, 133, 2, 2, '#3ef2ff') + r(360, 133, 2, 2, '#3ef2ff') + r(357, 136, 4, 1, '#4d4763') +
+  r(355, 139, 8, 8, '#e2558f') + r(355, 139, 2, 8, '#ff8fd0') + r(358, 141, 2, 2, '#f5d547') + r(353, 140, 2, 5, '#b4adc9') + r(363, 140, 2, 5, '#b4adc9') +
+  r(356, 147, 2, 4, '#4d4763') + r(360, 147, 2, 4, '#4d4763');
+// tapis de bureau sous le clavier
+let mat = rr(98, 170, 226, 46, '#07040f', 3) + rr(99, 169, 224, 46, '#2d1840', 3);
+for (let x = 102; x < 320; x += 3) mat += r(x, 171, 1, 1, '#ff3ea566');
+for (let y = 174; y < 214; y += 3) mat += r(101, y, 1, 1, '#ff3ea566') + r(320, y, 1, 1, '#ff3ea566');
+// taches de café
+let stains = '';
+[[232, 186, 7], [118, 205, 6], [210, 160, 5]].forEach(([cx, cy, rad]) => {
+  for (let a = 0; a < Math.PI * 2; a += 0.12) stains += r(Math.round(cx + Math.cos(a) * rad), Math.round(cy + Math.sin(a) * rad * 0.5), 1, 1, '#5a3a2a66');
+});
+// bol de nouilles instantanées avec baguettes
+const noodles =
+  line(290, 156, 302, 138, '#d8b27a', 1) + line(293, 156, 306, 141, '#c99a5a', 1) +
+  r(282, 155, 17, 3, '#07040f') + r(282, 154, 16, 2, '#c9c4d6') + r(283, 156, 15, 16, '#07040f') + r(283, 156, 14, 15, '#efe9dc') +
+  r(283, 160, 14, 4, '#d1284f') + r(286, 161, 8, 2, '#f5d547') + r(284, 157, 2, 13, '#ffffff') + r(295, 157, 2, 14, '#c9c4d6');
+const noodleSteam = line(287, 152, 285, 146, '#ffffff33') + line(285, 146, 288, 140, '#ffffff22');
+// téléphone portable posé
+const smartphone =
+  rr(225, 161, 12, 19, '#07040f', 2) + rr(225, 160, 11, 18, '#2b2540', 2) + r(226, 162, 9, 13, '#0b2026') +
+  r(227, 163, 7, 2, '#3ef2ff') + r(227, 166, 5, 1, '#3ef2ff88') + r(227, 168, 6, 1, '#ff8fd088') + r(227, 170, 4, 1, '#3ef2ff88') + r(229, 176, 3, 1, '#4a4166');
+// manette de jeu jetée sur le clavier
+const controller =
+  rr(264, 194, 34, 14, '#07040f', 4) + rr(264, 193, 33, 13, '#5b3d8a', 4) + rr(262, 197, 10, 12, '#5b3d8a', 3) + rr(289, 197, 10, 12, '#5b3d8a', 3) +
+  r(268, 194, 25, 1, '#8a6bc4') + r(268, 198, 6, 2, '#1a1426') + r(270, 196, 2, 6, '#1a1426') +
+  r(287, 196, 2, 2, '#ff3ea5') + r(290, 198, 2, 2, '#3ef2ff') + r(284, 198, 2, 2, '#f5d547') + r(287, 200, 2, 2, '#7dff9a') + r(277, 199, 3, 1, '#2b2540') + r(281, 199, 2, 1, '#2b2540');
+// boulettes de papier, pièces, clé USB, trombones, gomme
+const paperBall = (x, y) => disc(x, y, 3, '#c9c4d6') + r(x - 2, y - 2, 3, 1, '#efe9dc') + r(x - 1, y, 1, 1, '#8f88a8') + r(x + 1, y + 1, 2, 1, '#8f88a8') + r(x, y - 1, 1, 1, '#ffffff');
+const bits =
+  paperBall(101, 209) + paperBall(92, 212) + paperBall(304, 212) + paperBall(150, 166) +
+  disc(160, 166, 2, '#b39a1e') + disc(160, 166, 1, '#f5d547') + disc(164, 168, 2, '#b39a1e') + disc(164, 168, 1, '#f5d547') +
+  r(170, 162, 10, 4, '#07040f') + r(170, 161, 7, 4, '#3ef2ff') + r(177, 162, 3, 2, '#c9c4d6') + r(171, 162, 2, 1, '#a6fbff') +
+  r(186, 165, 5, 3, '#b4adc9') + r(187, 166, 3, 1, '#4d4763') + r(193, 163, 6, 3, '#ff8fd0') + r(193, 163, 2, 3, '#efe9dc') +
+  r(206, 162, 1, 9, '#f5d547') + r(206, 161, 1, 1, '#ff8fd0') + r(206, 171, 1, 1, '#1a1426') +
+  r(102, 158, 4, 2, '#c9c4d6') + r(103, 159, 2, 1, '#4d4763');
+// jeux en cartouches empilés à côté de la cassette
+const carts =
+  r(146, 165, 12, 9, '#07040f') + r(146, 164, 11, 8, '#7d7696') + r(148, 165, 7, 4, '#ff3ea5') +
+  r(147, 160, 12, 6, '#07040f') + r(147, 159, 11, 5, '#4d4763') + r(149, 160, 7, 3, '#3ef2ff');
+
 // Étiquette au survol, en police pixel
 function tag(cx, y, label) {
   const w = textWidth(label) + 8, x = Math.round(cx - w / 2);
@@ -319,13 +386,13 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
       <ellipse cx="192" cy="150" rx="150" ry="40" fill="url(#glowScreen)" />
     </g>
     <g filter="url(#neon)"><Fragment set:html={neonTube} /></g>
-    <Fragment set:html={plants + desk + lightRays} />
+    <Fragment set:html={blindsStuff + fairy + plants + desk + lightRays + stains} />
     <ellipse cx="192" cy="170" rx="120" ry="14" fill="url(#dPurple)" opacity=".12" />
     <Fragment set:html={shadows + cable + monitor + stickers + bezelBottom + headphones + screenBg} />
     <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
     <g filter="url(#neon)" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logo + swoosh} /></g>
     <g opacity=".6" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logoCore} /></g>
-    <Fragment set:html={subtitle + version + glass + penCup + deskBits + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + keyboard + leanSleeve + turntable + phone} />
+    <Fragment set:html={subtitle + version + glass + cat + catZ + penCup + robot + mat + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + keyboard + controller + leanSleeve + turntable + phone + bits} />
   </svg>
 
   <canvas class="desk-canvas" data-canvas width={W} height={H} data-cover={coverSrc} data-cover-x="2" data-cover-y="132" data-cover-size="24" hidden aria-hidden="true"></canvas>
@@ -334,6 +401,7 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
   <svg class="desk-ui" viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" role="group" aria-label={t.hint}>
     <g class="pulse"><Fragment set:html={powerLed} /></g>
     <g class="steam"><Fragment set:html={steam} /></g>
+    <g class="steam" style="animation-delay:-1.4s"><Fragment set:html={noodleSteam} /></g>
 
     {menu.map(([id, sound, label], i) => (
       <g class="hotspot menu-item" data-open={id} data-sound={sound} data-vinyl={id === 'vinyls' ? 0 : undefined} data-flash={id === 'about' ? '' : undefined} role="button" tabindex="0" aria-label={label}>

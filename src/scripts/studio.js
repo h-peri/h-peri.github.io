@@ -88,6 +88,19 @@ if (wrap && wrap.scrollWidth > wrap.clientWidth) {
   setTimeout(() => wrap.addEventListener('scroll', () => wrap.classList.add('scrolled'), { once: true }), 400);
 }
 
+// Couleurs réduites + tramage (matrice de Bayer 4x4), comme dans les vieux jeux en pixel art
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function pixelate(ctx, w, h) {
+  let img;
+  try { img = ctx.getImageData(0, 0, w, h); } catch { return; }
+  const d = img.data, step = 20;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, t = (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.5) * step;
+    for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, Math.round((d[i + c] + t) / step) * step));
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
 // ---------- Bureau : peindre le dessin en 384 x 216 pour de vrais gros pixels ----------
 const desk = document.querySelector('[data-desk]');
 if (desk) {
@@ -110,6 +123,7 @@ if (desk) {
           ctx.fillStyle = '#00000070'; ctx.fillRect(x, y + n - 1, n, 1);
         } catch {}
       }
+      pixelate(ctx, canvas.width, canvas.height);
       canvas.hidden = false;
       desk.classList.add('painted');
     })

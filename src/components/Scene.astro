@@ -9,6 +9,7 @@ const { lang } = Astro.props;
 const t = profile.ui[lang];
 const o = t.objects;
 const W = 384, H = 216;
+const VX = 32, VY = 0, VW = 320, VH = 180; // cadrage serré autour de l'écran (gros pixels)
 const rand = rng(7);
 
 // Rectangle aux coins arrondis (en pixels)
@@ -149,6 +150,15 @@ const logoX = Math.round(SX + (SW - nameW) / 2), logoY = SY + 7;
 const logo = text(name, logoX, logoY, '#ff3ea5', ls, 1);
 const logoCore = text(name, logoX, logoY, '#ffc2e6', ls, 1);
 const swoosh = line(logoX - 6, logoY + 5 * ls + 4, logoX + nameW + 6, logoY + 5 * ls + 1, '#ff3ea5');
+let tails = '';
+{
+  let x = logoX;
+  for (const ch of name) {
+    const gw = textWidth(ch, ls, 1);
+    tails += line(x, logoY + 5 * ls - 1, x - 5, logoY + 5 * ls + 3, '#ff3ea5') + line(x + gw - 1, logoY, x + gw + 3, logoY - 4, '#ff3ea5');
+    x += gw + ls;
+  }
+}
 const skew = Math.round((logoY + 10) * Math.tan(Math.PI / 18)); // recentre le logo penché
 const menu = [
   ['projects', 'paper', o.prints],
@@ -255,7 +265,7 @@ turntable += line(30, 172, 36, 169, '#ffffff22') + line(46, 195, 52, 191, '#ffff
 turntable += disc(40, 182, 4, '#ff3ea5') + r(40, 182, 1, 1, '#ffd6ee');
 turntable += r(76, 170, 5, 5, '#b4adc9') + line(78, 172, 70, 194, '#ddd7ea') + r(66, 192, 6, 3, '#b4adc9');
 turntable += r(84, 192, 4, 2, '#7dff9a') + r(84, 186, 4, 2, '#3a3352');
-const leanSleeve = v0 ? sleeve({ ...v0, cover: undefined }, 2, 132, 24, 5) : '';
+const leanSleeve = v0 ? r(35, 151, 24, 24, '#07040f') + sleeve({ ...v0, cover: undefined }, 34, 150, 24, 5) : '';
 const coverSrc = v0?.cover ?? '';
 const note = sprite(['.##', '.#.', '.#.', '##.', '##.'], { '#': '#ff8fb0' });
 
@@ -312,10 +322,26 @@ const cat =
 const catZ = text('Z', 170, -1, '#8f86c9') + r(165, 2, 2, 1, '#8f86c9');
 // petit robot en figurine
 const robot =
-  r(358, 128, 1, 3, '#b4adc9') + r(357, 127, 3, 1, '#ff3ea5') +
-  rr(354, 131, 10, 8, '#07040f', 1) + rr(354, 131, 9, 7, '#b4adc9', 1) + r(356, 133, 2, 2, '#3ef2ff') + r(360, 133, 2, 2, '#3ef2ff') + r(357, 136, 4, 1, '#4d4763') +
-  r(355, 139, 8, 8, '#e2558f') + r(355, 139, 2, 8, '#ff8fd0') + r(358, 141, 2, 2, '#f5d547') + r(353, 140, 2, 5, '#b4adc9') + r(363, 140, 2, 5, '#b4adc9') +
-  r(356, 147, 2, 4, '#4d4763') + r(360, 147, 2, 4, '#4d4763');
+  r(331, 91, 1, 3, '#b4adc9') + r(330, 90, 3, 1, '#ff3ea5') +
+  rr(327, 94, 10, 8, '#07040f', 1) + rr(327, 94, 9, 7, '#b4adc9', 1) + r(329, 96, 2, 2, '#3ef2ff') + r(333, 96, 2, 2, '#3ef2ff') + r(330, 99, 4, 1, '#4d4763') +
+  r(328, 102, 8, 8, '#e2558f') + r(328, 102, 2, 8, '#ff8fd0') + r(331, 104, 2, 2, '#f5d547') + r(326, 103, 2, 5, '#b4adc9') + r(336, 103, 2, 5, '#b4adc9') +
+  r(329, 110, 2, 4, '#4d4763') + r(333, 110, 2, 4, '#4d4763');
+const alien =
+  rr(341, 104, 9, 8, '#07040f', 2) + rr(341, 104, 8, 7, '#7dff9a', 2) + r(342, 106, 2, 2, '#07040f') + r(346, 106, 2, 2, '#07040f') + r(342, 102, 1, 2, '#7dff9a') + r(347, 102, 1, 2, '#7dff9a') +
+  r(343, 111, 4, 4, '#2f8a5c') + r(342, 115, 2, 1, '#2f8a5c') + r(346, 115, 2, 1, '#2f8a5c');
+// boîte de céréales (mascotte maison) derrière les livres
+const cereal =
+  r(35, 64, 30, 62, '#07040f') + r(34, 63, 29, 61, '#6b2fb3') + r(34, 63, 29, 3, '#8f5ad9') + r(34, 63, 2, 61, '#8f5ad9') +
+  r(36, 68, 25, 8, '#f5d547') + text('ZAP', 40, 70, '#d1284f') +
+  disc(48, 88, 8, '#ff8fd0') + disc(48, 88, 6, '#ffb3d9') + r(44, 85, 3, 4, '#07040f') + r(51, 85, 3, 4, '#07040f') + r(45, 85, 1, 1, '#ffffff') + r(52, 85, 1, 1, '#ffffff') +
+  r(45, 92, 7, 1, '#07040f') + r(46, 93, 5, 1, '#d1284f') + r(40, 78, 2, 2, '#f5d547') + r(56, 96, 2, 2, '#3ef2ff') + r(38, 100, 2, 2, '#ff3ea5') +
+  [0, 1, 2, 3, 4].map((k) => disc(40 + k * 5, 106 + (k % 2) * 3, 2, '#d8a64a')).join('');
+// manette d'arcade
+const joystick =
+  r(72, 156, 24, 12, '#07040f') + r(71, 155, 23, 11, '#1d1930') + r(71, 155, 23, 1, '#3a3352') + r(74, 158, 4, 2, '#ff3ea5') + r(80, 158, 4, 2, '#3ef2ff') +
+  r(87, 144, 2, 12, '#4d4763') + disc(88, 142, 4, '#d1284f') + disc(87, 141, 2, '#ff6b8a') + r(86, 139, 1, 1, '#ffffff');
+// donut sur les disquettes
+const donut = disc(252, 152, 6, '#c98a4a') + disc(252, 151, 5, '#ff8fd0') + disc(252, 151, 1, '#1a1430') + r(249, 148, 1, 1, '#f5d547') + r(255, 150, 1, 1, '#3ef2ff') + r(251, 154, 1, 1, '#ffffff') + r(254, 147, 1, 1, '#7dff9a');
 // tapis de bureau sous le clavier
 let mat = rr(98, 170, 226, 46, '#07040f', 3) + rr(99, 169, 224, 46, '#2d1840', 3);
 for (let x = 102; x < 320; x += 3) mat += r(x, 171, 1, 1, '#ff3ea566');
@@ -366,7 +392,7 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
 
 <div class="scene desk-stack" data-desk>
   <!-- 1) Le dessin : affiché tel quel, puis peint en 384 x 216 sur le canvas pour des gros pixels -->
-  <svg class="desk-art" data-art xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} shape-rendering="crispEdges" aria-hidden="true">
+  <svg class="desk-art" data-art xmlns="http://www.w3.org/2000/svg" viewBox={`${VX} ${VY} ${VW} ${VH}`} width={VW} height={VH} shape-rendering="crispEdges" aria-hidden="true">
     <defs>
       <radialGradient id="glowPink"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".35" /><stop offset="1" stop-color="#ff3ea5" stop-opacity="0" /></radialGradient>
       <radialGradient id="glowScreen"><stop offset="0" stop-color="#b04bff" stop-opacity=".28" /><stop offset="1" stop-color="#b04bff" stop-opacity="0" /></radialGradient>
@@ -390,15 +416,15 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     <ellipse cx="192" cy="170" rx="120" ry="14" fill="url(#dPurple)" opacity=".12" />
     <Fragment set:html={shadows + cable + monitor + stickers + bezelBottom + headphones + screenBg} />
     <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
-    <g filter="url(#neon)" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logo + swoosh} /></g>
+    <g filter="url(#neon)" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logo + swoosh + tails} /></g>
     <g opacity=".6" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logoCore} /></g>
-    <Fragment set:html={subtitle + version + glass + cat + catZ + penCup + robot + mat + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + keyboard + controller + leanSleeve + turntable + phone + bits} />
+    <Fragment set:html={subtitle + version + glass + cat + catZ + cereal + penCup + mat.replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${x}" y="${y - 8}"`) + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + robot + alien + keyboard.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + controller.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + turntable + leanSleeve + joystick + donut + phone + bits} />
   </svg>
 
-  <canvas class="desk-canvas" data-canvas width={W} height={H} data-cover={coverSrc} data-cover-x="2" data-cover-y="132" data-cover-size="24" hidden aria-hidden="true"></canvas>
+  <canvas class="desk-canvas" data-canvas width={VW} height={VH} data-cover={coverSrc} data-cover-x={34 - VX} data-cover-y={150 - VY} data-cover-size="24" hidden aria-hidden="true"></canvas>
 
   <!-- 2) Par-dessus : zones cliquables, menu de l'écran et petites animations (même grille de pixels) -->
-  <svg class="desk-ui" viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" role="group" aria-label={t.hint}>
+  <svg class="desk-ui" viewBox={`${VX} ${VY} ${VW} ${VH}`} shape-rendering="crispEdges" role="group" aria-label={t.hint}>
     <g class="pulse"><Fragment set:html={powerLed} /></g>
     <g class="steam"><Fragment set:html={steam} /></g>
     <g class="steam" style="animation-delay:-1.4s"><Fragment set:html={noodleSteam} /></g>
@@ -438,19 +464,19 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     </g>
 
     <g class="hotspot" data-open="vinyls" data-vinyl="0" data-sound="vinyl" role="button" tabindex="0" aria-label={o.vinyls}>
-      <rect class="hit" x="0" y="130" width="98" height="78" />
+      <rect class="hit" x="32" y="150" width="66" height="30" />
       <g class="notes" aria-hidden="true">
         <g class="note" style="animation-delay:0s"><g transform="translate(36 160)"><Fragment set:html={note} /></g></g>
         <g class="note" style="animation-delay:1.3s"><g transform="translate(48 158)"><Fragment set:html={note} /></g></g>
       </g>
-      <Fragment set:html={tag(50, 204, o.vinyls)} />
-      <Fragment set:html={spark(90, 166, 0.4)} />
+      <Fragment set:html={tag(70, 168, o.vinyls)} />
+      <Fragment set:html={spark(92, 168, 0.4)} />
     </g>
 
     <g class="hotspot" data-open="contact" data-sound="door" role="button" tabindex="0" aria-label={o.door}>
       <rect class="hit" x="306" y="162" width="74" height="50" />
-      <Fragment set:html={tag(348, 151, o.door)} />
-      <Fragment set:html={spark(374, 166, 0.2)} />
+      <Fragment set:html={tag(334, 152, o.door)} />
+      <Fragment set:html={spark(340, 166, 0.2)} />
     </g>
   </svg>
 </div>

@@ -134,10 +134,13 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
 .desk-stack.painted .desk-art { visibility: hidden; }
 .desk-ui .hotspot:hover .hit, .desk-ui .hotspot:focus-visible .hit { fill: #fff3a014; stroke: #fff3a0; stroke-width: 1; stroke-dasharray: 2 2; }
 .desk-ui .hotspot:hover, .desk-ui .hotspot:focus-visible { filter: none; }
-.menu-item .cursor { opacity: 0; }
-.desk-ui .menu-item:hover .hit, .desk-ui .menu-item:focus-visible .hit { fill: #ff3ea533; stroke: none; }
-.menu-item:hover .label rect, .menu-item:focus-visible .label rect { fill: #ff8fd0; }
-.menu-item:hover .cursor, .menu-item:focus-visible .cursor { opacity: 1; animation: blink .8s steps(2) infinite; }
+/* Écran : liste de fichiers, la ligne choisie est inversée */
+.os .menu-item .hit { fill: transparent; stroke: none !important; }
+.os .menu-item.on .hit { fill: #ff8fd0; }
+.os .menu-item.on .row rect { fill: #1a0614; }
+.os-detail { display: none; }
+.os-detail.on { display: inline; }
+.os .caret { animation: blink 1s steps(2) infinite; }
 .tag text { display: none; }
 @media (max-width: 760px) { .desk-stack { width: calc(min(62svh, 440px) * 16 / 9); } }
 .steam { animation: steam 3s ease-in-out infinite; }

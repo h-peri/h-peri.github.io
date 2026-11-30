@@ -1,4 +1,5 @@
 import { play, setSound } from './sound.js';
+import { text, textWidth } from '../lib/pixel.js';
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -135,3 +136,28 @@ if (desk) {
     .catch(() => {}); // si ça échoue, le dessin SVG reste affiché
 }
 
+
+// ---------- Écran rétro : ligne sélectionnée + horloge en direct ----------
+const os = document.querySelector('[data-os]');
+if (os) {
+  const select = (item) => {
+    os.querySelectorAll('.menu-item.on, .os-detail.on').forEach((el) => el.classList.remove('on'));
+    item.classList.add('on');
+    os.querySelector(`.os-detail[data-for="${item.dataset.open}"]`)?.classList.add('on');
+  };
+  os.querySelectorAll('.menu-item').forEach((item) => {
+    item.addEventListener('pointerenter', () => select(item));
+    item.addEventListener('focus', () => select(item));
+  });
+
+  const clock = os.querySelector('[data-clock]');
+  const { x, r, y, c } = clock.dataset;
+  const tick = () => {
+    const d = new Date();
+    const date = `${d.getDate()}-${d.toLocaleString('en', { month: 'short' }).toUpperCase()}-${String(d.getFullYear()).slice(2)}`;
+    const time = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'AM' : 'PM'}`;
+    clock.innerHTML = text(date, +x, +y, c) + text(time, +r - textWidth(time), +y, c);
+  };
+  tick();
+  setInterval(tick, 15000);
+}

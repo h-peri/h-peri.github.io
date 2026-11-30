@@ -143,23 +143,6 @@ const powerLed = r(MX + 152, MY + 136, 3, 2, '#7dff9a');
 // ---------- Contenu de l'écran ----------
 const SX = MX + 14, SY = MY + 18, SW = MW - 28, SH = 100;
 const screenBg = rr(SX, SY, SW, SH, '#12061e', 3);
-const name = profile.name.toUpperCase().slice(0, 8);
-const ls = name.length > 5 ? 3 : 4;
-const nameW = textWidth(name, ls, 1);
-const logoX = Math.round(SX + (SW - nameW) / 2), logoY = SY + 7;
-const logo = text(name, logoX, logoY, '#ff3ea5', ls, 1);
-const logoCore = text(name, logoX, logoY, '#ffc2e6', ls, 1);
-const swoosh = line(logoX - 6, logoY + 5 * ls + 4, logoX + nameW + 6, logoY + 5 * ls + 1, '#ff3ea5');
-let tails = '';
-{
-  let x = logoX;
-  for (const ch of name) {
-    const gw = textWidth(ch, ls, 1);
-    tails += line(x, logoY + 5 * ls - 1, x - 5, logoY + 5 * ls + 3, '#ff3ea5') + line(x + gw - 1, logoY, x + gw + 3, logoY - 4, '#ff3ea5');
-    x += gw + ls;
-  }
-}
-const skew = Math.round((logoY + 10) * Math.tan(Math.PI / 18)); // recentre le logo penché
 const menu = [
   ['projects', 'paper', o.prints],
   ['about', 'shutter', o.camera],
@@ -169,20 +152,32 @@ const menu = [
   ['books', 'paper', o.books],
   ['contact', 'door', o.door],
 ];
-// sous-titre (police pixel), coupé en deux lignes s'il est trop long
-const subText = profile.tagline[lang].split('·')[0].trim();
-const subLines = [];
-for (const word of subText.split(' ')) {
-  const last = subLines[subLines.length - 1];
-  if (last && textWidth(last + ' ' + word) <= SW - 12) subLines[subLines.length - 1] = last + ' ' + word;
-  else subLines.push(word);
-}
-const subtitle = subLines.map((l, i) => text(l, Math.round(SX + (SW - textWidth(l)) / 2), SY + 32 + i * 7, '#3ef2ff')).join('');
-const menuStep = subLines.length > 1 ? 7 : 8;
-const menuY = SY + 34 + subLines.length * 7 + 2;
-const menuX = SX + Math.round((SW - Math.max(...menu.map(([, , l]) => textWidth(l)))) / 2) + 4;
-const version = text('V.' + new Date().getFullYear(), SX + SW - 6 - textWidth('V.' + new Date().getFullYear()), SY + SH - 9, '#8f86c9');
-
+// Écran façon vieil ordinateur : barre date/heure, liste de fichiers, fiche détail, aide en bas
+const fr = lang === 'fr';
+const INK = '#ff8fd0', DIM = '#b45a96', INV = '#1a0614';
+const actions = fr
+  ? { projects: 'LANCER', about: 'PROFIL', passions: 'VOIR', skills: 'LISTE', vinyls: 'JOUER', books: 'LIRE', contact: 'ÉCRIRE' }
+  : { projects: 'RUN', about: 'PROFILE', passions: 'VIEW', skills: 'LIST', vinyls: 'PLAY', books: 'READ', contact: 'MAIL' };
+const kinds = fr
+  ? { projects: 'PROGRAMMES', about: 'PROFIL', passions: 'IMAGES', skills: 'POLICE', vinyls: 'AUDIO', books: 'TEXTE', contact: 'MESSAGE' }
+  : { projects: 'PROGRAMS', about: 'PROFILE', passions: 'IMAGES', skills: 'FONT', vinyls: 'AUDIO', books: 'TEXT', contact: 'MESSAGE' };
+const L = SX + 6, R = SX + SW - 6;
+const menuY = SY + 13, menuStep = 7;
+const rowY = (i) => menuY + i * menuStep;
+const right = (str, y, c) => text(str, R - textWidth(str), y, c);
+// partie fixe (peinte avec le décor)
+let osStatic = r(SX + 4, SY + 10, SW - 8, 1, INK) + r(SX + 4, SY + 63, SW - 8, 1, INK);
+const fLabels = fr ? ['PROPRIO', 'SUJET', 'TITRE', 'TYPE'] : ['OWNER', 'SUBJECT', 'TITLE', 'KIND'];
+const DX = L + 34, detY = SY + 65, rowsY = [0, 6, 13, 21];
+osStatic += fLabels.map((f, i) => text(f, L, detY + rowsY[i], INK)).join('');
+osStatic += text(profile.name, DX, detY, INK) + text('PORTFOLIO', DX, detY + 6, INK);
+osStatic += r(DX - 2, detY + 11, 66, 1, INK) + r(DX - 2, detY + 19, 66, 1, INK) + r(DX - 2, detY + 11, 1, 9, INK) + r(DX + 63, detY + 11, 1, 9, INK);
+const help = fr ? 'CHOISIS UN FICHIER ET VALIDE' : 'SELECT A FILE AND CONFIRM';
+osStatic += r(SX + 4, SY + SH - 8, SW - 8, 7, '#4a1040') + text(help, Math.round(SX + (SW - textWidth(help)) / 2), SY + SH - 7, INK);
+// date et heure (mises à jour en direct par le script)
+const stamp = new Date();
+const fmtDate = (d) => `${d.getDate()}-${d.toLocaleString('en', { month: 'short' }).toUpperCase()}-${String(d.getFullYear()).slice(2)}`;
+const fmtTime = (d) => { const h = d.getHours() % 12 || 12; return `${h}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'AM' : 'PM'}`; };
 // reflets et coins sombres de la vitre bombée
 let glass = `<rect x="${SX + 2}" y="${SY + 2}" width="${SW - 4}" height="5" fill="url(#dDark)" opacity=".35"/><rect x="${SX + 2}" y="${SY + SH - 7}" width="${SW - 4}" height="5" fill="url(#dDark)" opacity=".35"/>`;
 glass += `<rect x="${SX + 2}" y="${SY + 2}" width="4" height="${SH - 4}" fill="url(#dDark)" opacity=".3"/><rect x="${SX + SW - 6}" y="${SY + 2}" width="4" height="${SH - 4}" fill="url(#dDark)" opacity=".3"/>`;
@@ -416,9 +411,7 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     <ellipse cx="192" cy="170" rx="120" ry="14" fill="url(#dPurple)" opacity=".12" />
     <Fragment set:html={shadows + cable + monitor + stickers + bezelBottom + headphones + screenBg} />
     <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
-    <g filter="url(#neon)" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logo + swoosh + tails} /></g>
-    <g opacity=".6" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logoCore} /></g>
-    <Fragment set:html={subtitle + version + glass + cat + catZ + cereal + penCup + mat.replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${x}" y="${y - 8}"`) + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + robot + alien + keyboard.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + controller.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + turntable + leanSleeve + joystick + donut + phone + bits} />
+    <Fragment set:html={osStatic + glass + cat + catZ + cereal + penCup + mat.replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${x}" y="${y - 8}"`) + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + robot + alien + keyboard.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + controller.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + turntable + leanSleeve + joystick + donut + phone + bits} />
   </svg>
 
   <canvas class="desk-canvas" data-canvas width={VW} height={VH} data-cover={coverSrc} data-cover-x={34 - VX} data-cover-y={150 - VY} data-cover-size="24" hidden aria-hidden="true"></canvas>
@@ -429,13 +422,23 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     <g class="steam"><Fragment set:html={steam} /></g>
     <g class="steam" style="animation-delay:-1.4s"><Fragment set:html={noodleSteam} /></g>
 
-    {menu.map(([id, sound, label], i) => (
-      <g class="hotspot menu-item" data-open={id} data-sound={sound} data-vinyl={id === 'vinyls' ? 0 : undefined} data-flash={id === 'about' ? '' : undefined} role="button" tabindex="0" aria-label={label}>
-        <rect class="hit" x={SX + 6} y={menuY + i * menuStep - 2} width={SW - 12} height={menuStep} />
-        <g class="cursor"><Fragment set:html={sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' }, menuX - 7, menuY + i * menuStep)} /></g>
-        <g class="label"><Fragment set:html={text(label, menuX, menuY + i * menuStep, '#eadfff')} /></g>
+    <g class="os" data-os>
+      <g class="os-clock" data-clock data-x={L} data-r={R} data-y={SY + 3} data-c={INK}>
+        <Fragment set:html={text(fmtDate(stamp), L, SY + 3, INK) + right(fmtTime(stamp), SY + 3, INK)} />
       </g>
-    ))}
+      {menu.map(([id, sound, label], i) => (
+        <g class={`hotspot menu-item${i === 0 ? ' on' : ''}`} data-open={id} data-sound={sound} data-vinyl={id === 'vinyls' ? 0 : undefined} data-flash={id === 'about' ? '' : undefined} role="button" tabindex="0" aria-label={label}>
+          <rect class="hit" x={SX + 4} y={rowY(i) - 1} width={SW - 8} height={menuStep} />
+          <g class="row"><Fragment set:html={text(label, L, rowY(i), INK) + right(actions[id], rowY(i), INK)} /></g>
+        </g>
+      ))}
+      {menu.map(([id, , label], i) => (
+        <g class={`os-detail${i === 0 ? ' on' : ''}`} data-for={id}>
+          <Fragment set:html={text(label, DX, detY + 13, INK) + text(kinds[id], DX, detY + 21, INK)} />
+          <g class="caret"><Fragment set:html={r(DX + textWidth(label) + 2, detY + 13, 3, 5, INK)} /></g>
+        </g>
+      ))}
+    </g>
 
     {bookStack.map((b) => (
       <g class="hotspot book" data-open="books" data-book={b.i} data-sound="paper" role="button" tabindex="0" aria-label={`${o.books} : ${b.label}`}>

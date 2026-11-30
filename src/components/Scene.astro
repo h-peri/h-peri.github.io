@@ -159,7 +159,19 @@ const menu = [
   ['books', 'paper', o.books],
   ['contact', 'door', o.door],
 ];
-const menuX = SX + 40, menuY = SY + 44, menuStep = 7.6;
+// sous-titre (police pixel), coupé en deux lignes s'il est trop long
+const subText = profile.tagline[lang].split('·')[0].trim();
+const subLines = [];
+for (const word of subText.split(' ')) {
+  const last = subLines[subLines.length - 1];
+  if (last && textWidth(last + ' ' + word) <= SW - 12) subLines[subLines.length - 1] = last + ' ' + word;
+  else subLines.push(word);
+}
+const subtitle = subLines.map((l, i) => text(l, Math.round(SX + (SW - textWidth(l)) / 2), SY + 32 + i * 7, '#3ef2ff')).join('');
+const menuStep = subLines.length > 1 ? 7 : 8;
+const menuY = SY + 34 + subLines.length * 7 + 2;
+const menuX = SX + Math.round((SW - Math.max(...menu.map(([, , l]) => textWidth(l)))) / 2) + 4;
+const version = text('V.' + new Date().getFullYear(), SX + SW - 6 - textWidth('V.' + new Date().getFullYear()), SY + SH - 9, '#8f86c9');
 
 // reflets et coins sombres de la vitre bombée
 let glass = `<rect x="${SX + 2}" y="${SY + 2}" width="${SW - 4}" height="5" fill="url(#dDark)" opacity=".35"/><rect x="${SX + 2}" y="${SY + SH - 7}" width="${SW - 4}" height="5" fill="url(#dDark)" opacity=".35"/>`;
@@ -243,7 +255,8 @@ turntable += line(30, 172, 36, 169, '#ffffff22') + line(46, 195, 52, 191, '#ffff
 turntable += disc(40, 182, 4, '#ff3ea5') + r(40, 182, 1, 1, '#ffd6ee');
 turntable += r(76, 170, 5, 5, '#b4adc9') + line(78, 172, 70, 194, '#ddd7ea') + r(66, 192, 6, 3, '#b4adc9');
 turntable += r(84, 192, 4, 2, '#7dff9a') + r(84, 186, 4, 2, '#3a3352');
-const leanSleeve = v0 ? sleeve(v0, 2, 132, 24, 5) : '';
+const leanSleeve = v0 ? sleeve({ ...v0, cover: undefined }, 2, 132, 24, 5) : '';
+const coverSrc = v0?.cover ?? '';
 const note = sprite(['.##', '.#.', '.#.', '##.', '##.'], { '#': '#ff8fb0' });
 
 // ---------- Mug fumant ----------
@@ -274,132 +287,102 @@ const phone =
   [0, 1, 2, 3, 4, 5, 6, 7].map((i) => r(Math.round(348 + Math.cos(i * 0.75 - 2.4) * 8), Math.round(190 + Math.sin(i * 0.75 - 2.4) * 8), 1, 1, '#4a1029')).join('') +
   line(318, 176, 308, 200, '#b8336c') + line(308, 200, 314, 212, '#b8336c');
 
-// Étiquette au survol
+// Étiquette au survol, en police pixel
 function tag(cx, y, label) {
-  const w = Math.max(24, Math.round(label.length * 4.2) + 8);
-  return `<g class="tag" aria-hidden="true"><rect x="${cx - w / 2}" y="${y}" width="${w}" height="11" fill="#07060f" stroke="#ff3ea5" stroke-width="1"/><text x="${cx}" y="${y + 8.5}" text-anchor="middle">${label}</text></g>`;
+  const w = textWidth(label) + 8, x = Math.round(cx - w / 2);
+  return `<g class="tag" aria-hidden="true">${r(x, y, w, 11, '#ff3ea5')}${r(x + 1, y + 1, w - 2, 9, '#07060f')}${text(label, x + 4, y + 4, '#fff3a0')}</g>`;
 }
 const spark = (x, y, d = 0) =>
   `<g class="spark" style="animation-delay:${d}s" aria-hidden="true">${sprite(['.#.', '###', '.#.'], { '#': '#fff6a8' }, x, y)}</g>`;
+const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
 ---
 
-<svg
-  class="scene desk"
-  viewBox={`0 0 ${W} ${H}`}
-  shape-rendering="crispEdges"
-  role="group"
-  aria-label={t.hint}
->
-  <defs>
-    <radialGradient id="glowPink"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".35" /><stop offset="1" stop-color="#ff3ea5" stop-opacity="0" /></radialGradient>
-    <radialGradient id="glowScreen"><stop offset="0" stop-color="#b04bff" stop-opacity=".28" /><stop offset="1" stop-color="#b04bff" stop-opacity="0" /></radialGradient>
-    <radialGradient id="screenFill" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a0f3e" /><stop offset="1" stop-color="#0d0418" /></radialGradient>
-    <pattern id="dDark" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" /><rect x="1" y="1" width="1" height="1" fill="#000" /></pattern>
-    <pattern id="dLight" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" /><rect x="1" y="1" width="1" height="1" fill="#fff" /></pattern>
-    <pattern id="dPink" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#ff3ea5" /><rect x="1" y="1" width="1" height="1" fill="#ff3ea5" /></pattern>
-    <pattern id="dPurple" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#b04bff" /><rect x="1" y="1" width="1" height="1" fill="#b04bff" /></pattern>
-    <filter id="neon" x="-20%" y="-50%" width="140%" height="200%">
-      <feGaussianBlur stdDeviation="1.6" result="b" />
-      <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-    </filter>
-  </defs>
-
-  <!-- Fenêtre, ville, stores -->
-  <Fragment set:html={back + blinds + frame} />
-  <g shape-rendering="auto">
-    <ellipse cx="372" cy="70" rx="60" ry="110" fill="url(#glowPink)" />
-    <ellipse cx="192" cy="150" rx="150" ry="40" fill="url(#glowScreen)" />
-  </g>
-  <g class="neon flicker-slow" filter="url(#neon)"><Fragment set:html={neonTube} /></g>
-  <Fragment set:html={plants} />
-
-  <!-- Bureau -->
-  <Fragment set:html={desk + lightRays} />
-  <ellipse cx="192" cy="170" rx="120" ry="14" fill="url(#dPurple)" opacity=".12" />
-  <Fragment set:html={shadows + cable} />
-
-  <!-- Écran -->
-  <Fragment set:html={monitor + stickers + bezelBottom + headphones} />
-  <g class="pulse"><Fragment set:html={powerLed} /></g>
-  <Fragment set:html={screenBg} />
-  <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
-  <g class="neon flicker" filter="url(#neon)" transform={`translate(${skew} 0) skewX(-10)`}>
-    <Fragment set:html={logo + swoosh} />
-  </g>
-  <g opacity=".6" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logoCore} /></g>
-  <text class="screen-sub" x={SX + SW / 2} y={SY + 36} text-anchor="middle">{profile.tagline[lang]}</text>
-  {menu.map(([id, sound, label], i) => (
-    <g class="hotspot menu-item" data-open={id} data-sound={sound} data-vinyl={id === 'vinyls' ? 0 : undefined} data-flash={id === 'about' ? '' : undefined} role="button" tabindex="0" aria-label={label}>
-      <rect class="hit" x={SX + 8} y={menuY + i * menuStep - 5.8} width={SW - 16} height={menuStep} />
-      <text class="cursor" x={menuX - 8} y={menuY + i * menuStep}>&gt;</text>
-      <text x={menuX} y={menuY + i * menuStep}>{label}</text>
+<div class="scene desk-stack" data-desk>
+  <!-- 1) Le dessin : affiché tel quel, puis peint en 384 x 216 sur le canvas pour des gros pixels -->
+  <svg class="desk-art" data-art xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} shape-rendering="crispEdges" aria-hidden="true">
+    <defs>
+      <radialGradient id="glowPink"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".35" /><stop offset="1" stop-color="#ff3ea5" stop-opacity="0" /></radialGradient>
+      <radialGradient id="glowScreen"><stop offset="0" stop-color="#b04bff" stop-opacity=".28" /><stop offset="1" stop-color="#b04bff" stop-opacity="0" /></radialGradient>
+      <radialGradient id="screenFill" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a0f3e" /><stop offset="1" stop-color="#0d0418" /></radialGradient>
+      <pattern id="dDark" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" /><rect x="1" y="1" width="1" height="1" fill="#000" /></pattern>
+      <pattern id="dLight" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" /><rect x="1" y="1" width="1" height="1" fill="#fff" /></pattern>
+      <pattern id="dPink" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#ff3ea5" /><rect x="1" y="1" width="1" height="1" fill="#ff3ea5" /></pattern>
+      <pattern id="dPurple" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#b04bff" /><rect x="1" y="1" width="1" height="1" fill="#b04bff" /></pattern>
+      <filter id="neon" x="-20%" y="-50%" width="140%" height="200%">
+        <feGaussianBlur stdDeviation="1.6" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+    <Fragment set:html={back + blinds + frame} />
+    <g shape-rendering="auto">
+      <ellipse cx="372" cy="70" rx="60" ry="110" fill="url(#glowPink)" />
+      <ellipse cx="192" cy="150" rx="150" ry="40" fill="url(#glowScreen)" />
     </g>
-  ))}
-  <Fragment set:html={glass} />
-  <text class="screen-ver" x={SX + SW - 5} y={SY + SH - 3} text-anchor="end">v.{new Date().getFullYear()}</text>
+    <g filter="url(#neon)"><Fragment set:html={neonTube} /></g>
+    <Fragment set:html={plants + desk + lightRays} />
+    <ellipse cx="192" cy="170" rx="120" ry="14" fill="url(#dPurple)" opacity=".12" />
+    <Fragment set:html={shadows + cable + monitor + stickers + bezelBottom + headphones + screenBg} />
+    <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
+    <g filter="url(#neon)" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logo + swoosh} /></g>
+    <g opacity=".6" transform={`translate(${skew} 0) skewX(-10)`}><Fragment set:html={logoCore} /></g>
+    <Fragment set:html={subtitle + version + glass + penCup + deskBits + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + keyboard + leanSleeve + turntable + phone} />
+  </svg>
 
-  <Fragment set:html={penCup + deskBits} />
-  <!-- Canette -->
-  <Fragment set:html={can} />
+  <canvas class="desk-canvas" data-canvas width={W} height={H} data-cover={coverSrc} data-cover-x="2" data-cover-y="132" data-cover-size="24" hidden aria-hidden="true"></canvas>
 
-  <!-- Livres -->
-  {bookStack.map((b) => (
-    <g class="hotspot book" data-open="books" data-book={b.i} data-sound="paper" role="button" tabindex="0" aria-label={`${o.books} : ${b.label}`}>
-      <rect class="hit" x="28" y={b.y} width="56" height="6" />
-      <Fragment set:html={b.svg} />
-      <Fragment set:html={tag(56, 152, o.books)} />
+  <!-- 2) Par-dessus : zones cliquables, menu de l'écran et petites animations (même grille de pixels) -->
+  <svg class="desk-ui" viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" role="group" aria-label={t.hint}>
+    <g class="pulse"><Fragment set:html={powerLed} /></g>
+    <g class="steam"><Fragment set:html={steam} /></g>
+
+    {menu.map(([id, sound, label], i) => (
+      <g class="hotspot menu-item" data-open={id} data-sound={sound} data-vinyl={id === 'vinyls' ? 0 : undefined} data-flash={id === 'about' ? '' : undefined} role="button" tabindex="0" aria-label={label}>
+        <rect class="hit" x={SX + 6} y={menuY + i * menuStep - 2} width={SW - 12} height={menuStep} />
+        <g class="cursor"><Fragment set:html={sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' }, menuX - 7, menuY + i * menuStep)} /></g>
+        <g class="label"><Fragment set:html={text(label, menuX, menuY + i * menuStep, '#eadfff')} /></g>
+      </g>
+    ))}
+
+    {bookStack.map((b) => (
+      <g class="hotspot book" data-open="books" data-book={b.i} data-sound="paper" role="button" tabindex="0" aria-label={`${o.books} : ${b.label}`}>
+        <rect class="hit" x="28" y={b.y} width="56" height="6" />
+        <Fragment set:html={tag(56, 152, o.books)} />
+      </g>
+    ))}
+
+    <g class="hotspot" data-open="about" data-sound="shutter" data-flash role="button" tabindex="0" aria-label={o.camera}>
+      <rect class="hit" x="42" y={camY - 4} width="38" height="27" />
+      <g class="rec"><Fragment set:html={flashLed} /></g>
+      <Fragment set:html={tag(61, camY - 16, o.camera)} />
+      <Fragment set:html={spark(78, camY - 4, 0.8)} />
     </g>
-  ))}
 
-  <!-- Appareil photo -->
-  <g class="hotspot" data-open="about" data-sound="shutter" data-flash role="button" tabindex="0" aria-label={o.camera}>
-    <rect class="hit" x="42" y={camY - 4} width="38" height="27" />
-    <Fragment set:html={camera} />
-    <g class="rec"><Fragment set:html={flashLed} /></g>
-    <Fragment set:html={tag(61, camY - 17, o.camera)} />
-    <Fragment set:html={spark(78, camY - 4, 0.8)} />
-  </g>
-
-  <!-- Polaroïds -->
-  <g class="hotspot" data-open="passions" data-sound="paper" role="button" tabindex="0" aria-label={o.moodboard}>
-    <rect class="hit" x="286" y="20" width="62" height="74" />
-    <Fragment set:html={polaroids} />
-    <Fragment set:html={tag(317, 7, o.moodboard)} />
-    <Fragment set:html={spark(344, 22, 1.1)} />
-  </g>
-
-  <!-- Mug -->
-  <g class="steam"><Fragment set:html={steam} /></g>
-  <Fragment set:html={mug} />
-
-  <!-- Pellicules -->
-  <g class="hotspot" data-open="skills" data-sound="film" role="button" tabindex="0" aria-label={o.film}>
-    <rect class="hit" x="314" y="112" width="40" height="40" />
-    <Fragment set:html={films} />
-    <Fragment set:html={tag(334, 101, o.film)} />
-    <Fragment set:html={spark(350, 114, 1.5)} />
-  </g>
-
-  <!-- Clavier -->
-  <Fragment set:html={keyboard} />
-
-  <!-- Platine + pochette -->
-  <g class="hotspot" data-open="vinyls" data-vinyl="0" data-sound="vinyl" role="button" tabindex="0" aria-label={o.vinyls}>
-    <rect class="hit" x="0" y="130" width="98" height="78" />
-    <Fragment set:html={leanSleeve + turntable} />
-    <g class="notes" aria-hidden="true">
-      <g class="note" style="animation-delay:0s"><g transform="translate(36 160)"><Fragment set:html={note} /></g></g>
-      <g class="note" style="animation-delay:1.3s"><g transform="translate(48 158)"><Fragment set:html={note} /></g></g>
+    <g class="hotspot" data-open="passions" data-sound="paper" role="button" tabindex="0" aria-label={o.moodboard}>
+      <rect class="hit" x="286" y="20" width="62" height="74" />
+      <Fragment set:html={tag(317, 7, o.moodboard)} />
+      <Fragment set:html={spark(344, 22, 1.1)} />
     </g>
-    <Fragment set:html={tag(50, 204, o.vinyls)} />
-    <Fragment set:html={spark(90, 166, 0.4)} />
-  </g>
 
-  <!-- Téléphone -->
-  <g class="hotspot" data-open="contact" data-sound="door" role="button" tabindex="0" aria-label={o.door}>
-    <rect class="hit" x="306" y="162" width="74" height="50" />
-    <Fragment set:html={phone} />
-    <Fragment set:html={tag(348, 151, o.door)} />
-    <Fragment set:html={spark(374, 166, 0.2)} />
-  </g>
-</svg>
+    <g class="hotspot" data-open="skills" data-sound="film" role="button" tabindex="0" aria-label={o.film}>
+      <rect class="hit" x="314" y="112" width="40" height="40" />
+      <Fragment set:html={tag(334, 101, o.film)} />
+      <Fragment set:html={spark(350, 114, 1.5)} />
+    </g>
+
+    <g class="hotspot" data-open="vinyls" data-vinyl="0" data-sound="vinyl" role="button" tabindex="0" aria-label={o.vinyls}>
+      <rect class="hit" x="0" y="130" width="98" height="78" />
+      <g class="notes" aria-hidden="true">
+        <g class="note" style="animation-delay:0s"><g transform="translate(36 160)"><Fragment set:html={note} /></g></g>
+        <g class="note" style="animation-delay:1.3s"><g transform="translate(48 158)"><Fragment set:html={note} /></g></g>
+      </g>
+      <Fragment set:html={tag(50, 204, o.vinyls)} />
+      <Fragment set:html={spark(90, 166, 0.4)} />
+    </g>
+
+    <g class="hotspot" data-open="contact" data-sound="door" role="button" tabindex="0" aria-label={o.door}>
+      <rect class="hit" x="306" y="162" width="74" height="50" />
+      <Fragment set:html={tag(348, 151, o.door)} />
+      <Fragment set:html={spark(374, 166, 0.2)} />
+    </g>
+  </svg>
+</div>

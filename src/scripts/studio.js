@@ -87,3 +87,32 @@ if (wrap && wrap.scrollWidth > wrap.clientWidth) {
   // on attend un peu : le centrage ci-dessus déclenche lui aussi un événement scroll
   setTimeout(() => wrap.addEventListener('scroll', () => wrap.classList.add('scrolled'), { once: true }), 400);
 }
+
+// ---------- Bureau : peindre le dessin en 384 x 216 pour de vrais gros pixels ----------
+const desk = document.querySelector('[data-desk]');
+if (desk) {
+  const art = desk.querySelector('[data-art]');
+  const canvas = desk.querySelector('[data-canvas]');
+  const ctx = canvas.getContext('2d');
+  const load = (src) => new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ko; im.src = src; });
+  const svg = new XMLSerializer().serializeToString(art);
+  load('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg))
+    .then(async (im) => {
+      ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+      const { cover, coverX, coverY, coverSize } = canvas.dataset;
+      if (cover) {
+        try {
+          const c = await load(cover);
+          const n = Number(coverSize), x = Number(coverX), y = Number(coverY);
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(c, x, y, n, n);
+          ctx.fillStyle = '#ffffff30'; ctx.fillRect(x, y, n, 1);
+          ctx.fillStyle = '#00000070'; ctx.fillRect(x, y + n - 1, n, 1);
+        } catch {}
+      }
+      canvas.hidden = false;
+      desk.classList.add('painted');
+    })
+    .catch(() => {}); // si ça échoue, le dessin SVG reste affiché
+}
+

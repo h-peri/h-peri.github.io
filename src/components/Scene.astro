@@ -268,13 +268,49 @@ const bookStack = profile.books.slice(0, 5).map((b, i) => {
 });
 const stackTop = 144 - (bookStack.length - 1) * 6;
 
-// ---------- Appareil photo instantané (sur les livres) ----------
+// ---------- Appareil photo hybride moderne (sur les livres) ----------
 const camY = stackTop - 22;
-const camera =
-  rr(44, camY, 34, 22, '#e9e2d0', 2) + r(44, camY, 34, 6, '#d1cbbb') + r(46, camY + 8, 30, 1, '#ff3ea5') + r(46, camY + 10, 30, 1, '#f5d547') + r(46, camY + 12, 30, 1, '#3ef2ff') +
-  disc(61, camY + 13, 6, '#1a1426') + disc(61, camY + 13, 4, '#3a3352') + disc(61, camY + 13, 2, '#3ef2ff') + r(59, camY + 11, 1, 1, '#ffffff') +
-  r(48, camY + 2, 6, 3, '#1a1426') + r(70, camY + 2, 5, 3, '#7a7364') + r(72, camY - 3, 4, 3, '#d1284f');
-const flashLed = r(49, camY + 3, 2, 1, '#fff6a8');
+const camRand = rng(23);
+const CX = 61, CY = camY + 13; // centre de l'objectif
+let camera =
+  // ombre sur les livres + sangle qui pend
+  r(44, camY + 22, 37, 1, '#07040f99') +
+  line(42, camY + 8, 39, camY + 16, '#07040f') + line(41, camY + 8, 38, camY + 16, '#d1284f') + line(38, camY + 16, 40, camY + 21, '#d1284f') + r(38, camY + 12, 1, 1, '#ffd6ee') +
+  // oeillets de sangle
+  r(42, camY + 6, 1, 3, '#b4adc9') + r(80, camY + 6, 1, 3, '#b4adc9') +
+  // boîtier
+  rr(43, camY + 4, 37, 19, '#07040f', 2) + rr(43, camY + 4, 36, 18, '#2b2733', 2) +
+  r(44, camY + 5, 34, 2, '#4a4458') + r(44, camY + 7, 34, 1, '#1a1720') + r(44, camY + 20, 34, 1, '#1a1720') +
+  // poignée texturée (à gauche vu de face)
+  rr(43, camY + 7, 9, 15, '#1c1922', 2) + r(51, camY + 8, 1, 13, '#3a3546');
+for (let i = 0; i < 26; i++) camera += r(44 + Math.floor(camRand() * 7), camY + 9 + Math.floor(camRand() * 11), 1, 1, camRand() < .5 ? '#2c2834' : '#121017');
+for (let i = 0; i < 18; i++) camera += r(71 + Math.floor(camRand() * 7), camY + 9 + Math.floor(camRand() * 11), 1, 1, '#24202b');
+camera +=
+  // bosse du viseur + griffe flash
+  r(55, camY - 1, 12, 1, '#07040f') + r(54, camY, 14, 5, '#07040f') + r(55, camY, 12, 5, '#3a3546') + r(56, camY, 10, 1, '#5a536b') +
+  r(57, camY - 2, 8, 1, '#8f88a8') + r(57, camY - 3, 8, 1, '#5a536b') + r(58, camY + 2, 6, 1, '#d6d0e6') +
+  // déclencheur rouge + molette avant (sur la poignée)
+  r(45, camY + 2, 5, 2, '#07040f') + r(46, camY + 1, 3, 2, '#b4adc9') + r(46, camY + 1, 3, 1, '#d1284f') +
+  // molette des modes (à droite) avec crans
+  r(70, camY + 1, 8, 4, '#07040f') + r(70, camY + 1, 7, 3, '#8f88a8') + r(70, camY + 1, 7, 1, '#d6d0e6') +
+  r(71, camY + 2, 1, 1, '#4d4763') + r(73, camY + 2, 1, 1, '#4d4763') + r(75, camY + 2, 1, 1, '#4d4763') + r(74, camY + 1, 1, 1, '#ff3ea5') +
+  // petit écran d'état sur le dessus
+  r(65, camY + 2, 3, 2, '#0b2026') + r(65, camY + 2, 2, 1, '#3ef2ff') +
+  // logo + point rouge + bouton de déverrouillage de l'objectif
+  r(73, camY + 8, 2, 2, '#d1284f') + r(73, camY + 8, 1, 1, '#ff6b8a') + r(72, camY + 16, 2, 2, '#8f88a8') + r(72, camY + 16, 1, 1, '#d6d0e6') +
+  // gros objectif : baïonnette, bague de mise au point crantée, verre
+  disc(CX, CY, 10, '#07040f') + disc(CX, CY, 9, '#b4adc9') + disc(CX, CY, 8, '#1c1922');
+for (let k = 0; k < 28; k++) {
+  const a = (k / 28) * Math.PI * 2;
+  camera += r(Math.round(CX + Math.cos(a) * 7), Math.round(CY + Math.sin(a) * 7), 1, 1, k % 2 ? '#3a3546' : '#0e0c13');
+}
+camera +=
+  disc(CX, CY, 6, '#07040f') + r(CX - 4, CY - 7, 1, 1, '#ff3ea5') + // repère de bague
+  disc(CX, CY, 5, '#101a36') + disc(CX, CY, 4, '#16244a') + disc(CX, CY, 3, '#1f2f63') + disc(CX, CY, 2, '#0b0a14') +
+  disc(CX + 1, CY + 1, 1, '#5a2a8a') +
+  r(CX - 3, CY - 3, 2, 1, '#ffffff') + r(CX - 3, CY - 2, 1, 1, '#ffffffaa') + r(CX + 2, CY + 2, 2, 1, '#3ef2ff') + r(CX + 3, CY + 1, 1, 1, '#ff3ea5aa') +
+  r(CX - 1, CY + 4, 3, 1, '#7dff9a55');
+const flashLed = r(54, camY + 9, 2, 2, '#ff3a3a'); // voyant REC/AF qui clignote
 
 // ---------- Platine vinyle (premier plan gauche) ----------
 const v0 = profile.vinyls[0];
@@ -350,13 +386,43 @@ const robot =
 const alien =
   rr(341, 104, 9, 8, '#07040f', 2) + rr(341, 104, 8, 7, '#7dff9a', 2) + r(342, 106, 2, 2, '#07040f') + r(346, 106, 2, 2, '#07040f') + r(342, 102, 1, 2, '#7dff9a') + r(347, 102, 1, 2, '#7dff9a') +
   r(343, 111, 4, 4, '#2f8a5c') + r(342, 115, 2, 1, '#2f8a5c') + r(346, 115, 2, 1, '#2f8a5c');
-// boîte de céréales (mascotte maison) derrière les livres
-const cereal =
-  r(35, 64, 30, 62, '#07040f') + r(34, 63, 29, 61, '#6b2fb3') + r(34, 63, 29, 3, '#8f5ad9') + r(34, 63, 2, 61, '#8f5ad9') +
-  r(36, 68, 25, 8, '#f5d547') + text('ZAP', 40, 70, '#d1284f') +
-  disc(48, 88, 8, '#ff8fd0') + disc(48, 88, 6, '#ffb3d9') + r(44, 85, 3, 4, '#07040f') + r(51, 85, 3, 4, '#07040f') + r(45, 85, 1, 1, '#ffffff') + r(52, 85, 1, 1, '#ffffff') +
-  r(45, 92, 7, 1, '#07040f') + r(46, 93, 5, 1, '#d1284f') + r(40, 78, 2, 2, '#f5d547') + r(56, 96, 2, 2, '#3ef2ff') + r(38, 100, 2, 2, '#ff3ea5') +
-  [0, 1, 2, 3, 4].map((k) => disc(40 + k * 5, 106 + (k % 2) * 3, 2, '#d8a64a')).join('');
+// boîte de céréales (mascotte maison) derrière les livres, en 3D avec rabat ouvert
+let cereal =
+  r(36, 63, 33, 62, '#07040f') +
+  // côté droit (en perspective) avec texte nutritionnel
+  r(63, 64, 5, 60, '#3f1a6e') + r(63, 63, 4, 1, '#55258f') + r(64, 62, 4, 1, '#55258f') + r(67, 63, 1, 61, '#2a1049');
+for (let y = 70; y < 118; y += 3) cereal += r(64, y, 2 + ((y * 7) % 3), 1, '#7a54b0');
+cereal += r(64, 96, 3, 6, '#e9e2d0') + r(64, 97, 3, 1, '#1a1426') + r(64, 99, 3, 1, '#1a1426'); // code-barres
+cereal +=
+  // face avant
+  r(34, 63, 29, 61, '#6b2fb3') + r(34, 63, 29, 2, '#8f5ad9') + r(34, 63, 2, 61, '#8f5ad9') + r(61, 63, 2, 61, '#4f2090') +
+  // rabat du dessus ouvert, penché vers l'arrière + intérieur sombre + sachet plastique qui dépasse
+  r(35, 58, 27, 5, '#55258f') + r(36, 57, 25, 1, '#6b2fb3') + r(35, 62, 27, 1, '#2a1049') +
+  r(40, 59, 12, 4, '#c9c4d6') + r(41, 58, 9, 1, '#efe9dc') + r(43, 60, 2, 1, '#ffffff') + r(47, 60, 4, 1, '#8f88a8') +
+  // bandeau jaune derrière le logo
+  r(35, 65, 27, 14, '#f5d547') + r(35, 65, 27, 1, '#fff3a0') + r(35, 78, 27, 1, '#b39a1e') +
+  r(35, 66, 1, 12, '#ffb02e') + r(61, 66, 1, 12, '#ffb02e') +
+  // logo ZAP en gros avec ombre
+  text('ZAP', 38, 68, '#7a1f3a', 2) + text('ZAP', 37, 67, '#d1284f', 2) + r(37, 67, 2, 1, '#ff8fa8') + r(45, 67, 2, 1, '#ff8fa8') + r(53, 67, 2, 1, '#ff8fa8') +
+  // pastille « ! » dans le coin
+  disc(59, 83, 4, '#07040f') + disc(59, 83, 3, '#3ef2ff') + r(57, 81, 2, 1, '#a6fbff') + text('!', 58, 81, '#0b2026') +
+  // mascotte : blob rose avec antenne, joues et bras
+  line(44, 81, 41, 79, '#ff8fd0') + r(39, 78, 2, 2, '#f5d547') +
+  disc(47, 88, 8, '#07040f') + disc(47, 88, 7, '#ff8fd0') + disc(46, 87, 5, '#ffb3d9') + r(43, 83, 3, 1, '#ffd6ee') +
+  r(43, 85, 3, 4, '#07040f') + r(49, 85, 3, 4, '#07040f') + r(43, 85, 1, 1, '#ffffff') + r(49, 85, 1, 1, '#ffffff') + r(45, 88, 1, 1, '#7dff9a') + r(51, 88, 1, 1, '#7dff9a') +
+  r(41, 90, 2, 1, '#ff3ea5') + r(52, 90, 2, 1, '#ff3ea5') +
+  r(45, 91, 5, 1, '#07040f') + r(44, 90, 1, 1, '#07040f') + r(50, 90, 1, 1, '#07040f') + r(46, 92, 3, 1, '#d1284f') +
+  r(38, 90, 3, 2, '#ff8fd0') + r(37, 88, 2, 2, '#ffb3d9') +
+  r(54, 89, 3, 2, '#ff8fd0') + r(57, 88, 2, 2, '#ffb3d9');
+cereal +=
+  // étoiles et bulles décoratives
+  sprite(['.#.', '###', '.#.'], { '#': '#f5d547' }, 58, 88) + sprite(['.#.', '###', '.#.'], { '#': '#3ef2ff' }, 57, 94) +
+  r(39, 96, 2, 2, '#ff3ea5') + r(55, 86, 1, 1, '#ffffff') +
+  // petit texte en bas de la boîte et coin abîmé
+  r(37, 116, 8, 1, '#d6b6ff') + r(47, 116, 12, 1, '#d6b6ff') + r(37, 119, 14, 1, '#a17ad9') +
+  r(34, 63, 1, 2, '#07040f') + r(62, 64, 1, 2, '#2a1049');
+// céréales tombées sur les livres
+cereal += disc(32, 119, 1, '#ff3ea5') + disc(36, 118, 1, '#f5d547') + r(40, 119, 1, 1, '#d8a64a') + r(29, 120, 1, 1, '#3ef2ff');
 // manette d'arcade
 const joystick =
   r(72, 156, 24, 12, '#07040f') + r(71, 155, 23, 11, '#1d1930') + r(71, 155, 23, 1, '#3a3352') + r(74, 158, 4, 2, '#ff3ea5') + r(80, 158, 4, 2, '#3ef2ff') +
@@ -479,8 +545,8 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     <g class="hotspot" data-open="about" data-sound="shutter" data-flash role="button" tabindex="0" aria-label={o.camera}>
       <rect class="hit" x="42" y={camY - 4} width="38" height="27" />
       <g class="rec"><Fragment set:html={flashLed} /></g>
-      <Fragment set:html={tag(61, camY - 16, o.camera)} />
-      <Fragment set:html={spark(78, camY - 4, 0.8)} />
+      <Fragment set:html={tag(61, camY + 23, o.camera)} />
+      <Fragment set:html={spark(80, camY + 2, 0.8)} />
     </g>
 
     <g class="hotspot" data-open="passions" data-sound="paper" role="button" tabindex="0" aria-label={o.moodboard}>

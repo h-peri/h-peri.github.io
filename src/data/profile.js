@@ -139,11 +139,11 @@ export const profile = {
   // cover : couverture (dans public/images/books/)
   // spine : couleurs de la tranche dessinée dans la scène [fond, détail]
   books: [
-    { title: "L'Étranger", author: 'Albert Camus', cover: '/images/books/etranger.jpg', spine: ['#efeae0', '#d1284f'] },
-    { title: "L'Incolore Tsukuru Tazaki et ses années de pèlerinage", author: 'Haruki Murakami', cover: '/images/books/tsukuru.jpg', spine: ['#dfe6ee', '#2b4a7a'] },
-    { title: 'The Perks of Being a Wallflower', author: 'Stephen Chbosky', cover: '/images/books/perks.jpg', spine: ['#d8e33a', '#1a1a1a'] },
-    { title: 'A Court of Thorns and Roses', author: 'Sarah J. Maas', cover: '/images/books/acotar.jpg', spine: ['#e0303c', '#f5d547'] },
-    { title: 'The Metamorphosis', author: 'Franz Kafka', cover: '/images/books/metamorphosis.jpg', spine: ['#e6dcc2', '#1a1426'] },
+    { title: "L'Étranger", author: 'Albert Camus', cover: '/images/books/etranger.jpg', spineTitle: "L'ÉTRANGER", spine: ['#efeae0', '#d1284f'] },
+    { title: "L'Incolore Tsukuru Tazaki et ses années de pèlerinage", author: 'Haruki Murakami', cover: '/images/books/tsukuru.jpg', spineTitle: "TSUKURU", spine: ['#dfe6ee', '#2b4a7a'] },
+    { title: 'The Perks of Being a Wallflower', author: 'Stephen Chbosky', cover: '/images/books/perks.jpg', spineTitle: "PERKS", spine: ['#d8e33a', '#1a1a1a'] },
+    { title: 'A Court of Thorns and Roses', author: 'Sarah J. Maas', cover: '/images/books/acotar.jpg', spineTitle: "ACOTAR", spine: ['#e0303c', '#f5d547'] },
+    { title: 'The Metamorphosis', author: 'Franz Kafka', cover: '/images/books/metamorphosis.jpg', spineTitle: "KAFKA", spine: ['#e6dcc2', '#1a1426'] },
   ],
 
   // --- Contacts (la porte de la chambre noire) ---------------------------

@@ -258,13 +258,26 @@ const can =
   text('FIZ', 93, 135, '#ffd6ee', 1, 1) + r(93, 142, 11, 1, '#ff3ea5') + r(93, 146, 11, 1, '#ff3ea5');
 
 // ---------- Livres empilés ----------
+const noAccent = (str) => str.normalize('NFD').replace(/[̀-ͯ]/g, '');
 const bookStack = profile.books.slice(0, 5).map((b, i) => {
   const w = 52 - (i % 2) * 4 - i, x = 30 + (i % 3), y = 144 - i * 6;
   const [bg, fg] = b.spine;
-  return {
-    i, y, label: b.title,
-    svg: r(x, y, w, 6, '#0a0814') + r(x, y, w, 5, bg) + r(x + 2, y + 2, w - 6, 1, fg) + r(x + w - 3, y + 1, 2, 3, '#ffffffaa') + r(x, y, w, 1, '#ffffff33'),
-  };
+  // titre sur la tranche (champ spineTitle dans profile.js), raccourci s'il ne rentre pas
+  let title = noAccent((b.spineTitle ?? b.title).toUpperCase());
+  while (title.length > 1 && textWidth(title) > w - 14) title = title.slice(0, -1);
+  let svg =
+    r(x, y, w, 6, '#0a0814') + r(x, y, w, 5, bg) + r(x, y, w, 1, '#ffffff40') + r(x, y + 4, w, 1, '#00000030') +
+    // pages visibles au bout + couverture qui dépasse
+    r(x + w - 3, y + 1, 2, 3, '#f3ecd8') + r(x + w - 3, y + 2, 2, 1, '#cfc5aa') + r(x + w - 1, y, 1, 5, bg) +
+    // nervures dorées / colorées aux extrémités
+    r(x + 4, y + 1, 1, 3, fg) + r(x + w - 6, y + 1, 1, 3, fg) +
+    // titre
+    text(title, x + 7, y, fg);
+  // petit logo d'éditeur et usure
+  svg += r(x + 1 + (i * 7) % (w - 4), y, 2, 1, '#ffffff22');
+  // marque-page en tissu qui pend du 4e livre
+  if (i === 3) svg += r(x + w - 9, y + 5, 2, 4, '#ff3ea5') + r(x + w - 9, y + 9, 1, 1, '#ff3ea5') + r(x + w - 8, y + 5, 1, 4, '#d1284f');
+  return { i, y, label: b.title, svg };
 });
 const stackTop = 144 - (bookStack.length - 1) * 6;
 
@@ -314,15 +327,29 @@ const flashLed = r(54, camY + 9, 2, 2, '#ff3a3a'); // voyant REC/AF qui clignote
 
 // ---------- Platine vinyle (premier plan gauche) ----------
 const v0 = profile.vinyls[0];
-let turntable = rr(6, 166, 90, 40, '#0a0814', 3) + rr(6, 164, 90, 38, '#5a3a2a', 3) + r(8, 165, 86, 1, '#8a5c40') + r(8, 196, 86, 4, '#3d271c');
-for (let y = 168; y < 196; y += 3) turntable += r(10 + ((y * 7) % 20), y, 20 + ((y * 13) % 30), 1, '#4d3122');
-turntable += disc(40, 182, 15, '#111018') + disc(40, 182, 13, '#1c1a26');
-for (let k = 5; k < 13; k += 3) turntable += `<circle cx="40.5" cy="182.5" r="${k}" fill="none" stroke="#2a2836" stroke-width=".6"/>`;
-turntable += line(30, 172, 36, 169, '#ffffff22') + line(46, 195, 52, 191, '#ffffff14');
-turntable += disc(40, 182, 4, '#ff3ea5') + r(40, 182, 1, 1, '#ffd6ee');
-turntable += r(76, 170, 5, 5, '#b4adc9') + line(78, 172, 70, 194, '#ddd7ea') + r(66, 192, 6, 3, '#b4adc9');
-turntable += r(84, 192, 4, 2, '#7dff9a') + r(84, 186, 4, 2, '#3a3352');
-const leanSleeve = v0 ? r(35, 151, 24, 24, '#07040f') + sleeve({ ...v0, cover: undefined }, 34, 150, 24, 5) : '';
+let turntable = rr(6, 166, 90, 40, '#0a0814', 3) + rr(6, 164, 90, 38, '#5a3a2a', 3) + r(8, 164, 86, 1, '#a8744e') + r(8, 165, 86, 1, '#8a5c40') + r(8, 196, 86, 4, '#3d271c');
+for (let y = 167; y < 196; y += 2) turntable += r(10 + ((y * 7) % 24), y, 14 + ((y * 13) % 34), 1, y % 4 ? '#4d3122' : '#6a4630');
+// plateau : bord chromé avec points stroboscopiques, disque, sillons, étiquette aux couleurs de l'album
+const [vbg, vfg, vac] = v0?.colors ?? ['#2a0a12', '#d1284f', '#ffb3c7'];
+turntable += disc(40, 182, 16, '#07040f') + disc(40, 182, 15, '#8f88a8');
+for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2; turntable += r(Math.round(40 + Math.cos(a) * 15), Math.round(182 + Math.sin(a) * 15), 1, 1, k % 2 ? '#d6d0e6' : '#4d4763'); }
+turntable += disc(40, 182, 14, '#0e0c14') + disc(40, 182, 13, '#16141e');
+for (let k = 5; k < 13; k += 2) turntable += `<circle cx="40.5" cy="182.5" r="${k}" fill="none" stroke="${k % 4 === 1 ? '#2e2b3c' : '#211e2c'}" stroke-width=".6"/>`;
+turntable += line(31, 171, 37, 169, '#ffffff33') + line(29, 174, 32, 172, '#ff3ea533') + line(46, 195, 52, 191, '#ffffff14');
+turntable += disc(40, 182, 5, vbg) + disc(40, 182, 4, vfg) + r(37, 180, 6, 1, vac) + r(40, 182, 1, 1, '#ffd6ee');
+// bras de lecture : socle, contrepoids, bras chromé, repose-bras, levier
+turntable += disc(79, 173, 4, '#07040f') + disc(79, 173, 3, '#4d4763') + disc(79, 173, 1, '#d6d0e6') +
+  r(80, 166, 4, 5, '#07040f') + r(80, 166, 3, 4, '#8f88a8') + r(80, 166, 3, 1, '#d6d0e6') +
+  line(78, 174, 70, 194, '#07040f') + line(79, 174, 71, 194, '#ddd7ea') + r(66, 192, 6, 3, '#b4adc9') +
+  r(70, 176, 3, 2, '#3a3352') + r(73, 170, 1, 4, '#b4adc9') + r(72, 169, 3, 1, '#d1284f');
+// curseur de vitesse, voyant, boutons 33/45
+turntable += r(88, 168, 3, 12, '#07040f') + r(89, 169, 1, 10, '#2b2540') + r(87, 173, 5, 2, '#d6d0e6') +
+  r(84, 166, 2, 1, '#7dff9a') + r(84, 192, 4, 2, '#7dff9a') + r(84, 186, 4, 2, '#3a3352');
+// deuxième disque qui sort de la pochette
+let record = disc(58, 162, 11, '#07040f') + disc(58, 162, 10, '#15131c');
+for (let k = 4; k < 10; k += 2) record += `<circle cx="58.5" cy="162.5" r="${k}" fill="none" stroke="#25222f" stroke-width=".6"/>`;
+record += disc(58, 162, 3, vac) + r(58, 162, 1, 1, '#07040f') + line(62, 155, 66, 158, '#ffffff30');
+const leanSleeve = v0 ? record + r(35, 151, 24, 24, '#07040f') + r(33, 150, 1, 24, '#ffffff30') + sleeve({ ...v0, cover: undefined }, 34, 150, 24, 5) + r(34, 174, 24, 1, '#00000080') : '';
 const coverSrc = v0?.cover ?? '';
 const note = sprite(['.##', '.#.', '.#.', '##.', '##.'], { '#': '#ff8fb0' });
 
@@ -377,15 +404,33 @@ const cat =
   r(181, 7, 2, 1, '#5a2a10') + r(185, 7, 2, 1, '#5a2a10') + r(183, 9, 1, 1, '#ff8fd0') +
   line(216, 8, 219, 14, '#e0782f', 2) + line(219, 14, 217, 24, '#e0782f', 2) + r(217, 24, 2, 1, '#efe9dc');
 const catZ = text('Z', 170, -1, '#8f86c9') + r(165, 2, 2, 1, '#8f86c9');
-// petit robot en figurine
+// petit robot en figurine : antenne, visière, boulons, panneau de commande, pinces
 const robot =
-  r(331, 91, 1, 3, '#b4adc9') + r(330, 90, 3, 1, '#ff3ea5') +
-  rr(327, 94, 10, 8, '#07040f', 1) + rr(327, 94, 9, 7, '#b4adc9', 1) + r(329, 96, 2, 2, '#3ef2ff') + r(333, 96, 2, 2, '#3ef2ff') + r(330, 99, 4, 1, '#4d4763') +
-  r(328, 102, 8, 8, '#e2558f') + r(328, 102, 2, 8, '#ff8fd0') + r(331, 104, 2, 2, '#f5d547') + r(326, 103, 2, 5, '#b4adc9') + r(336, 103, 2, 5, '#b4adc9') +
-  r(329, 110, 2, 4, '#4d4763') + r(333, 110, 2, 4, '#4d4763');
+  r(331, 88, 1, 4, '#8f88a8') + disc(331, 87, 1, '#ff3ea5') + r(331, 86, 1, 1, '#ffd6ee') +
+  r(326, 95, 1, 3, '#d1284f') + r(337, 95, 1, 3, '#d1284f') +
+  rr(327, 92, 11, 9, '#07040f', 1) + rr(327, 92, 10, 8, '#c9c4d6', 1) + r(328, 92, 8, 1, '#efe9dc') + r(336, 93, 1, 6, '#8f88a8') +
+  r(328, 94, 8, 3, '#0b2026') + r(329, 95, 2, 1, '#3ef2ff') + r(333, 95, 2, 1, '#3ef2ff') + r(329, 94, 1, 1, '#a6fbff') +
+  r(329, 98, 1, 1, '#4d4763') + r(331, 98, 1, 1, '#4d4763') + r(333, 98, 1, 1, '#4d4763') + r(335, 98, 1, 1, '#4d4763') +
+  r(330, 100, 4, 2, '#4d4763') +
+  r(327, 102, 10, 9, '#07040f') + r(327, 102, 9, 8, '#e2558f') + r(327, 102, 2, 8, '#ff8fd0') + r(335, 102, 1, 8, '#a8306a') +
+  r(329, 104, 5, 4, '#2b2540') + r(330, 105, 1, 1, '#7dff9a') + r(332, 105, 1, 1, '#f5d547') + r(330, 107, 3, 1, '#3ef2ff') +
+  r(324, 103, 3, 2, '#b4adc9') + r(323, 105, 2, 4, '#b4adc9') + r(322, 109, 1, 2, '#8f88a8') + r(325, 109, 1, 2, '#8f88a8') +
+  r(337, 103, 3, 2, '#b4adc9') + r(339, 99, 2, 5, '#b4adc9') + r(338, 98, 1, 2, '#8f88a8') + r(341, 98, 1, 2, '#8f88a8') +
+  r(329, 110, 2, 4, '#4d4763') + r(333, 110, 2, 4, '#4d4763') + r(328, 114, 4, 2, '#2b2540') + r(332, 114, 4, 2, '#2b2540') + r(328, 114, 3, 1, '#8f88a8') + r(333, 114, 3, 1, '#8f88a8');
+// petit alien : grosse tête, yeux brillants, antennes, combinaison, pistolet à rayons
 const alien =
-  rr(341, 104, 9, 8, '#07040f', 2) + rr(341, 104, 8, 7, '#7dff9a', 2) + r(342, 106, 2, 2, '#07040f') + r(346, 106, 2, 2, '#07040f') + r(342, 102, 1, 2, '#7dff9a') + r(347, 102, 1, 2, '#7dff9a') +
-  r(343, 111, 4, 4, '#2f8a5c') + r(342, 115, 2, 1, '#2f8a5c') + r(346, 115, 2, 1, '#2f8a5c');
+  r(343, 99, 1, 3, '#7dff9a') + r(349, 99, 1, 3, '#7dff9a') + disc(343, 98, 1, '#ff3ea5') + disc(349, 98, 1, '#ff3ea5') +
+  rr(340, 101, 13, 10, '#07040f', 3) + rr(340, 101, 12, 9, '#7dff9a', 3) + r(342, 101, 6, 1, '#c4ffd2') + r(350, 103, 1, 5, '#3fbf6e') +
+  r(342, 104, 3, 3, '#07040f') + r(347, 104, 3, 3, '#07040f') + r(342, 104, 1, 1, '#ffffff') + r(347, 104, 1, 1, '#ffffff') + r(344, 106, 1, 1, '#3ef2ff') + r(349, 106, 1, 1, '#3ef2ff') +
+  r(345, 108, 2, 1, '#2f8a5c') + r(341, 107, 1, 1, '#ff8fd0') + r(350, 107, 1, 1, '#ff8fd0') +
+  r(343, 111, 6, 4, '#07040f') + r(343, 111, 5, 3, '#6b2fb3') + r(343, 111, 5, 1, '#8f5ad9') + r(345, 112, 1, 1, '#f5d547') +
+  r(341, 111, 2, 3, '#7dff9a') + r(348, 111, 2, 2, '#7dff9a') + r(350, 110, 4, 2, '#b4adc9') + r(353, 110, 1, 1, '#ff3ea5') +
+  r(343, 114, 2, 2, '#2f8a5c') + r(346, 114, 2, 2, '#2f8a5c');
+// canard en plastique sur la pellicule de gauche
+const duck =
+  r(316, 129, 9, 5, '#07040f') + r(316, 129, 8, 4, '#f5d547') + r(317, 129, 5, 1, '#fff3a0') + r(316, 132, 8, 1, '#c9a62a') +
+  r(319, 125, 5, 5, '#07040f') + r(319, 125, 4, 4, '#f5d547') + r(320, 125, 2, 1, '#fff3a0') + r(321, 126, 1, 1, '#07040f') +
+  r(323, 127, 3, 1, '#ff8a2a') + r(323, 128, 2, 1, '#d1621a') + r(316, 128, 1, 2, '#f5d547');
 // boîte de céréales (mascotte maison) derrière les livres, en 3D avec rabat ouvert
 let cereal =
   r(36, 63, 33, 62, '#07040f') +
@@ -423,10 +468,19 @@ cereal +=
   r(34, 63, 1, 2, '#07040f') + r(62, 64, 1, 2, '#2a1049');
 // céréales tombées sur les livres
 cereal += disc(32, 119, 1, '#ff3ea5') + disc(36, 118, 1, '#f5d547') + r(40, 119, 1, 1, '#d8a64a') + r(29, 120, 1, 1, '#3ef2ff');
-// manette d'arcade
+// manette d'arcade : socle en 3D, boutons avec reflets, levier, câble, vis
+const btn = (x, y, c, hi) => r(x - 1, y - 1, 5, 4, '#07040f') + r(x, y, 3, 2, c) + r(x, y, 1, 1, hi);
 const joystick =
-  r(72, 156, 24, 12, '#07040f') + r(71, 155, 23, 11, '#1d1930') + r(71, 155, 23, 1, '#3a3352') + r(74, 158, 4, 2, '#ff3ea5') + r(80, 158, 4, 2, '#3ef2ff') +
-  r(87, 144, 2, 12, '#4d4763') + disc(88, 142, 4, '#d1284f') + disc(87, 141, 2, '#ff6b8a') + r(86, 139, 1, 1, '#ffffff');
+  line(95, 160, 103, 166, '#07040f') + line(96, 160, 104, 166, '#2b2540') +
+  r(70, 155, 27, 14, '#07040f') + r(70, 155, 26, 6, '#2b2540') + r(70, 155, 26, 1, '#4a4166') + r(70, 161, 26, 6, '#16121f') + r(70, 167, 26, 1, '#07040f') +
+  r(71, 162, 24, 1, '#ff3ea5') + r(71, 163, 24, 1, '#d1284f88') +
+  r(71, 156, 1, 1, '#8f88a8') + r(94, 156, 1, 1, '#8f88a8') + r(71, 165, 1, 1, '#4d4763') + r(94, 165, 1, 1, '#4d4763') +
+  btn(73, 157, '#ff3ea5', '#ffd6ee') + btn(77, 157, '#3ef2ff', '#d6fdff') + btn(81, 157, '#f5d547', '#fff7c2') +
+  text('1P', 74, 164, '#8f88a8') + r(82, 164, 2, 1, '#7dff9a') +
+  // levier : rondelle anti-poussière, tige, boule avec reflet
+  r(85, 157, 7, 2, '#07040f') + r(86, 157, 5, 1, '#4d4763') +
+  r(87, 144, 3, 13, '#07040f') + r(87, 144, 2, 13, '#8f88a8') + r(87, 144, 1, 13, '#d6d0e6') +
+  disc(88, 141, 5, '#07040f') + disc(88, 141, 4, '#d1284f') + disc(87, 140, 3, '#ff4a6a') + disc(87, 139, 1, '#ff8fa8') + r(86, 138, 1, 1, '#ffffff') + r(90, 144, 2, 1, '#8a1030');
 // donut sur les disquettes
 const donut = disc(252, 152, 6, '#c98a4a') + disc(252, 151, 5, '#ff8fd0') + disc(252, 151, 1, '#1a1430') + r(249, 148, 1, 1, '#f5d547') + r(255, 150, 1, 1, '#3ef2ff') + r(251, 154, 1, 1, '#ffffff') + r(254, 147, 1, 1, '#7dff9a');
 // tapis de bureau sous le clavier
@@ -469,7 +523,8 @@ const carts =
 
 // Étiquette au survol, en police pixel
 function tag(cx, y, label) {
-  const w = textWidth(label) + 8, x = Math.round(cx - w / 2);
+  const w = textWidth(label) + 8;
+  const x = Math.max(VX + 1, Math.min(Math.round(cx - w / 2), VX + VW - w - 1)); // reste dans le cadre
   return `<g class="tag" aria-hidden="true">${r(x, y, w, 11, '#ff3ea5')}${r(x + 1, y + 1, w - 2, 9, '#07060f')}${text(label, x + 4, y + 4, '#fff3a0')}</g>`;
 }
 const spark = (x, y, d = 0) =>
@@ -505,7 +560,7 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
     <Fragment set:html={shadows + cable + monitor + stickers + bezelBottom + headphones + screenBg} />
     <rect x={SX + 2} y={SY + 2} width={SW - 4} height={SH - 4} fill="url(#screenFill)" />
     <g filter="url(#phos)"><Fragment set:html={osStatic} /></g>
-    <Fragment set:html={glass + cat + catZ + cereal + penCup + mat.replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${x}" y="${y - 8}"`) + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + robot + alien + keyboard.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + controller.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + turntable + leanSleeve + joystick + donut + phone + bits} />
+    <Fragment set:html={glass + cat + catZ + cereal + penCup + mat.replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${x}" y="${y - 8}"`) + deskBits + carts + smartphone + noodles + can + bookStack.map((b) => b.svg).join('') + camera + polaroids + mug + films + robot + alien + duck + keyboard.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + controller.replace(/y="(\d+)"/g, (m, y) => `y="${y - 8}"`) + turntable + leanSleeve + joystick + donut + phone + bits} />
   </svg>
 
   <canvas class="desk-canvas" data-canvas width={VW} height={VH} data-cover={coverSrc} data-cover-x={34 - VX} data-cover-y={150 - VY} data-cover-size="24" hidden aria-hidden="true"></canvas>
@@ -557,7 +612,7 @@ const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
 
     <g class="hotspot" data-open="skills" data-sound="film" role="button" tabindex="0" aria-label={o.film}>
       <rect class="hit" x="314" y="112" width="40" height="40" />
-      <Fragment set:html={tag(334, 101, o.film)} />
+      <Fragment set:html={tag(334, 138, o.film)} />
       <Fragment set:html={spark(350, 114, 1.5)} />
     </g>
 

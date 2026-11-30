@@ -148,10 +148,9 @@ const menu = [
   ['about', 'shutter', o.camera],
   ['passions', 'paper', o.moodboard],
   ['skills', 'film', o.film],
-  ['vinyls', 'vinyl', o.vinyls],
-  ['books', 'paper', o.books],
   ['contact', 'door', o.door],
 ];
+// (vinyles et livres ne sont plus dans l'écran : on les ouvre en cliquant sur la platine et les livres)
 // Écran façon vieil ordinateur : barre date/heure, liste de fichiers, fiche détail, aide en bas
 const fr = lang === 'fr';
 const plain = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // pas d'accents sur un vieil écran
@@ -175,7 +174,7 @@ const counts = {
 const L = SX + 6, R = SX + SW - 6;
 const AR = R - 5; // bord droit de la colonne action (la barre de défilement est à droite)
 const QX = SX + 80; // bord droit de la colonne quantité
-const menuY = SY + 19, menuStep = 6;
+const menuY = SY + 19, menuStep = 8; // 5 lignes réparties sur la même hauteur
 const rowY = (i) => menuY + i * menuStep;
 const rightAt = (str, xr, y, c) => text(str, xr - textWidth(str), y, c);
 const right = (str, y, c) => rightAt(str, R, y, c);

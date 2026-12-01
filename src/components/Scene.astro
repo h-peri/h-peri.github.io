@@ -122,14 +122,61 @@ for (let i = 0; i < 12; i++) monitor += r(MX + 22 + i * 4, MY + MH - 7, 2, 3, '#
 for (let i = 0; i < 12; i++) monitor += r(MX + 98 + i * 4, MY + MH - 7, 2, 3, '#7d7696') + r(MX + 98 + i * 4, MY + MH - 7, 2, 1, '#5f5878');
 monitor += rr(MX + 12, MY + 16, MW - 24, 104, '#6c6584', 3) + rr(MX + 13, MY + 17, MW - 26, 102, '#2a2338', 3);
 monitor += r(MX + 54, MY + MH, 60, 4, '#6c6584') + r(MX + 46, MY + MH + 3, 76, 3, '#4d4763') + r(MX + 46, MY + MH + 3, 76, 1, '#8f88a8');
+// Post-it collé sur le bord de l'écran : ombre portée (même forme décalée) puis la feuille
+const postIt = (x, y, rows, pal) =>
+  sprite(rows, Object.fromEntries(Object.keys(pal).filter((k) => k !== 't').map((k) => [k, '#0000004d'])), x + 1, y + 1) + sprite(rows, pal, x, y);
+// jaune : petite liste de tâches (deux cases cochées en rose), bandeau collant, coin bas qui se décolle
+const postYellow = postIt(MX + MW - 11, MY + 28, [
+  'aaaaaaaaaaaaa',
+  'blllllllllllb',
+  'bbbbbbbbbbbbb',
+  'bppbddddddbbb',
+  'bbbbbbbbbbbbb',
+  'bppbdddddddbb',
+  'bbbbbbbbbbbbb',
+  'bkkbddddbbbbb',
+  'bkkbbbbbbbbbb',
+  'bbbbbddddbbbb',
+  'bbbbbbbbbbbbe',
+  'bbbbbbbbbbbcc',
+  'bbbbbbbbbbcc.',
+  'eeeeeeeeecc..',
+], { a: '#e0b52a', l: '#fff3a0', b: '#f5d547', d: '#8a7414', p: '#ff3ea5', k: '#c9a62a', c: '#fff7c2', e: '#c9a62a' });
+// rose : petit visage souriant avec les joues, tenu par un bout de scotch cyan
+const postPink = postIt(MX + MW - 10, MY + 44, [
+  '....tttt....',
+  'aaaattttaaaa',
+  'llllllllllll',
+  'bbbbbbbbbbbb',
+  'bbbdbbbbdbbb',
+  'bbbdbbbbdbbb',
+  'bbpbbbbbbpbb',
+  'bbdbbbbbbdbb',
+  'bbbddddddbbb',
+  'bbbbbbbbbbbb',
+  'bbbbbbbbbbbb',
+  'eeeeeeeeeeee',
+], { t: '#7ff7ffaa', a: '#f070b0', l: '#ffc4e0', b: '#ff8fd0', d: '#7a1f55', p: '#ff3ea5', e: '#d1588f' });
+// cyan : cœur avec reflet et gribouillis, coin haut gauche corné
+const postCyan = postIt(MX + MW - 9, MY + 59, [
+  '..aaaaaaaaa',
+  '.cllllllllb',
+  'ccbbbbbbbbb',
+  'bbbhhbhhbbb',
+  'bbhwhhhhhbb',
+  'bbhhhhhhhbb',
+  'bbbhhhhhbbb',
+  'bbbbhhhbbbb',
+  'bbbbbhbbbbb',
+  'bbdddbdddbb',
+  'eeeeeeeeeee',
+], { a: '#1fcfe0', l: '#a8fbff', b: '#3ef2ff', c: '#c9fdff', h: '#0b5a66', w: '#2a9fae', d: '#1a7f8c', e: '#1aa8b8' });
 const stickers =
   disc(MX + 14, MY + 8, 4, '#1d1930') + text('P', MX + 13, MY + 6, '#3ef2ff') +
   text('PIXEL', MX + 72, MY + 5, '#e0782f', 1, 1) + r(MX + 72, MY + 11, 23, 1, '#e0782f88') +
   rr(MX + 120, MY + 4, 26, 9, '#1d1930', 1) + text('BETA', MX + 123, MY + 6, '#7dff9a') +
   disc(MX + 156, MY + 8, 4, '#d1284f') + disc(MX + 156, MY + 8, 2, '#ff6b8a') +
-  r(MX + MW - 10, MY + 30, 12, 12, '#f5d547') + r(MX + MW - 8, MY + 33, 8, 1, '#b39a1e') + r(MX + MW - 8, MY + 36, 6, 1, '#b39a1e') +
-  r(MX + MW - 9, MY + 46, 11, 11, '#ff8fd0') + text('#', MX + MW - 7, MY + 49, '#7a1f55') +
-  r(MX + MW - 8, MY + 61, 10, 10, '#3ef2ff') + sprite(['.#.#.', '#####', '#####', '.###.', '..#..'], { '#': '#0b5a66' }, MX + MW - 6, MY + 63) +
+  postYellow + postPink + postCyan +
   r(MX + 2, MY + 30, 8, 30, '#1d1930') + sprite(['.#.', '###', '.#.'], { '#': '#f5d547' }, MX + 4, MY + 33) +
   sprite(['#.#', '.#.', '#.#'], { '#': '#ff3ea5' }, MX + 4, MY + 40) + sprite(['###', '#.#', '###'], { '#': '#3ef2ff' }, MX + 4, MY + 47) +
   r(MX + 3, MY + 54, 6, 4, '#e9e2d0');

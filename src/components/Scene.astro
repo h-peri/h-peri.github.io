@@ -307,19 +307,62 @@ let cable = '';
 for (let x = 92; x < 112; x++) cable += r(x, Math.round(158 + Math.sin((x - 92) / 4) * 2), 1, 2, '#07040f');
 
 // ---------- Clavier ----------
-let keyboard = rr(104, 176, 214, 40, '#0a0814', 3) + rr(106, 174, 210, 40, '#2b2540', 3) + r(108, 175, 206, 1, '#4a4166');
-for (let row = 0; row < 5; row++) {
-  let x = 112 + (row % 2) * 3;
-  while (x < 306) {
-    const wide = row === 4 && x > 150 && x < 162 ? 70 : rand() < 0.08 ? 14 : 9;
-    const w = Math.min(wide, 308 - x);
-    if (w < 6) break;
-    const c = rand() < 0.05 ? '#ff3ea5' : row === 4 ? '#453c63' : '#3c3456';
-    keyboard += r(x, 179 + row * 7, w - 1, 6, '#1a1528') + r(x, 179 + row * 7, w - 1, 5, c) + r(x + 1, 179 + row * 7, w - 3, 1, '#5d527f');
-    if (w < 20 && rand() < 0.7) keyboard += r(x + 2, 181 + row * 7, 2, 1, c === '#ff3ea5' ? '#ffd6ee' : '#8a80b0');
-    x += w + 1;
-  }
-}
+// (seul le haut est dans le cadre : rangée des fonctions, voyants, molette, début des chiffres)
+const kRand = rng(42);
+// couleurs des touches : [flanc, dessus, reflet, inscription]
+const KEY = {
+  alpha: ['#1a1528', '#3c3456', '#5d527f', '#8a80b0'],
+  mod: ['#120e1d', '#2c2542', '#463d63', '#7a70a0'],
+  pink: ['#8a1f5a', '#ff3ea5', '#ff9cc4', '#ffd6ee'],
+  cyan: ['#1a7f8c', '#3ef2ff', '#a8fbff', '#0b5a66'],
+  cat: ['#a0521e', '#e0782f', '#f5a65b', '#07040f'],
+};
+const glyphs = [['##', '#.'], ['#.', '##'], ['.#', '##'], ['##', '.#'], ['#.#', '.#.'], ['.#.', '#.#'], ['##', '##'], ['#', '#'], ['###']];
+// touche vue de face : reflet en haut, creux en bas, lèvre sombre devant, petite inscription
+const keycap = (x, y, w, kind = 'alpha', g) => {
+  const [side, face, hi, ink] = KEY[kind];
+  let s = r(x, y, w, 6, side) + r(x, y, w, 5, face) + r(x + 1, y, w - 2, 1, hi) + r(x, y + 1, 1, 3, hi + '66') + r(x + 1, y + 4, w - 2, 1, side + '88');
+  const gl = g === undefined ? glyphs[Math.floor(kRand() * glyphs.length)] : g;
+  if (gl) s += sprite(gl, { '#': ink }, x + 2, y + 1);
+  return s;
+};
+const ky = (row) => 179 + row * 7;
+const fKey = ['##', '#.'];
+let keyboard = rr(104, 176, 214, 40, '#0a0814', 3) + rr(106, 174, 210, 40, '#2b2540', 3) + r(109, 174, 204, 1, '#5d527f') + r(108, 175, 206, 1, '#4a4166');
+keyboard += rr(109, 177, 204, 37, '#14101f', 2) + r(111, 177, 200, 1, '#0a0814'); // plaque creusée sous les touches
+keyboard += r(112, 175, 8, 1, '#ff3ea5') + r(121, 175, 3, 1, '#3ef2ff'); // liseré de marque
+// rangée 0 : Échap rose, F1-F12 par groupes de 4, trois touches dont une touche chat (artisan)
+keyboard += keycap(111, ky(0), 12, 'pink', ['###', '#..']);
+for (let g = 0; g < 3; g++) for (let i = 0; i < 4; i++) keyboard += keycap(127 + g * 43 + i * 10, ky(0), 9, 'mod', fKey);
+keyboard += keycap(258, ky(0), 9, 'mod', ['#']) + keycap(268, ky(0), 9, 'mod', ['#.#']);
+keyboard += keycap(278, ky(0), 9, 'cat', null) +
+  r(279, ky(0) - 1, 2, 1, '#e0782f') + r(284, ky(0) - 1, 2, 1, '#e0782f') + r(279, ky(0) - 1, 1, 1, '#f5a65b') +
+  r(280, ky(0) + 2, 1, 1, '#07040f') + r(284, ky(0) + 2, 1, 1, '#07040f') + r(282, ky(0) + 3, 1, 1, '#ff8fd0');
+// voyants verr. num / maj / défil au-dessus du trio, avec halo
+[[259, true], [265, true], [271, false]].forEach(([x, on]) => {
+  keyboard += on ? r(x - 1, 174, 5, 3, '#7dff9a33') + r(x, 175, 3, 1, '#7dff9a') : r(x, 175, 3, 1, '#2a4a36');
+});
+// molette de volume en métal
+keyboard += disc(301, 182, 4, '#07040f') + disc(301, 181, 3, '#6c6584') + disc(301, 181, 2, '#b4adc9') + r(300, 179, 2, 1, '#ffffff') +
+  r(301, 181, 1, 2, '#4d4763') + r(296, 177, 1, 1, '#ff3ea5') + r(306, 177, 1, 1, '#3ef2ff');
+// rangée 1 : chiffres + retour arrière, puis bloc de navigation
+for (let i = 0; i < 13; i++) keyboard += keycap(111 + i * 10, ky(1), 9, i === 0 ? 'mod' : 'alpha');
+keyboard += keycap(241, ky(1), 19, 'mod', ['.#...', '#####']);
+for (let i = 0; i < 3; i++) keyboard += keycap(264 + i * 10, ky(1), 9, 'mod');
+// rangée 2 : tabulation, lettres, barre oblique
+keyboard += keycap(111, ky(2), 14, 'mod', ['#.#', '###']);
+for (let i = 0; i < 12; i++) keyboard += keycap(126 + i * 10, ky(2), 9);
+keyboard += keycap(246, ky(2), 14, 'alpha');
+for (let i = 0; i < 3; i++) keyboard += keycap(264 + i * 10, ky(2), 9, 'mod');
+// rangée 3 : verr. maj, lettres, Entrée cyan, flèche haut
+keyboard += keycap(111, ky(3), 17, 'mod', ['.#.', '###']);
+for (let i = 0; i < 11; i++) keyboard += keycap(129 + i * 10, ky(3), 9);
+keyboard += keycap(239, ky(3), 21, 'cyan', ['..#', '###']) + keycap(274, ky(3), 9, 'mod', ['.#.', '###']);
+// rangée 4 : modificateurs, grande barre d'espace, touche fn rose, flèches
+keyboard += keycap(111, ky(4), 14, 'mod') + keycap(126, ky(4), 10, 'mod') + keycap(137, ky(4), 12, 'mod');
+keyboard += keycap(150, ky(4), 70, 'alpha', null) + r(152, ky(4) + 1, 66, 1, '#5d527f55');
+keyboard += keycap(221, ky(4), 12, 'mod') + keycap(234, ky(4), 10, 'pink', ['##']) + keycap(245, ky(4), 15, 'mod');
+for (let i = 0; i < 3; i++) keyboard += keycap(264 + i * 10, ky(4), 9, 'mod', [['.#', '##'], ['###'], ['#.', '##']][i]);
 
 // ---------- Canette ----------
 const can =

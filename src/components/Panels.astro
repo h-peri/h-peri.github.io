@@ -18,10 +18,10 @@ const icons = {
   sport: ['..####..', '.#.##.#.', '#..##..#', '########', '#..##..#', '.#.##.#.', '..####..', '........'],
 };
 const iconSvg = (name, color) =>
-  `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${sprite(icons[name] ?? icons.art, { '#': color, a: '#ff3ea5', b: '#3ef2ff', c: '#f5d547' })}</svg>`;
+  `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${sprite(icons[name] ?? icons.art, { '#': color, a: '#1bff23', b: '#3ef2ff', c: '#f5d547' })}</svg>`;
 const sleeveSvg = (v, i) =>
   `<svg viewBox="0 0 30 30" shape-rendering="crispEdges" aria-hidden="true">${sleeve(v, 0, 0, 30, 10 + i)}</svg>`;
-const passionColors = ['#ff3ea5', '#3ef2ff', '#f5d547', '#a35cff', '#ff8fb0', '#7dffb0'];
+const passionColors = ['#1bff23', '#3ef2ff', '#f5d547', '#39ff9e', '#7bff71', '#7dffb0'];
 ---
 
 <!-- PROJETS -->
@@ -103,7 +103,7 @@ const passionColors = ['#ff3ea5', '#3ef2ff', '#f5d547', '#a35cff', '#ff8fb0', '#
       {profile.passions.map((p, i) => (
         <li style={`--r:${[-4, 3, -2, 5, -3, 2][i % 6]}deg`}>
           <span class="pin" style={`background:${passionColors[i % passionColors.length]}`}></span>
-          <span class="icon" set:html={iconSvg(p.icon, '#1a1426')} />
+          <span class="icon" set:html={iconSvg(p.icon, '#13241d')} />
           <span>{tr(p)}</span>
         </li>
       ))}
@@ -172,7 +172,7 @@ const passionColors = ['#ff3ea5', '#3ef2ff', '#f5d547', '#a35cff', '#ff8fb0', '#
     {profile.vinyls.map((v, i) => (
       <article class="record" data-vinyl-item={i} hidden={i !== 0}>
         <div class="deck">
-          <div class="disc"><span class="label" style={`background:${v.colors?.[1] ?? '#ff3ea5'}`}></span></div>
+          <div class="disc"><span class="label" style={`background:${v.colors?.[1] ?? '#1bff23'}`}></span></div>
           <div class="cover" set:html={sleeveSvg(v, i)} />
         </div>
         <div>

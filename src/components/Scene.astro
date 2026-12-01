@@ -19,10 +19,10 @@ const rr = (x, y, w, h, c, k = 2) =>
     : r(x + k, y, w - 2 * k, h, c) + r(x, y + k, w, h - 2 * k, c) + r(x + 1, y + 1, w - 2, h - 2, c);
 
 // ---------- Mur + fenêtre à stores, ville la nuit ----------
-let back = r(0, 0, W, H, '#0b0919');
-const sky = ['#140a2e', '#190c36', '#1f0e3c', '#271043', '#321247', '#3d1449'];
+let back = r(0, 0, W, H, '#091813');
+const sky = ['#0a2c1e', '#0b3322', '#0d3925', '#0f3f27', '#114326', '#134424'];
 sky.forEach((c, i) => (back += r(6, 4 + i * 20, 372, 20, c)));
-for (let i = 0; i < 40; i++) back += r(6 + Math.floor(rand() * 372), 4 + Math.floor(rand() * 50), 1, 1, rand() < 0.3 ? '#ffd6ee' : '#8f86c9');
+for (let i = 0; i < 40; i++) back += r(6 + Math.floor(rand() * 372), 4 + Math.floor(rand() * 50), 1, 1, rand() < 0.3 ? '#c8ffcb' : '#6ebea2');
 back += disc(88, 30, 7, '#f3e6c8') + disc(91, 27, 2, '#e2d3b0') + r(84, 33, 2, 2, '#e2d3b0');
 const skyline = (base, tones, minH, maxH, lit) => {
   let s = '', x = 6;
@@ -33,30 +33,30 @@ const skyline = (base, tones, minH, maxH, lit) => {
     if (rand() < 0.3) s += r(x + Math.floor(w / 2), top - 6, 1, 6, tones[0]) + r(x + Math.floor(w / 2), top - 7, 1, 1, '#ff2a3a');
     for (let wy = top + 3; wy < base - 2; wy += 4)
       for (let wx = x + 2; wx < x + w - 2 && wx < 376; wx += 3)
-        if (rand() < lit) s += r(wx, wy, 1, 2, ['#ffd36b', '#ff8fd0', '#7ff7ff', '#ffd36b'][Math.floor(rand() * 4)] + (rand() < 0.5 ? 'cc' : '77'));
+        if (rand() < lit) s += r(wx, wy, 1, 2, ['#ffd36b', '#71ff79', '#7ff7ff', '#ffd36b'][Math.floor(rand() * 4)] + (rand() < 0.5 ? 'cc' : '77'));
     x += w + Math.floor(rand() * 3);
   }
   return s;
 };
-back += skyline(124, ['#1a1038', '#1d123f', '#181033'], 30, 70, 0.18);
-back += skyline(124, ['#0f0a24', '#120c2b', '#0d081f'], 12, 44, 0.28);
-back += r(46, 70, 3, 16, '#ff3ea5') + r(45, 69, 5, 1, '#ff3ea566') + r(300, 78, 12, 3, '#3ef2ff') + r(90, 88, 8, 2, '#f5d547aa');
+back += skyline(124, ['#0f3526', '#113b2a', '#0f3123'], 30, 70, 0.18);
+back += skyline(124, ['#0a2319', '#0c291e', '#081e15'], 12, 44, 0.28);
+back += r(46, 70, 3, 16, '#1bff23') + r(45, 69, 5, 1, '#1bff2366') + r(300, 78, 12, 3, '#3ef2ff') + r(90, 88, 8, 2, '#f5d547aa');
 // enseigne lumineuse, pluie, véhicules volants
-back += r(24, 52, 34, 12, '#07040f') + r(25, 53, 32, 10, '#2a0d33') + r(25, 53, 32, 1, '#ff3ea5') + r(25, 62, 32, 1, '#ff3ea5') + r(28, 56, 26, 4, '#3ef2ff55') + r(40, 64, 1, 8, '#07040f');
-back += r(232, 40, 4, 22, '#2a0d33') + r(233, 42, 2, 18, '#f5d547aa');
+back += r(24, 52, 34, 12, '#040f0a') + r(25, 53, 32, 10, '#0c3119') + r(25, 53, 32, 1, '#1bff23') + r(25, 62, 32, 1, '#1bff23') + r(28, 56, 26, 4, '#3ef2ff55') + r(40, 64, 1, 8, '#040f0a');
+back += r(232, 40, 4, 22, '#0c3119') + r(233, 42, 2, 18, '#f5d547aa');
 [[150, 30], [210, 22], [280, 44], [60, 38]].forEach(([x, y]) => (back += r(x, y, 2, 1, '#ff2a3a') + r(x + 4, y, 2, 1, '#fff6d8') + r(x - 3, y, 3, 1, '#ff2a3a33')));
 for (let i = 0; i < 70; i++) {
   const x = 8 + Math.floor(rand() * 368), y = 6 + Math.floor(rand() * 112), l = 3 + Math.floor(rand() * 4);
-  back += line(x, y, x - 1, y + l, rand() < 0.5 ? '#9fa8ff26' : '#c9b8ff1a');
+  back += line(x, y, x - 1, y + l, rand() < 0.5 ? '#9fa8ff26' : '#a2ffda1a');
 }
 // stores : lattes horizontales
 let blinds = '';
 for (let y = 4; y < 124; y += 7) {
   const sag = rand() < 0.12 ? 1 : 0;
-  blinds += r(6, y + sag, 372, 4, '#221c40') + r(6, y + sag, 372, 1, '#3a3266') + r(6, y + 3 + sag, 372, 1, '#120e26');
+  blinds += r(6, y + sag, 372, 4, '#1a3c30') + r(6, y + sag, 372, 1, '#2d5c4b') + r(6, y + 3 + sag, 372, 1, '#0d251c');
 }
-blinds += r(70, 4, 1, 120, '#3a3266aa') + r(314, 4, 1, 120, '#3a3266aa');
-const frame = r(0, 0, W, 4, '#08060f') + r(0, 0, 6, 128, '#08060f') + r(378, 0, 6, 128, '#08060f') + r(0, 124, W, 4, '#08060f');
+blinds += r(70, 4, 1, 120, '#2d5c4baa') + r(314, 4, 1, 120, '#2d5c4baa');
+const frame = r(0, 0, W, 4, '#060f0b') + r(0, 0, 6, 128, '#060f0b') + r(378, 0, 6, 128, '#060f0b') + r(0, 124, W, 4, '#060f0b');
 
 // ---------- Plantes (silhouettes avec reflet néon) ----------
 function frond(x0, y0, len, angle, droop, seed) {
@@ -71,7 +71,7 @@ function frond(x0, y0, len, angle, droop, seed) {
       const ex = Math.round(nx + Math.cos(a + 1.2) * l), ey = Math.round(ny + Math.sin(a + 1.2) * l);
       s += line(nx, ny, ex, ey, '#2f8a5c');
       s += line(nx, ny, Math.round(nx + Math.cos(a - 1.2) * l), Math.round(ny + Math.sin(a - 1.2) * l), '#1a5038');
-      s += r(ex, ey, 1, 1, '#ff6bbd');
+      s += r(ex, ey, 1, 1, '#49ff51');
     }
   }
   return s;
@@ -80,24 +80,24 @@ let plants = '';
 plants += frond(-2, -2, 30, 0.9, 0.6, 5) + frond(-2, -2, 26, 0.3, 0.5, 6) + frond(386, -2, 26, Math.PI - 0.35, -0.5, 7);
 [[0.15, 0.9, 52], [0.55, 1.1, 46], [1.0, 0.7, 38], [-0.15, 1.3, 40]].forEach(([a, d, l], i) => (plants += frond(-2, -2, l, a, d, 11 + i)));
 [[Math.PI - 0.2, -0.9, 48], [Math.PI - 0.6, -1.0, 40], [Math.PI - 1.0, -0.6, 30]].forEach(([a, d, l], i) => (plants += frond(386, -2, l, a, d, 31 + i)));
-plants += r(-2, -2, 18, 10, '#07040f') + r(-2, -2, 17, 9, '#6b3a2e') + r(-2, 4, 17, 2, '#4a271f') + r(0, -2, 1, 8, '#9a5a44') + r(4, 1, 10, 1, '#ff6bbd55');
-plants += r(370, -2, 16, 9, '#07040f') + r(371, -2, 15, 8, '#6b3a2e') + r(371, 3, 15, 2, '#4a271f') + r(371, -2, 1, 7, '#ff6bbd');
+plants += r(-2, -2, 18, 10, '#040f0a') + r(-2, -2, 17, 9, '#6b3a2e') + r(-2, 4, 17, 2, '#4a271f') + r(0, -2, 1, 8, '#9a5a44') + r(4, 1, 10, 1, '#49ff5155');
+plants += r(370, -2, 16, 9, '#040f0a') + r(371, -2, 15, 8, '#6b3a2e') + r(371, 3, 15, 2, '#4a271f') + r(371, -2, 1, 7, '#49ff51');
 
-// ---------- Néon rose vertical à droite ----------
-const neonTube = r(370, 0, 4, 150, '#ff3ea5') + r(371, 0, 2, 150, '#ffd6ee');
+// ---------- Néon vert vertical à droite ----------
+const neonTube = r(370, 0, 4, 150, '#1bff23') + r(371, 0, 2, 150, '#c8ffcb');
 
 // ---------- Bureau ----------
-let desk = r(0, 150, W, 66, '#1a1430') + r(0, 150, W, 2, '#3a2d5c') + r(0, 152, W, 1, '#0d0a1c');
+let desk = r(0, 150, W, 66, '#132e23') + r(0, 150, W, 2, '#295442') + r(0, 152, W, 1, '#0a1b15');
 for (let i = 0; i < 26; i++) desk += r(Math.floor(rand() * W), 156 + Math.floor(rand() * 58), 6 + Math.floor(rand() * 20), 1, '#ffffff07');
-for (let y = 161; y < H; y += 10) desk += r(0, y, W, 1, '#120e24');
+for (let y = 161; y < H; y += 10) desk += r(0, y, W, 1, '#0d231b');
 for (let i = 0; i < 40; i++) {
   const x = Math.floor(rand() * W), y = 154 + Math.floor(rand() * 60);
-  desk += r(x, y, 3 + Math.floor(rand() * 10), 1, rand() < 0.5 ? '#231b3d' : '#150f28');
+  desk += r(x, y, 3 + Math.floor(rand() * 10), 1, rand() < 0.5 ? '#19392d' : '#0e261d');
 }
 // rayons de lumière qui passent entre les lattes
 let lightRays = '';
 [[150, 22], [196, 16], [232, 26], [286, 14]].forEach(([x0, w]) => {
-  for (let y = 153; y < H; y++) lightRays += r(Math.round(x0 + (y - 153) * 0.55), y, w, 1, '#ff8fd016');
+  for (let y = 153; y < H; y++) lightRays += r(Math.round(x0 + (y - 153) * 0.55), y, w, 1, '#71ff7916');
 });
 // ombres (tramées) sous les objets
 const shadow = (x, y, w, h) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="url(#dDark)" opacity=".55"/>`;
@@ -107,25 +107,25 @@ const shadows = shadow(52, 203, 50, 6) + shadow(212, 213, 112, 6) + shadow(349, 
 const MX = 108, MY = 10, MW = 168, MH = 146;
 let monitor =
   rr(MX - 2, MY + 4, MW + 4, MH, '#00000066', 4) +
-  rr(MX, MY, MW, MH, '#8f88a8', 4) +
-  rr(MX + 1, MY + 1, MW - 2, MH - 3, '#b4adc9', 4) +
-  r(MX + 4, MY + 2, MW - 8, 1, '#ddd7ea') + r(MX + 2, MY + 4, 1, MH - 10, '#cfc8de') +
-  r(MX + MW - 3, MY + 4, 1, MH - 8, '#79728f') + r(MX + 4, MY + MH - 3, MW - 8, 2, '#6c6584');
-// modelé du boîtier : haut éclairé, bas dans l'ombre, bord droit rosé par le néon
-monitor += r(MX + 3, MY + 3, MW - 6, 8, '#c3bdd6') + r(MX + 3, MY + 11, MW - 6, 2, '#bab4cf');
+  rr(MX, MY, MW, MH, '#74998b', 4) +
+  rr(MX + 1, MY + 1, MW - 2, MH - 3, '#99bcae', 4) +
+  r(MX + 4, MY + 2, MW - 8, 1, '#cae3d8') + r(MX + 2, MY + 4, 1, MH - 10, '#b8d4c8') +
+  r(MX + MW - 3, MY + 4, 1, MH - 8, '#647e74') + r(MX + 4, MY + MH - 3, MW - 8, 2, '#59746a');
+// modelé du boîtier : haut éclairé, bas dans l'ombre, bord droit verdi par le néon
+monitor += r(MX + 3, MY + 3, MW - 6, 8, '#abcbbe') + r(MX + 3, MY + 11, MW - 6, 2, '#a1c3b5');
 monitor += `<rect x="${MX + 3}" y="${MY + 11}" width="${MW - 6}" height="2" fill="url(#dLight)" opacity=".25"/>`;
-monitor += r(MX + 3, MY + MH - 24, MW - 6, 20, '#a8a1bf') + `<rect x="${MX + 3}" y="${MY + MH - 28}" width="${MW - 6}" height="4" fill="url(#dDark)" opacity=".12"/>`;
-monitor += r(MX + MW - 5, MY + 6, 2, MH - 12, '#d6a6d8') + r(MX + MW - 3, MY + 6, 1, MH - 12, '#ff8fd0');
+monitor += r(MX + 3, MY + MH - 24, MW - 6, 20, '#8cb1a2') + `<rect x="${MX + 3}" y="${MY + MH - 28}" width="${MW - 6}" height="4" fill="url(#dDark)" opacity=".12"/>`;
+monitor += r(MX + MW - 5, MY + 6, 2, MH - 12, '#8fcea0') + r(MX + MW - 3, MY + 6, 1, MH - 12, '#71ff79');
 monitor += `<rect x="${MX + MW - 9}" y="${MY + 6}" width="4" height="${MH - 12}" fill="url(#dPink)" opacity=".35"/>`;
-monitor += r(MX + 3, MY + 6, 1, MH - 14, '#e6e1f0');
-for (let i = 0; i < 12; i++) monitor += r(MX + 22 + i * 4, MY + MH - 7, 2, 3, '#7d7696') + r(MX + 22 + i * 4, MY + MH - 7, 2, 1, '#5f5878');
-for (let i = 0; i < 12; i++) monitor += r(MX + 98 + i * 4, MY + MH - 7, 2, 3, '#7d7696') + r(MX + 98 + i * 4, MY + MH - 7, 2, 1, '#5f5878');
-monitor += rr(MX + 12, MY + 16, MW - 24, 104, '#6c6584', 3) + rr(MX + 13, MY + 17, MW - 26, 102, '#2a2338', 3);
-monitor += r(MX + 54, MY + MH, 60, 4, '#6c6584') + r(MX + 46, MY + MH + 3, 76, 3, '#4d4763') + r(MX + 46, MY + MH + 3, 76, 1, '#8f88a8');
+monitor += r(MX + 3, MY + 6, 1, MH - 14, '#d7ebe2');
+for (let i = 0; i < 12; i++) monitor += r(MX + 22 + i * 4, MY + MH - 7, 2, 3, '#668679') + r(MX + 22 + i * 4, MY + MH - 7, 2, 1, '#4e6a5f');
+for (let i = 0; i < 12; i++) monitor += r(MX + 98 + i * 4, MY + MH - 7, 2, 3, '#668679') + r(MX + 98 + i * 4, MY + MH - 7, 2, 1, '#4e6a5f');
+monitor += rr(MX + 12, MY + 16, MW - 24, 104, '#59746a', 3) + rr(MX + 13, MY + 17, MW - 26, 102, '#21342c', 3);
+monitor += r(MX + 54, MY + MH, 60, 4, '#59746a') + r(MX + 46, MY + MH + 3, 76, 3, '#40594f') + r(MX + 46, MY + MH + 3, 76, 1, '#74998b');
 // Post-it collé sur le bord de l'écran : ombre portée (même forme décalée) puis la feuille
 const postIt = (x, y, rows, pal) =>
   sprite(rows, Object.fromEntries(Object.keys(pal).filter((k) => k !== 't').map((k) => [k, '#0000004d'])), x + 1, y + 1) + sprite(rows, pal, x, y);
-// jaune : petite liste de tâches (deux cases cochées en rose), bandeau collant, coin bas qui se décolle
+// jaune : petite liste de tâches (deux cases cochées en vert), bandeau collant, coin bas qui se décolle
 const postYellow = postIt(MX + MW - 11, MY + 28, [
   'aaaaaaaaaaaaa',
   'blllllllllllb',
@@ -141,8 +141,8 @@ const postYellow = postIt(MX + MW - 11, MY + 28, [
   'bbbbbbbbbbbcc',
   'bbbbbbbbbbcc.',
   'eeeeeeeeecc..',
-], { a: '#e0b52a', l: '#fff3a0', b: '#f5d547', d: '#8a7414', p: '#ff3ea5', k: '#c9a62a', c: '#fff7c2', e: '#c9a62a' });
-// rose : petit visage souriant avec les joues, tenu par un bout de scotch cyan
+], { a: '#e0b52a', l: '#fff3a0', b: '#f5d547', d: '#8a7414', p: '#1bff23', k: '#c9a62a', c: '#fff7c2', e: '#c9a62a' });
+// vert : petit visage souriant avec les joues, tenu par un bout de scotch cyan
 const postPink = postIt(MX + MW - 10, MY + 44, [
   '....tttt....',
   'aaaattttaaaa',
@@ -156,7 +156,7 @@ const postPink = postIt(MX + MW - 10, MY + 44, [
   'bbbbbbbbbbbb',
   'bbbbbbbbbbbb',
   'eeeeeeeeeeee',
-], { t: '#7ff7ffaa', a: '#f070b0', l: '#ffc4e0', b: '#ff8fd0', d: '#7a1f55', p: '#ff3ea5', e: '#d1588f' });
+], { t: '#7ff7ffaa', a: '#50ed54', l: '#b1ffb1', b: '#71ff79', d: '#1c6e21', p: '#1bff23', e: '#3dca3d' });
 // cyan : cœur avec reflet et gribouillis, coin haut gauche corné
 const postCyan = postIt(MX + MW - 9, MY + 59, [
   '..aaaaaaaaa',
@@ -172,57 +172,57 @@ const postCyan = postIt(MX + MW - 9, MY + 59, [
   'eeeeeeeeeee',
 ], { a: '#1fcfe0', l: '#a8fbff', b: '#3ef2ff', c: '#c9fdff', h: '#0b5a66', w: '#2a9fae', d: '#1a7f8c', e: '#1aa8b8' });
 const stickers =
-  disc(MX + 14, MY + 8, 4, '#1d1930') + text('P', MX + 13, MY + 6, '#3ef2ff') +
+  disc(MX + 14, MY + 8, 4, '#182d25') + text('P', MX + 13, MY + 6, '#3ef2ff') +
   text('PIXEL', MX + 72, MY + 5, '#e0782f', 1, 1) + r(MX + 72, MY + 11, 23, 1, '#e0782f88') +
-  rr(MX + 120, MY + 4, 26, 9, '#1d1930', 1) + text('BETA', MX + 123, MY + 6, '#7dff9a') +
-  disc(MX + 156, MY + 8, 4, '#d1284f') + disc(MX + 156, MY + 8, 2, '#ff6b8a') +
+  rr(MX + 120, MY + 4, 26, 9, '#182d25', 1) + text('BETA', MX + 123, MY + 6, '#7dff9a') +
+  disc(MX + 156, MY + 8, 4, '#33b823') + disc(MX + 156, MY + 8, 2, '#5dff49') +
   postYellow + postPink + postCyan +
-  r(MX + 2, MY + 30, 8, 30, '#1d1930') + sprite(['.#.', '###', '.#.'], { '#': '#f5d547' }, MX + 4, MY + 33) +
-  sprite(['#.#', '.#.', '#.#'], { '#': '#ff3ea5' }, MX + 4, MY + 40) + sprite(['###', '#.#', '###'], { '#': '#3ef2ff' }, MX + 4, MY + 47) +
+  r(MX + 2, MY + 30, 8, 30, '#182d25') + sprite(['.#.', '###', '.#.'], { '#': '#f5d547' }, MX + 4, MY + 33) +
+  sprite(['#.#', '.#.', '#.#'], { '#': '#1bff23' }, MX + 4, MY + 40) + sprite(['###', '#.#', '###'], { '#': '#3ef2ff' }, MX + 4, MY + 47) +
   r(MX + 3, MY + 54, 6, 4, '#e9e2d0');
 // petite vis cruciforme / fendue
-const screw = (x, y) => r(x, y, 3, 3, '#79728f') + r(x, y, 2, 1, '#ddd7ea') + r(x, y + 1, 3, 1, '#4d4763') + r(x + 2, y + 2, 1, 1, '#5f5878');
+const screw = (x, y) => r(x, y, 3, 3, '#647e74') + r(x, y, 2, 1, '#cae3d8') + r(x, y + 1, 3, 1, '#40594f') + r(x + 2, y + 2, 1, 1, '#4e6a5f');
 // détails du boîtier : écran encastré (ombre en haut/gauche, lèvre claire en bas/droite), joint du panneau, vis, rayures
 let caseDetail =
-  r(MX + 14, MY + 17, MW - 28, 1, '#1a1528') + r(MX + 13, MY + 19, 1, 98, '#1a1528aa') +
-  r(MX + 14, MY + 120, MW - 28, 1, '#ddd7ea') + r(MX + MW - 12, MY + 18, 1, 101, '#cfc8de') +
-  r(MX + 11, MY + 15, MW - 22, 1, '#9b94b4') + r(MX + 11, MY + 16, 1, 104, '#9b94b4') +
-  r(MX + 4, MY + 122, MW - 9, 1, '#79728f') + r(MX + 4, MY + 123, MW - 9, 1, '#cfc8de') +
+  r(MX + 14, MY + 17, MW - 28, 1, '#14261f') + r(MX + 13, MY + 19, 1, 98, '#14261faa') +
+  r(MX + 14, MY + 120, MW - 28, 1, '#cae3d8') + r(MX + MW - 12, MY + 18, 1, 101, '#b8d4c8') +
+  r(MX + 11, MY + 15, MW - 22, 1, '#7fa597') + r(MX + 11, MY + 16, 1, 104, '#7fa597') +
+  r(MX + 4, MY + 122, MW - 9, 1, '#647e74') + r(MX + 4, MY + 123, MW - 9, 1, '#b8d4c8') +
   screw(MX + 6, MY + MH - 12) + screw(MX + MW - 12, MY + MH - 12) + screw(MX + 6, MY + 14) + screw(MX + MW - 12, MY + 14) +
-  line(MX + 100, MY + 140, MX + 104, MY + 138, '#9189aa') + r(MX + 60, MY + 140, 3, 1, '#9189aa') + r(MX + 102, MY + 129, 1, 1, '#9189aa') +
+  line(MX + 100, MY + 140, MX + 104, MY + 138, '#759b8c') + r(MX + 60, MY + 140, 3, 1, '#759b8c') + r(MX + 102, MY + 129, 1, 1, '#759b8c') +
   `<rect x="${MX + 4}" y="${MY + MH - 18}" width="${MW - 9}" height="12" fill="url(#dDark)" opacity=".06"/>`;
 // pied : ombre sous le boîtier, col éclairé, socle avec lèvre et anneau pivotant
 caseDetail +=
-  r(MX + 54, MY + MH, 60, 1, '#3a3352') + r(MX + 56, MY + MH + 1, 56, 1, '#8f88a8') +
-  r(MX + 46, MY + MH + 5, 76, 1, '#2b2540') + r(MX + 66, MY + MH + 2, 36, 1, '#5f5878') + r(MX + 68, MY + MH + 3, 32, 1, '#a8a1bf');
+  r(MX + 54, MY + MH, 60, 1, '#2f4b40') + r(MX + 56, MY + MH + 1, 56, 1, '#74998b') +
+  r(MX + 46, MY + MH + 5, 76, 1, '#223c32') + r(MX + 66, MY + MH + 2, 36, 1, '#4e6a5f') + r(MX + 68, MY + MH + 3, 32, 1, '#8cb1a2');
 let bezelBottom =
   // lecteur de disquette : façade, fente avec volet, bouton d'éjection, voyant d'activité ambre
-  rr(MX + 30, MY + 126, 26, 12, '#6c6584', 1) + r(MX + 31, MY + 126, 24, 1, '#8f88a8') + r(MX + 31, MY + 137, 24, 1, '#4d4763') +
-  r(MX + 33, MY + 130, 20, 1, '#4d4763') + r(MX + 33, MY + 131, 20, 2, '#0a0814') + r(MX + 38, MY + 131, 8, 1, '#2b2540') + r(MX + 33, MY + 133, 20, 1, '#8f88a8') +
-  r(MX + 48, MY + 134, 5, 2, '#a8a1bf') + r(MX + 48, MY + 134, 5, 1, '#cfc8de') + r(MX + 48, MY + 136, 5, 1, '#4d4763') +
+  rr(MX + 30, MY + 126, 26, 12, '#59746a', 1) + r(MX + 31, MY + 126, 24, 1, '#74998b') + r(MX + 31, MY + 137, 24, 1, '#40594f') +
+  r(MX + 33, MY + 130, 20, 1, '#40594f') + r(MX + 33, MY + 131, 20, 2, '#08140f') + r(MX + 38, MY + 131, 8, 1, '#223c32') + r(MX + 33, MY + 133, 20, 1, '#74998b') +
+  r(MX + 48, MY + 134, 5, 2, '#8cb1a2') + r(MX + 48, MY + 134, 5, 1, '#b8d4c8') + r(MX + 48, MY + 136, 5, 1, '#40594f') +
   r(MX + 34, MY + 135, 3, 1, '#ff9b3a') + r(MX + 33, MY + 134, 5, 3, '#ff9b3a22') +
   // plaque de marque PX : bord, reflet, rivets
   rr(MX + 72, MY + 126, 24, 12, '#8a8158', 1) + rr(MX + 73, MY + 127, 22, 10, '#d8cfa0', 1) + r(MX + 74, MY + 127, 20, 1, '#efe8c0') +
   r(MX + 74, MY + 136, 20, 1, '#b0a676') + r(MX + 74, MY + 131, 1, 1, '#8a8158') + r(MX + 93, MY + 131, 1, 1, '#8a8158') +
-  text('PX', MX + 80, MY + 130, '#4a4128') + r(MX + 81, MY + 135, 6, 1, '#ff3ea5') +
+  text('PX', MX + 80, MY + 130, '#4a4128') + r(MX + 81, MY + 135, 6, 1, '#1bff23') +
   // molette de luminosité : crans autour, repère, reflet
-  rr(MX + 112, MY + 126, 22, 12, '#6c6584', 1) + r(MX + 113, MY + 126, 20, 1, '#8f88a8') +
-  disc(MX + 123, MY + 133, 4, '#3a3352') + disc(MX + 123, MY + 132, 4, '#8f88a8') + disc(MX + 123, MY + 132, 3, '#a8a1bf') + disc(MX + 123, MY + 132, 2, '#8f88a8') +
-  r(MX + 123, MY + 129, 1, 2, '#ff3ea5') + r(MX + 121, MY + 130, 1, 1, '#ffffff') +
-  r(MX + 115, MY + 128, 1, 1, '#4d4763') + r(MX + 115, MY + 132, 1, 1, '#4d4763') + r(MX + 115, MY + 136, 1, 1, '#4d4763') +
-  r(MX + 130, MY + 128, 1, 1, '#4d4763') + r(MX + 130, MY + 132, 1, 1, '#4d4763') + r(MX + 130, MY + 136, 1, 1, '#4d4763') +
+  rr(MX + 112, MY + 126, 22, 12, '#59746a', 1) + r(MX + 113, MY + 126, 20, 1, '#74998b') +
+  disc(MX + 123, MY + 133, 4, '#2f4b40') + disc(MX + 123, MY + 132, 4, '#74998b') + disc(MX + 123, MY + 132, 3, '#8cb1a2') + disc(MX + 123, MY + 132, 2, '#74998b') +
+  r(MX + 123, MY + 129, 1, 2, '#1bff23') + r(MX + 121, MY + 130, 1, 1, '#ffffff') +
+  r(MX + 115, MY + 128, 1, 1, '#40594f') + r(MX + 115, MY + 132, 1, 1, '#40594f') + r(MX + 115, MY + 136, 1, 1, '#40594f') +
+  r(MX + 130, MY + 128, 1, 1, '#40594f') + r(MX + 130, MY + 132, 1, 1, '#40594f') + r(MX + 130, MY + 136, 1, 1, '#40594f') +
   // gros bouton marche à gauche du panneau, avec le symbole I/O
-  rr(MX + 12, MY + 127, 12, 10, '#4d4763', 1) + rr(MX + 12, MY + 126, 11, 9, '#c3bdd6', 1) + r(MX + 13, MY + 126, 9, 1, '#ffffff') + r(MX + 13, MY + 134, 9, 1, '#a8a1bf') +
-  sprite(['.#.#.', '#.#.#', '#...#', '.###.'], { '#': '#6c6584' }, MX + 15, MY + 129) +
+  rr(MX + 12, MY + 127, 12, 10, '#40594f', 1) + rr(MX + 12, MY + 126, 11, 9, '#abcbbe', 1) + r(MX + 13, MY + 126, 9, 1, '#ffffff') + r(MX + 13, MY + 134, 9, 1, '#8cb1a2') +
+  sprite(['.#.#.', '#.#.#', '#...#', '.###.'], { '#': '#59746a' }, MX + 15, MY + 129) +
   r(MX + 151, MY + 135, 5, 4, '#7dff9a22');
 // grille du haut-parleur : trous percés avec reflet sous chacun
 for (let gy = 0; gy < 4; gy++) for (let gx = 0; gx < 8; gx++)
-  bezelBottom += r(MX + 139 + gx * 2, MY + 127 + gy * 2, 1, 1, '#4d4763') + r(MX + 139 + gx * 2, MY + 128 + gy * 2, 1, 1, '#c3bdd6');
+  bezelBottom += r(MX + 139 + gx * 2, MY + 127 + gy * 2, 1, 1, '#40594f') + r(MX + 139 + gx * 2, MY + 128 + gy * 2, 1, 1, '#abcbbe');
 const powerLed = r(MX + 152, MY + 136, 3, 2, '#7dff9a') + r(MX + 152, MY + 136, 1, 1, '#d6ffe0');
 
 // ---------- Contenu de l'écran ----------
 const SX = MX + 14, SY = MY + 18, SW = MW - 28, SH = 100;
-const screenBg = rr(SX, SY, SW, SH, '#12061e', 3);
+const screenBg = rr(SX, SY, SW, SH, '#061d11', 3);
 const menu = [
   ['projects', 'paper', o.prints],
   ['about', 'shutter', o.camera],
@@ -234,7 +234,7 @@ const menu = [
 // Écran façon vieil ordinateur : barre date/heure, liste de fichiers, fiche détail, aide en bas
 const fr = lang === 'fr';
 const plain = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // pas d'accents sur un vieil écran
-const INK = '#ff8fd0', DIM = '#a04a86', INV = '#1a0614';
+const INK = '#71ff79', DIM = '#418d4a', INV = '#061908';
 const actions = fr
   ? { projects: 'LANCER', about: 'PROFIL', passions: 'VOIR', skills: 'LISTE', vinyls: 'JOUER', books: 'LIRE', contact: 'ECRIRE' }
   : { projects: 'RUN', about: 'PROFILE', passions: 'VIEW', skills: 'LIST', vinyls: 'PLAY', books: 'READ', contact: 'MAIL' };
@@ -278,7 +278,7 @@ osStatic += text(profile.name, DX, detY, INK) + text(fr ? 'DISQUE' : 'DISK', SX 
 osStatic += r(DX - 2, detY + 5, 66, 1, INK) + r(DX - 2, detY + 13, 66, 1, INK) + r(DX - 2, detY + 5, 1, 9, INK) + r(DX + 63, detY + 5, 1, 9, INK);
 osStatic += text('********', DX, detY + 21, INK);
 const help = fr ? 'CHOISIS UN FICHIER ET VALIDE' : 'SELECT A FILE AND CONFIRM';
-osStatic += r(SX + 4, SY + SH - 8, SW - 8, 7, '#4a1040') + text(help, Math.round(SX + (SW - textWidth(help)) / 2), SY + SH - 7, INK);
+osStatic += r(SX + 4, SY + SH - 8, SW - 8, 7, '#0f4518') + text(help, Math.round(SX + (SW - textWidth(help)) / 2), SY + SH - 7, INK);
 // date et heure (mises à jour en direct par le script)
 const stamp = new Date();
 const fmtDate = (d) => `${d.getDate()}-${d.toLocaleString('en', { month: 'short' }).toUpperCase()}-${String(d.getFullYear()).slice(2)}`;
@@ -294,18 +294,18 @@ glass += r(SX + 6, SY + 4, 18, 1, '#ffffff14') + r(SX + 4, SY + 6, 1, 12, '#ffff
 let headphones = '';
 for (let a = Math.PI; a < Math.PI * 1.62; a += 0.04) {
   const x = Math.round(MX + 8 + Math.cos(a) * 13), y = Math.round(MY + 30 + Math.sin(a) * 26);
-  headphones += r(x, y, 3, 3, '#141022') + r(x, y, 2, 1, '#3a3352');
+  headphones += r(x, y, 3, 3, '#0f211a') + r(x, y, 2, 1, '#2f4b40');
 }
-headphones += rr(MX - 9, MY + 30, 9, 16, '#07040f', 2) + rr(MX - 8, MY + 30, 8, 15, '#2b2540', 2) + r(MX - 6, MY + 32, 2, 11, '#ff3ea5') + r(MX - 2, MY + 31, 1, 13, '#4a4166');
+headphones += rr(MX - 9, MY + 30, 9, 16, '#040f0a', 2) + rr(MX - 8, MY + 30, 8, 15, '#223c32', 2) + r(MX - 6, MY + 32, 2, 11, '#1bff23') + r(MX - 2, MY + 31, 1, 13, '#3a5c4e');
 
 // ---------- Petits objets sur le bureau ----------
 const floppy = (x, y, c, lab) =>
-  r(x + 1, y + 1, 15, 14, '#07040f') + r(x, y, 15, 14, c) + r(x + 4, y, 7, 5, '#c9c4d6') + r(x + 8, y + 1, 2, 3, '#4d4763') +
+  r(x + 1, y + 1, 15, 14, '#040f0a') + r(x, y, 15, 14, c) + r(x + 4, y, 7, 5, '#b3cac1') + r(x + 8, y + 1, 2, 3, '#40594f') +
   r(x + 2, y + 7, 11, 7, '#efe9dc') + r(x + 3, y + 9, 8, 1, lab) + r(x + 3, y + 11, 5, 1, lab) + r(x, y, 15, 1, '#ffffff33');
 const cassette =
-  r(119, 162, 26, 13, '#07040f') + r(118, 161, 26, 12, '#2b2540') + r(120, 163, 22, 6, '#f5d547') + r(120, 163, 22, 2, '#ff3ea5') +
-  disc(126, 167, 2, '#1a1426') + disc(136, 167, 2, '#1a1426') + r(129, 166, 4, 2, '#3a2d5c') + r(118, 161, 26, 1, '#5d527f');
-const sticky = r(221, 163, 13, 11, '#07040f') + r(220, 162, 13, 11, '#7dff9a') + r(222, 165, 9, 1, '#2f8a5c') + r(222, 168, 6, 1, '#2f8a5c') + r(220, 162, 13, 1, '#b7ffc8');
+  r(119, 162, 26, 13, '#040f0a') + r(118, 161, 26, 12, '#223c32') + r(120, 163, 22, 6, '#f5d547') + r(120, 163, 22, 2, '#1bff23') +
+  disc(126, 167, 2, '#13241d') + disc(136, 167, 2, '#13241d') + r(129, 166, 4, 2, '#295442') + r(118, 161, 26, 1, '#497060');
+const sticky = r(221, 163, 13, 11, '#040f0a') + r(220, 162, 13, 11, '#7dff9a') + r(222, 165, 9, 1, '#2f8a5c') + r(222, 168, 6, 1, '#2f8a5c') + r(220, 162, 13, 1, '#b7ffc8');
 // Pot à crayons : objets penchés dessinés ligne par ligne (2 colonnes : clair / ombre), puis le pot par-dessus
 const tilt = (x, top, bottom, lean, rows) => {
   let s = '';
@@ -317,38 +317,38 @@ const tilt = (x, top, bottom, lean, rows) => {
   return s;
 };
 const pencil = tilt(279, 115, 132, -2, (i) =>
-  i < 2 ? ['#ff8fd0', '#d1588f'] : i === 2 ? ['#e6e1ef', '#8a84a0'] : i === 3 ? ['#c9c4d6', '#6d6788'] : ['#f5d547', i % 4 === 0 ? '#c99a1e' : '#e0b52a']);
+  i < 2 ? ['#71ff79', '#3dca3d'] : i === 2 ? ['#d7eae1', '#719185'] : i === 3 ? ['#b3cac1', '#5b786d'] : ['#f5d547', i % 4 === 0 ? '#c99a1e' : '#e0b52a']);
 const brush = tilt(283, 111, 132, 1, (i) =>
-  i < 2 ? ['#ff3ea5', '#ff3ea5'] : i < 5 ? ['#2b2540', '#1a1426'] : i === 5 ? ['#e6e1ef', '#8a84a0'] : ['#b06a3a', '#7a4424']);
+  i < 2 ? ['#1bff23', '#1bff23'] : i < 5 ? ['#223c32', '#13241d'] : i === 5 ? ['#d7eae1', '#719185'] : ['#b06a3a', '#7a4424']);
 const pen = tilt(286, 117, 132, 2, (i) =>
-  i === 0 ? ['#4d4763', '#2b2540'] : i < 4 ? ['#2b2540', i < 3 ? '#c9c4d6' : '#1a1426'] : i === 4 ? ['#c9c4d6', '#8a84a0'] : ['#3ef2ff', '#1fb8c9']);
+  i === 0 ? ['#40594f', '#223c32'] : i < 4 ? ['#223c32', i < 3 ? '#b3cac1' : '#13241d'] : i === 4 ? ['#b3cac1', '#719185'] : ['#3ef2ff', '#1fb8c9']);
 const marker = tilt(281, 121, 132, 0, (i) =>
   i < 3 ? ['#7dff9a', '#3fd06a', '#2f8a5c'] : i === 3 ? ['#2f8a5c', '#2f8a5c', '#1d5c3c'] : ['#e8fff0', '#b7f0c8', '#7fc79a']);
-const cupHeart = sprite(['#.#', '###', '.#.'], { '#': '#ffd6ee' }, 282, 144);
+const cupHeart = sprite(['#.#', '###', '.#.'], { '#': '#c8ffcb' }, 282, 144);
 const penCup =
-  r(278, 130, 11, 3, '#3a2560') + r(279, 131, 9, 1, '#140a24') +
+  r(278, 130, 11, 3, '#22583f') + r(279, 131, 9, 1, '#0a2317') +
   pencil + marker + brush + pen +
-  r(279, 133, 11, 19, '#07040f') + r(278, 132, 11, 19, '#5b3d8a') +
-  r(278, 132, 11, 1, '#8a6bc4') + r(279, 133, 2, 17, '#7655b0') + r(279, 134, 1, 5, '#c3a6f0') +
-  r(286, 133, 1, 17, '#4a3175') + r(287, 133, 1, 17, '#3a2560') +
-  r(278, 137, 11, 3, '#ff3ea5') + r(278, 137, 11, 1, '#ff8fd0') + r(278, 139, 11, 1, '#c22a7e') +
-  r(280, 138, 1, 1, '#ffd6ee') + r(283, 138, 1, 1, '#ffd6ee') + r(286, 138, 1, 1, '#ffd6ee') +
-  cupHeart + r(278, 149, 11, 2, '#3a2560') + r(279, 150, 9, 1, '#2a1a48');
-const deskBits = floppy(244, 157, '#ff3ea5', '#3a3352') + floppy(258, 159, '#3ef2ff', '#d1284f') + cassette + sticky;
+  r(279, 133, 11, 19, '#040f0a') + r(278, 132, 11, 19, '#367a5a') +
+  r(278, 132, 11, 1, '#52ba8b') + r(279, 133, 2, 17, '#499d77') + r(279, 134, 1, 5, '#8decbf') +
+  r(286, 133, 1, 17, '#2c694d') + r(287, 133, 1, 17, '#22583f') +
+  r(278, 137, 11, 3, '#1bff23') + r(278, 137, 11, 1, '#71ff79') + r(278, 139, 11, 1, '#25ab2b') +
+  r(280, 138, 1, 1, '#c8ffcb') + r(283, 138, 1, 1, '#c8ffcb') + r(286, 138, 1, 1, '#c8ffcb') +
+  cupHeart + r(278, 149, 11, 2, '#22583f') + r(279, 150, 9, 1, '#184330');
+const deskBits = floppy(244, 157, '#1bff23', '#2f4b40') + floppy(258, 159, '#3ef2ff', '#33b823') + cassette + sticky;
 // câble de l'écran qui traverse le bureau
 let cable = '';
-for (let x = 92; x < 112; x++) cable += r(x, Math.round(158 + Math.sin((x - 92) / 4) * 2), 1, 2, '#07040f');
+for (let x = 92; x < 112; x++) cable += r(x, Math.round(158 + Math.sin((x - 92) / 4) * 2), 1, 2, '#040f0a');
 
 // ---------- Clavier ----------
 // (seul le haut est dans le cadre : rangée des fonctions, voyants, molette, début des chiffres)
 const kRand = rng(42);
 // couleurs des touches : [flanc, dessus, reflet, inscription]
 const KEY = {
-  alpha: ['#1a1528', '#3c3456', '#5d527f', '#8a80b0'],
-  mod: ['#120e1d', '#2c2542', '#463d63', '#7a70a0'],
-  pink: ['#8a1f5a', '#ff3ea5', '#ff9cc4', '#ffd6ee'],
+  alpha: ['#14261f', '#2f4e42', '#497060', '#6ba38d'],
+  mod: ['#0e1c16', '#223d33', '#37594c', '#60907d'],
+  pink: ['#1c7c20', '#1bff23', '#83ff80', '#c8ffcb'],
   cyan: ['#1a7f8c', '#3ef2ff', '#a8fbff', '#0b5a66'],
-  cat: ['#a0521e', '#e0782f', '#f5a65b', '#07040f'],
+  cat: ['#a0521e', '#e0782f', '#f5a65b', '#040f0a'],
 };
 const glyphs = [['##', '#.'], ['#.', '##'], ['.#', '##'], ['##', '.#'], ['#.#', '.#.'], ['.#.', '#.#'], ['##', '##'], ['#', '#'], ['###']];
 // touche vue de face : reflet en haut, creux en bas, lèvre sombre devant, petite inscription
@@ -361,23 +361,23 @@ const keycap = (x, y, w, kind = 'alpha', g) => {
 };
 const ky = (row) => 179 + row * 7;
 const fKey = ['##', '#.'];
-let keyboard = rr(104, 176, 214, 40, '#0a0814', 3) + rr(106, 174, 210, 40, '#2b2540', 3) + r(109, 174, 204, 1, '#5d527f') + r(108, 175, 206, 1, '#4a4166');
-keyboard += rr(109, 177, 204, 37, '#14101f', 2) + r(111, 177, 200, 1, '#0a0814'); // plaque creusée sous les touches
-keyboard += r(112, 175, 8, 1, '#ff3ea5') + r(121, 175, 3, 1, '#3ef2ff'); // liseré de marque
-// rangée 0 : Échap rose, F1-F12 par groupes de 4, trois touches dont une touche chat (artisan)
+let keyboard = rr(104, 176, 214, 40, '#08140f', 3) + rr(106, 174, 210, 40, '#223c32', 3) + r(109, 174, 204, 1, '#497060') + r(108, 175, 206, 1, '#3a5c4e');
+keyboard += rr(109, 177, 204, 37, '#0f1e18', 2) + r(111, 177, 200, 1, '#08140f'); // plaque creusée sous les touches
+keyboard += r(112, 175, 8, 1, '#1bff23') + r(121, 175, 3, 1, '#3ef2ff'); // liseré de marque
+// rangée 0 : Échap vert, F1-F12 par groupes de 4, trois touches dont une touche chat (artisan)
 keyboard += keycap(111, ky(0), 12, 'pink', ['###', '#..']);
 for (let g = 0; g < 3; g++) for (let i = 0; i < 4; i++) keyboard += keycap(127 + g * 43 + i * 10, ky(0), 9, 'mod', fKey);
 keyboard += keycap(258, ky(0), 9, 'mod', ['#']) + keycap(268, ky(0), 9, 'mod', ['#.#']);
 keyboard += keycap(278, ky(0), 9, 'cat', null) +
   r(279, ky(0) - 1, 2, 1, '#e0782f') + r(284, ky(0) - 1, 2, 1, '#e0782f') + r(279, ky(0) - 1, 1, 1, '#f5a65b') +
-  r(280, ky(0) + 2, 1, 1, '#07040f') + r(284, ky(0) + 2, 1, 1, '#07040f') + r(282, ky(0) + 3, 1, 1, '#ff8fd0');
+  r(280, ky(0) + 2, 1, 1, '#040f0a') + r(284, ky(0) + 2, 1, 1, '#040f0a') + r(282, ky(0) + 3, 1, 1, '#71ff79');
 // voyants verr. num / maj / défil au-dessus du trio, avec halo
 [[259, true], [265, true], [271, false]].forEach(([x, on]) => {
   keyboard += on ? r(x - 1, 174, 5, 3, '#7dff9a33') + r(x, 175, 3, 1, '#7dff9a') : r(x, 175, 3, 1, '#2a4a36');
 });
 // molette de volume en métal
-keyboard += disc(301, 182, 4, '#07040f') + disc(301, 181, 3, '#6c6584') + disc(301, 181, 2, '#b4adc9') + r(300, 179, 2, 1, '#ffffff') +
-  r(301, 181, 1, 2, '#4d4763') + r(296, 177, 1, 1, '#ff3ea5') + r(306, 177, 1, 1, '#3ef2ff');
+keyboard += disc(301, 182, 4, '#040f0a') + disc(301, 181, 3, '#59746a') + disc(301, 181, 2, '#99bcae') + r(300, 179, 2, 1, '#ffffff') +
+  r(301, 181, 1, 2, '#40594f') + r(296, 177, 1, 1, '#1bff23') + r(306, 177, 1, 1, '#3ef2ff');
 // rangée 1 : chiffres + retour arrière, puis bloc de navigation
 for (let i = 0; i < 13; i++) keyboard += keycap(111 + i * 10, ky(1), 9, i === 0 ? 'mod' : 'alpha');
 keyboard += keycap(241, ky(1), 19, 'mod', ['.#...', '#####']);
@@ -391,17 +391,17 @@ for (let i = 0; i < 3; i++) keyboard += keycap(264 + i * 10, ky(2), 9, 'mod');
 keyboard += keycap(111, ky(3), 17, 'mod', ['.#.', '###']);
 for (let i = 0; i < 11; i++) keyboard += keycap(129 + i * 10, ky(3), 9);
 keyboard += keycap(239, ky(3), 21, 'cyan', ['..#', '###']) + keycap(274, ky(3), 9, 'mod', ['.#.', '###']);
-// rangée 4 : modificateurs, grande barre d'espace, touche fn rose, flèches
+// rangée 4 : modificateurs, grande barre d'espace, touche fn verte, flèches
 keyboard += keycap(111, ky(4), 14, 'mod') + keycap(126, ky(4), 10, 'mod') + keycap(137, ky(4), 12, 'mod');
-keyboard += keycap(150, ky(4), 70, 'alpha', null) + r(152, ky(4) + 1, 66, 1, '#5d527f55');
+keyboard += keycap(150, ky(4), 70, 'alpha', null) + r(152, ky(4) + 1, 66, 1, '#49706055');
 keyboard += keycap(221, ky(4), 12, 'mod') + keycap(234, ky(4), 10, 'pink', ['##']) + keycap(245, ky(4), 15, 'mod');
 for (let i = 0; i < 3; i++) keyboard += keycap(264 + i * 10, ky(4), 9, 'mod', [['.#', '##'], ['###'], ['#.', '##']][i]);
 
 // ---------- Canette ----------
 const can =
-  r(92, 128, 13, 24, '#5a1030') + r(93, 128, 11, 24, '#8a1a48') + r(94, 129, 2, 22, '#c43c74') + r(101, 129, 2, 22, '#5a1030') +
-  r(92, 126, 13, 3, '#b4adc9') + r(94, 125, 9, 1, '#ddd7ea') + r(96, 125, 4, 1, '#8f88a8') +
-  text('FIZ', 93, 135, '#ffd6ee', 1, 1) + r(93, 142, 11, 1, '#ff3ea5') + r(93, 146, 11, 1, '#ff3ea5');
+  r(92, 128, 13, 24, '#10530f') + r(93, 128, 11, 24, '#197c17') + r(94, 129, 2, 22, '#37ad34') + r(101, 129, 2, 22, '#10530f') +
+  r(92, 126, 13, 3, '#99bcae') + r(94, 125, 9, 1, '#cae3d8') + r(96, 125, 4, 1, '#74998b') +
+  text('FIZ', 93, 135, '#c8ffcb', 1, 1) + r(93, 142, 11, 1, '#1bff23') + r(93, 146, 11, 1, '#1bff23');
 
 // ---------- Livres empilés ----------
 const noAccent = (str) => str.normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -412,7 +412,7 @@ const bookStack = profile.books.slice(0, 5).map((b, i) => {
   let title = noAccent((b.spineTitle ?? b.title).toUpperCase());
   while (title.length > 1 && textWidth(title) > w - 14) title = title.slice(0, -1);
   let svg =
-    r(x, y, w, 6, '#0a0814') + r(x, y, w, 5, bg) + r(x, y, w, 1, '#ffffff40') + r(x, y + 4, w, 1, '#00000030') +
+    r(x, y, w, 6, '#08140f') + r(x, y, w, 5, bg) + r(x, y, w, 1, '#ffffff40') + r(x, y + 4, w, 1, '#00000030') +
     // pages visibles au bout + couverture qui dépasse
     r(x + w - 3, y + 1, 2, 3, '#f3ecd8') + r(x + w - 3, y + 2, 2, 1, '#cfc5aa') + r(x + w - 1, y, 1, 5, bg) +
     // nervures dorées / colorées aux extrémités
@@ -422,7 +422,7 @@ const bookStack = profile.books.slice(0, 5).map((b, i) => {
   // petit logo d'éditeur et usure
   svg += r(x + 1 + (i * 7) % (w - 4), y, 2, 1, '#ffffff22');
   // marque-page en tissu qui pend du 4e livre
-  if (i === 3) svg += r(x + w - 9, y + 5, 2, 4, '#ff3ea5') + r(x + w - 9, y + 9, 1, 1, '#ff3ea5') + r(x + w - 8, y + 5, 1, 4, '#d1284f');
+  if (i === 3) svg += r(x + w - 9, y + 5, 2, 4, '#1bff23') + r(x + w - 9, y + 9, 1, 1, '#1bff23') + r(x + w - 8, y + 5, 1, 4, '#33b823');
   return { i, y, label: b.title, svg };
 });
 const stackTop = 144 - (bookStack.length - 1) * 6;
@@ -433,77 +433,77 @@ const camRand = rng(23);
 const CX = 61, CY = camY + 13; // centre de l'objectif
 let camera =
   // ombre sur les livres + sangle qui pend
-  r(44, camY + 22, 37, 1, '#07040f99') +
-  line(42, camY + 8, 39, camY + 16, '#07040f') + line(41, camY + 8, 38, camY + 16, '#d1284f') + line(38, camY + 16, 40, camY + 21, '#d1284f') + r(38, camY + 12, 1, 1, '#ffd6ee') +
+  r(44, camY + 22, 37, 1, '#040f0a99') +
+  line(42, camY + 8, 39, camY + 16, '#040f0a') + line(41, camY + 8, 38, camY + 16, '#33b823') + line(38, camY + 16, 40, camY + 21, '#33b823') + r(38, camY + 12, 1, 1, '#c8ffcb') +
   // oeillets de sangle
-  r(42, camY + 6, 1, 3, '#b4adc9') + r(80, camY + 6, 1, 3, '#b4adc9') +
+  r(42, camY + 6, 1, 3, '#99bcae') + r(80, camY + 6, 1, 3, '#99bcae') +
   // boîtier
-  rr(43, camY + 4, 37, 19, '#07040f', 2) + rr(43, camY + 4, 36, 18, '#2b2733', 2) +
-  r(44, camY + 5, 34, 2, '#4a4458') + r(44, camY + 7, 34, 1, '#1a1720') + r(44, camY + 20, 34, 1, '#1a1720') +
+  rr(43, camY + 4, 37, 19, '#040f0a', 2) + rr(43, camY + 4, 36, 18, '#25302b', 2) +
+  r(44, camY + 5, 34, 2, '#3d4f48') + r(44, camY + 7, 34, 1, '#161f1b') + r(44, camY + 20, 34, 1, '#161f1b') +
   // poignée texturée (à gauche vu de face)
-  rr(43, camY + 7, 9, 15, '#1c1922', 2) + r(51, camY + 8, 1, 13, '#3a3546');
-for (let i = 0; i < 26; i++) camera += r(44 + Math.floor(camRand() * 7), camY + 9 + Math.floor(camRand() * 11), 1, 1, camRand() < .5 ? '#2c2834' : '#121017');
-for (let i = 0; i < 18; i++) camera += r(71 + Math.floor(camRand() * 7), camY + 9 + Math.floor(camRand() * 11), 1, 1, '#24202b');
+  rr(43, camY + 7, 9, 15, '#18211d', 2) + r(51, camY + 8, 1, 13, '#31403a');
+for (let i = 0; i < 26; i++) camera += r(44 + Math.floor(camRand() * 7), camY + 9 + Math.floor(camRand() * 11), 1, 1, camRand() < .5 ? '#25312c' : '#101613');
+for (let i = 0; i < 18; i++) camera += r(71 + Math.floor(camRand() * 7), camY + 9 + Math.floor(camRand() * 11), 1, 1, '#1e2924');
 camera +=
   // bosse du viseur + griffe flash
-  r(55, camY - 1, 12, 1, '#07040f') + r(54, camY, 14, 5, '#07040f') + r(55, camY, 12, 5, '#3a3546') + r(56, camY, 10, 1, '#5a536b') +
-  r(57, camY - 2, 8, 1, '#8f88a8') + r(57, camY - 3, 8, 1, '#5a536b') + r(58, camY + 2, 6, 1, '#d6d0e6') +
+  r(55, camY - 1, 12, 1, '#040f0a') + r(54, camY, 14, 5, '#040f0a') + r(55, camY, 12, 5, '#31403a') + r(56, camY, 10, 1, '#4a5f56') +
+  r(57, camY - 2, 8, 1, '#74998b') + r(57, camY - 3, 8, 1, '#4a5f56') + r(58, camY + 2, 6, 1, '#c1ded2') +
   // déclencheur rouge + molette avant (sur la poignée)
-  r(45, camY + 2, 5, 2, '#07040f') + r(46, camY + 1, 3, 2, '#b4adc9') + r(46, camY + 1, 3, 1, '#d1284f') +
+  r(45, camY + 2, 5, 2, '#040f0a') + r(46, camY + 1, 3, 2, '#99bcae') + r(46, camY + 1, 3, 1, '#33b823') +
   // molette des modes (à droite) avec crans
-  r(70, camY + 1, 8, 4, '#07040f') + r(70, camY + 1, 7, 3, '#8f88a8') + r(70, camY + 1, 7, 1, '#d6d0e6') +
-  r(71, camY + 2, 1, 1, '#4d4763') + r(73, camY + 2, 1, 1, '#4d4763') + r(75, camY + 2, 1, 1, '#4d4763') + r(74, camY + 1, 1, 1, '#ff3ea5') +
+  r(70, camY + 1, 8, 4, '#040f0a') + r(70, camY + 1, 7, 3, '#74998b') + r(70, camY + 1, 7, 1, '#c1ded2') +
+  r(71, camY + 2, 1, 1, '#40594f') + r(73, camY + 2, 1, 1, '#40594f') + r(75, camY + 2, 1, 1, '#40594f') + r(74, camY + 1, 1, 1, '#1bff23') +
   // petit écran d'état sur le dessus
   r(65, camY + 2, 3, 2, '#0b2026') + r(65, camY + 2, 2, 1, '#3ef2ff') +
   // logo + point rouge + bouton de déverrouillage de l'objectif
-  r(73, camY + 8, 2, 2, '#d1284f') + r(73, camY + 8, 1, 1, '#ff6b8a') + r(72, camY + 16, 2, 2, '#8f88a8') + r(72, camY + 16, 1, 1, '#d6d0e6') +
+  r(73, camY + 8, 2, 2, '#33b823') + r(73, camY + 8, 1, 1, '#5dff49') + r(72, camY + 16, 2, 2, '#74998b') + r(72, camY + 16, 1, 1, '#c1ded2') +
   // gros objectif : baïonnette, bague de mise au point crantée, verre
-  disc(CX, CY, 10, '#07040f') + disc(CX, CY, 9, '#b4adc9') + disc(CX, CY, 8, '#1c1922');
+  disc(CX, CY, 10, '#040f0a') + disc(CX, CY, 9, '#99bcae') + disc(CX, CY, 8, '#18211d');
 for (let k = 0; k < 28; k++) {
   const a = (k / 28) * Math.PI * 2;
-  camera += r(Math.round(CX + Math.cos(a) * 7), Math.round(CY + Math.sin(a) * 7), 1, 1, k % 2 ? '#3a3546' : '#0e0c13');
+  camera += r(Math.round(CX + Math.cos(a) * 7), Math.round(CY + Math.sin(a) * 7), 1, 1, k % 2 ? '#31403a' : '#0c1310');
 }
 camera +=
-  disc(CX, CY, 6, '#07040f') + r(CX - 4, CY - 7, 1, 1, '#ff3ea5') + // repère de bague
-  disc(CX, CY, 5, '#101a36') + disc(CX, CY, 4, '#16244a') + disc(CX, CY, 3, '#1f2f63') + disc(CX, CY, 2, '#0b0a14') +
-  disc(CX + 1, CY + 1, 1, '#5a2a8a') +
-  r(CX - 3, CY - 3, 2, 1, '#ffffff') + r(CX - 3, CY - 2, 1, 1, '#ffffffaa') + r(CX + 2, CY + 2, 2, 1, '#3ef2ff') + r(CX + 3, CY + 1, 1, 1, '#ff3ea5aa') +
+  disc(CX, CY, 6, '#040f0a') + r(CX - 4, CY - 7, 1, 1, '#1bff23') + // repère de bague
+  disc(CX, CY, 5, '#101a36') + disc(CX, CY, 4, '#16244a') + disc(CX, CY, 3, '#1f2f63') + disc(CX, CY, 2, '#0a1410') +
+  disc(CX + 1, CY + 1, 1, '#257b4f') +
+  r(CX - 3, CY - 3, 2, 1, '#ffffff') + r(CX - 3, CY - 2, 1, 1, '#ffffffaa') + r(CX + 2, CY + 2, 2, 1, '#3ef2ff') + r(CX + 3, CY + 1, 1, 1, '#1bff23aa') +
   r(CX - 1, CY + 4, 3, 1, '#7dff9a55');
 const flashLed = r(54, camY + 9, 2, 2, '#ff3a3a'); // voyant REC/AF qui clignote
 
 // ---------- Platine vinyle (premier plan gauche) ----------
 const v0 = profile.vinyls[0];
-let turntable = rr(6, 166, 90, 40, '#0a0814', 3) + rr(6, 164, 90, 38, '#5a3a2a', 3) + r(8, 164, 86, 1, '#a8744e') + r(8, 165, 86, 1, '#8a5c40') + r(8, 196, 86, 4, '#3d271c');
+let turntable = rr(6, 166, 90, 40, '#08140f', 3) + rr(6, 164, 90, 38, '#5a3a2a', 3) + r(8, 164, 86, 1, '#a8744e') + r(8, 165, 86, 1, '#8a5c40') + r(8, 196, 86, 4, '#3d271c');
 for (let y = 167; y < 196; y += 2) turntable += r(10 + ((y * 7) % 24), y, 14 + ((y * 13) % 34), 1, y % 4 ? '#4d3122' : '#6a4630');
 // plateau : bord chromé avec points stroboscopiques, disque, sillons, étiquette aux couleurs de l'album
-const [vbg, vfg, vac] = v0?.colors ?? ['#2a0a12', '#d1284f', '#ffb3c7'];
-turntable += disc(40, 182, 16, '#07040f') + disc(40, 182, 15, '#8f88a8');
-for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2; turntable += r(Math.round(40 + Math.cos(a) * 15), Math.round(182 + Math.sin(a) * 15), 1, 1, k % 2 ? '#d6d0e6' : '#4d4763'); }
-turntable += disc(40, 182, 14, '#0e0c14') + disc(40, 182, 13, '#16141e');
-for (let k = 5; k < 13; k += 2) turntable += `<circle cx="40.5" cy="182.5" r="${k}" fill="none" stroke="${k % 4 === 1 ? '#2e2b3c' : '#211e2c'}" stroke-width=".6"/>`;
-turntable += line(31, 171, 37, 169, '#ffffff33') + line(29, 174, 32, 172, '#ff3ea533') + line(46, 195, 52, 191, '#ffffff14');
-turntable += disc(40, 182, 5, vbg) + disc(40, 182, 4, vfg) + r(37, 180, 6, 1, vac) + r(40, 182, 1, 1, '#ffd6ee');
+const [vbg, vfg, vac] = v0?.colors ?? ['#0d280a', '#33b823', '#a4ff9b'];
+turntable += disc(40, 182, 16, '#040f0a') + disc(40, 182, 15, '#74998b');
+for (let k = 0; k < 40; k++) { const a = (k / 40) * Math.PI * 2; turntable += r(Math.round(40 + Math.cos(a) * 15), Math.round(182 + Math.sin(a) * 15), 1, 1, k % 2 ? '#c1ded2' : '#40594f'); }
+turntable += disc(40, 182, 14, '#0c1410') + disc(40, 182, 13, '#131d19');
+for (let k = 5; k < 13; k += 2) turntable += `<circle cx="40.5" cy="182.5" r="${k}" fill="none" stroke="${k % 4 === 1 ? '#283832' : '#1c2a25'}" stroke-width=".6"/>`;
+turntable += line(31, 171, 37, 169, '#ffffff33') + line(29, 174, 32, 172, '#1bff2333') + line(46, 195, 52, 191, '#ffffff14');
+turntable += disc(40, 182, 5, vbg) + disc(40, 182, 4, vfg) + r(37, 180, 6, 1, vac) + r(40, 182, 1, 1, '#c8ffcb');
 // bras de lecture : socle, contrepoids, bras chromé, repose-bras, levier
-turntable += disc(79, 173, 4, '#07040f') + disc(79, 173, 3, '#4d4763') + disc(79, 173, 1, '#d6d0e6') +
-  r(80, 166, 4, 5, '#07040f') + r(80, 166, 3, 4, '#8f88a8') + r(80, 166, 3, 1, '#d6d0e6') +
-  line(78, 174, 70, 194, '#07040f') + line(79, 174, 71, 194, '#ddd7ea') + r(66, 192, 6, 3, '#b4adc9') +
-  r(70, 176, 3, 2, '#3a3352') + r(73, 170, 1, 4, '#b4adc9') + r(72, 169, 3, 1, '#d1284f');
+turntable += disc(79, 173, 4, '#040f0a') + disc(79, 173, 3, '#40594f') + disc(79, 173, 1, '#c1ded2') +
+  r(80, 166, 4, 5, '#040f0a') + r(80, 166, 3, 4, '#74998b') + r(80, 166, 3, 1, '#c1ded2') +
+  line(78, 174, 70, 194, '#040f0a') + line(79, 174, 71, 194, '#cae3d8') + r(66, 192, 6, 3, '#99bcae') +
+  r(70, 176, 3, 2, '#2f4b40') + r(73, 170, 1, 4, '#99bcae') + r(72, 169, 3, 1, '#33b823');
 // curseur de vitesse, voyant, boutons 33/45
-turntable += r(88, 168, 3, 12, '#07040f') + r(89, 169, 1, 10, '#2b2540') + r(87, 173, 5, 2, '#d6d0e6') +
-  r(84, 166, 2, 1, '#7dff9a') + r(84, 192, 4, 2, '#7dff9a') + r(84, 186, 4, 2, '#3a3352');
+turntable += r(88, 168, 3, 12, '#040f0a') + r(89, 169, 1, 10, '#223c32') + r(87, 173, 5, 2, '#c1ded2') +
+  r(84, 166, 2, 1, '#7dff9a') + r(84, 192, 4, 2, '#7dff9a') + r(84, 186, 4, 2, '#2f4b40');
 // deuxième disque qui sort de la pochette
-let record = disc(58, 162, 11, '#07040f') + disc(58, 162, 10, '#15131c');
-for (let k = 4; k < 10; k += 2) record += `<circle cx="58.5" cy="162.5" r="${k}" fill="none" stroke="#25222f" stroke-width=".6"/>`;
-record += disc(58, 162, 3, vac) + r(58, 162, 1, 1, '#07040f') + line(62, 155, 66, 158, '#ffffff30');
-const leanSleeve = v0 ? record + r(35, 151, 24, 24, '#07040f') + r(33, 150, 1, 24, '#ffffff30') + sleeve({ ...v0, cover: undefined }, 34, 150, 24, 5) + r(34, 174, 24, 1, '#00000080') : '';
+let record = disc(58, 162, 11, '#040f0a') + disc(58, 162, 10, '#121b18');
+for (let k = 4; k < 10; k += 2) record += `<circle cx="58.5" cy="162.5" r="${k}" fill="none" stroke="#202c27" stroke-width=".6"/>`;
+record += disc(58, 162, 3, vac) + r(58, 162, 1, 1, '#040f0a') + line(62, 155, 66, 158, '#ffffff30');
+const leanSleeve = v0 ? record + r(35, 151, 24, 24, '#040f0a') + r(33, 150, 1, 24, '#ffffff30') + sleeve({ ...v0, cover: undefined }, 34, 150, 24, 5) + r(34, 174, 24, 1, '#00000080') : '';
 const coverSrc = v0?.cover ?? '';
-const note = sprite(['.##', '.#.', '.#.', '##.', '##.'], { '#': '#ff8fb0' });
+const note = sprite(['.##', '.#.', '.#.', '##.', '##.'], { '#': '#7bff71' });
 
 // ---------- Mug fumant ----------
 const mugHandle = (c) => sprite(['hhh..', 'ss#h.', '..s#h', '..s#h', '..s#h', '..s#h', '..s#h', 'ss#s.', 'sss..'], { h: c ?? '#a6fbff', s: c ?? '#1fb8c9', '#': c ?? '#3ef2ff' }, 0, 0);
-const mugHeart = sprite(['.hh.##.', 'hh#####', '#######', '.#####.', '..###..', '...#...'], { h: '#ffb3dd', '#': '#ff3ea5' }, 294, 139);
+const mugHeart = sprite(['.hh.##.', 'hh#####', '#######', '.#####.', '..###..', '...#...'], { h: '#9bffa0', '#': '#1bff23' }, 294, 139);
 const mug =
-  r(291, 132, 15, 20, '#0a0814') + `<g transform="translate(306 135)">${mugHandle('#0a0814')}</g>` +
+  r(291, 132, 15, 20, '#08140f') + `<g transform="translate(306 135)">${mugHandle('#08140f')}</g>` +
   `<g transform="translate(305 134)">${mugHandle()}</g>` +
   r(290, 131, 15, 20, '#3ef2ff') +
   // bord + café avec un peu de mousse
@@ -519,9 +519,9 @@ const steam = line(295, 128, 293, 120, '#ffffff33') + line(293, 120, 296, 112, '
 
 // ---------- Pellicules (compétences) ----------
 const roll = (x, y, c) =>
-  r(x, y, 14, 18, '#0a0814') + r(x, y, 13, 17, '#1d1930') + r(x + 1, y + 4, 11, 9, c) + r(x + 2, y + 5, 2, 7, '#ffffff55') +
-  r(x + 3, y - 2, 7, 2, '#6c6584') + r(x + 13, y + 6, 5, 7, '#2a1a10') + r(x + 14, y + 7, 1, 1, '#d8cfa0') + r(x + 14, y + 10, 1, 1, '#d8cfa0');
-const films = roll(316, 134, '#f5d547') + roll(334, 134, '#ff3ea5') + roll(325, 116, '#3ef2ff');
+  r(x, y, 14, 18, '#08140f') + r(x, y, 13, 17, '#182d25') + r(x + 1, y + 4, 11, 9, c) + r(x + 2, y + 5, 2, 7, '#ffffff55') +
+  r(x + 3, y - 2, 7, 2, '#59746a') + r(x + 13, y + 6, 5, 7, '#2a1a10') + r(x + 14, y + 7, 1, 1, '#d8cfa0') + r(x + 14, y + 10, 1, 1, '#d8cfa0');
+const films = roll(316, 134, '#f5d547') + roll(334, 134, '#1bff23') + roll(325, 116, '#3ef2ff');
 
 // ---------- Polaroïds épinglés (passions) ----------
 // cadre polaroïd : ombre, bords jaunis, coin corné, légende griffonnée, punaise ou ruban adhésif
@@ -529,46 +529,46 @@ const pola = (x, y, inner, { pin, tape, seed = 1 }) => {
   const pr = rng(seed);
   let o = r(x + 2, y + 2, 22, 26, '#00000055') + r(x + 1, y + 1, 22, 26, '#00000066') +
     r(x, y, 22, 26, '#efe9dc') + r(x, y, 22, 1, '#fffaf0') + r(x, y, 1, 26, '#f8f2e4') + r(x + 21, y + 1, 1, 25, '#d6cdb8') + r(x + 1, y + 25, 21, 1, '#d6cdb8') +
-    r(x + 2, y + 2, 18, 17, '#1a1426') + inner +
+    r(x + 2, y + 2, 18, 17, '#13241d') + inner +
     // bord intérieur + reflet brillant de la photo
     r(x + 2, y + 2, 18, 1, '#00000055') + r(x + 2, y + 2, 1, 17, '#00000040') +
     r(x + 13, y + 3, 1, 1, '#ffffff33') + r(x + 12, y + 4, 1, 1, '#ffffff26') + r(x + 11, y + 5, 1, 1, '#ffffff1a') +
     // coin corné en bas à droite
-    r(x + 19, y + 25, 3, 1, '#07040f00') + r(x + 20, y + 24, 2, 2, '#c9bfa8') + r(x + 21, y + 23, 1, 1, '#c9bfa8') + r(x + 20, y + 24, 1, 1, '#fffaf0');
+    r(x + 19, y + 25, 3, 1, '#040f0a00') + r(x + 20, y + 24, 2, 2, '#c9bfa8') + r(x + 21, y + 23, 1, 1, '#c9bfa8') + r(x + 20, y + 24, 1, 1, '#fffaf0');
   // légende manuscrite
   let cx = x + 3;
   while (cx < x + 17) {
     const w = 2 + Math.floor(pr() * 4);
-    o += r(cx, y + 21 + Math.floor(pr() * 2), Math.min(w, x + 18 - cx), 1, '#4a4166');
-    if (pr() < 0.4) o += r(cx + 1, y + 20, 1, 1, '#4a4166');
+    o += r(cx, y + 21 + Math.floor(pr() * 2), Math.min(w, x + 18 - cx), 1, '#3a5c4e');
+    if (pr() < 0.4) o += r(cx + 1, y + 20, 1, 1, '#3a5c4e');
     cx += w + 1;
   }
   if (tape) o += r(x + 6, y - 2, 10, 4, tape) + r(x + 6, y - 2, 10, 1, '#ffffff33') + r(x + 5, y - 1, 1, 2, tape) + r(x + 16, y - 2, 1, 2, tape) + r(x + 16, y + 1, 1, 1, tape);
-  if (pin) o += r(x + 12, y + 2, 2, 1, '#00000066') + disc(x + 11, y + 1, 2, '#07040f') + disc(x + 11, y + 1, 1, pin) + r(x + 10, y, 1, 1, '#ffffff');
+  if (pin) o += r(x + 12, y + 2, 2, 1, '#00000066') + disc(x + 11, y + 1, 2, '#040f0a') + disc(x + 11, y + 1, 1, pin) + r(x + 10, y, 1, 1, '#ffffff');
   return o;
 };
 // 1) dessin : carnet à spirale avec un coeur dessiné et un crayon
 const p1 = (() => {
   const ix = 290, iy = 24;
-  let o = r(ix, iy, 18, 17, '#3a2350') + r(ix, iy + 13, 18, 4, '#2b1a3a');
-  o += r(ix + 2, iy + 3, 14, 11, '#07040f') + r(ix + 1, iy + 2, 15, 11, '#f3ecd8') + r(ix + 8, iy + 2, 1, 11, '#cfc5aa') + r(ix + 1, iy + 12, 15, 1, '#d6cdb8');
-  for (let k = 0; k < 7; k++) o += r(ix + 2 + k * 2, iy + 1, 1, 2, '#8f88a8');
-  o += r(ix + 2, iy + 5, 5, 1, '#8f88a8') + r(ix + 2, iy + 7, 4, 1, '#8f88a8') + r(ix + 2, iy + 9, 5, 1, '#b4adc9') + r(ix + 3, iy + 3, 2, 1, '#ff8fd0');
-  o += sprite(['.#.#.', '#####', '#####', '.###.', '..#..'], { '#': '#ff3ea5' }, ix + 10, iy + 4) + r(ix + 11, iy + 5, 1, 1, '#ffd6ee');
+  let o = r(ix, iy, 18, 17, '#204a34') + r(ix, iy + 13, 18, 4, '#183727');
+  o += r(ix + 2, iy + 3, 14, 11, '#040f0a') + r(ix + 1, iy + 2, 15, 11, '#f3ecd8') + r(ix + 8, iy + 2, 1, 11, '#cfc5aa') + r(ix + 1, iy + 12, 15, 1, '#d6cdb8');
+  for (let k = 0; k < 7; k++) o += r(ix + 2 + k * 2, iy + 1, 1, 2, '#74998b');
+  o += r(ix + 2, iy + 5, 5, 1, '#74998b') + r(ix + 2, iy + 7, 4, 1, '#74998b') + r(ix + 2, iy + 9, 5, 1, '#99bcae') + r(ix + 3, iy + 3, 2, 1, '#71ff79');
+  o += sprite(['.#.#.', '#####', '#####', '.###.', '..#..'], { '#': '#1bff23' }, ix + 10, iy + 4) + r(ix + 11, iy + 5, 1, 1, '#c8ffcb');
   o += line(ix + 3, iy + 15, ix + 14, iy + 11, '#f5d547') + line(ix + 3, iy + 16, ix + 14, iy + 12, '#c9a62a') +
-    r(ix + 15, iy + 10, 2, 2, '#ff8fd0') + r(ix + 2, iy + 15, 1, 1, '#e9d2a8') + r(ix + 1, iy + 16, 1, 1, '#1a1426');
+    r(ix + 15, iy + 10, 2, 2, '#71ff79') + r(ix + 2, iy + 15, 1, 1, '#e9d2a8') + r(ix + 1, iy + 16, 1, 1, '#13241d');
   return o;
 })();
 // 2) paysage de nuit : dégradé, étoiles, lune, montagnes, lac avec reflet
 const p2 = (() => {
   const ix = 316, iy = 32;
   let o = '';
-  ['#1c1038', '#2c1a4a', '#41205e', '#5e2a6e', '#8a3a7a'].forEach((c, k) => (o += r(ix, iy + k * 2, 18, 2, c)));
-  o += r(ix, iy + 10, 18, 2, '#b04a7a');
+  ['#0f3525', '#184530', '#1d5638', '#26633c', '#337b3f'].forEach((c, k) => (o += r(ix, iy + k * 2, 18, 2, c)));
+  o += r(ix, iy + 10, 18, 2, '#419b42');
   [[2, 1], [9, 2], [14, 1], [12, 4], [6, 3], [16, 5]].forEach(([dx, dy]) => (o += r(ix + dx, iy + dy, 1, 1, '#ffffff')));
   o += disc(ix + 5, iy + 5, 2, '#f5d547') + r(ix + 4, iy + 4, 1, 1, '#fff3a0') + r(ix + 6, iy + 6, 1, 1, '#c9a62a');
-  o += sprite(['.......##.........', '......####....#...', '..#..######..###..', '.###.#######.#####', '##################'], { '#': '#2a1850' }, ix, iy + 7);
-  o += sprite(['...........#......', '..#.......###.....', '.###....#######...', '#####..##########.', '##################'], { '#': '#0f0a24' }, ix, iy + 8);
+  o += sprite(['.......##.........', '......####....#...', '..#..######..###..', '.###.#######.#####', '##################'], { '#': '#164a34' }, ix, iy + 7);
+  o += sprite(['...........#......', '..#.......###.....', '.###....#######...', '#####..##########.', '##################'], { '#': '#0a2319' }, ix, iy + 8);
   o += r(ix, iy + 13, 18, 4, '#1d2a5a') + r(ix, iy + 13, 18, 1, '#2b3c78');
   o += r(ix + 5, iy + 14, 1, 1, '#f5d547') + r(ix + 4, iy + 15, 3, 1, '#c9a62a88') + r(ix + 5, iy + 16, 1, 1, '#f5d54766') + r(ix + 11, iy + 15, 3, 1, '#ffffff22');
   return o;
@@ -576,46 +576,46 @@ const p2 = (() => {
 // 3) code : ordinateur portable avec « AI », lignes de code et curseur
 const p3 = (() => {
   const ix = 298, iy = 60;
-  let o = r(ix, iy, 18, 17, '#140f22') + r(ix, iy + 13, 18, 4, '#2d1840');
-  o += r(ix + 1, iy + 2, 16, 11, '#07040f') + r(ix + 2, iy + 2, 14, 10, '#3a3448') + r(ix + 3, iy + 3, 12, 8, '#0b2026');
+  let o = r(ix, iy, 18, 17, '#0e2119') + r(ix, iy + 13, 18, 4, '#173c28');
+  o += r(ix + 1, iy + 2, 16, 11, '#040f0a') + r(ix + 2, iy + 2, 14, 10, '#30423a') + r(ix + 3, iy + 3, 12, 8, '#0b2026');
   o += text('AI', ix + 4, iy + 4, '#7dff9a') + r(ix + 11, iy + 4, 1, 5, '#7dff9a88');
-  o += r(ix + 12, iy + 4, 2, 1, '#ff3ea5') + r(ix + 12, iy + 6, 3, 1, '#3ef2ff') + r(ix + 12, iy + 8, 2, 1, '#f5d547') + r(ix + 4, iy + 10, 6, 1, '#7dff9a66');
-  o += r(ix, iy + 13, 18, 2, '#8f88a8') + r(ix + 1, iy + 13, 16, 1, '#b4adc9') + r(ix - 0, iy + 15, 18, 1, '#4d4763');
-  for (let k = 0; k < 6; k++) o += r(ix + 2 + k * 2 + (k > 2 ? 1 : 0), iy + 14, 1, 1, '#4d4763');
-  o += r(ix + 8, iy + 15, 3, 1, '#6c6584') + r(ix + 2, iy + 1, 14, 1, '#7dff9a22');
+  o += r(ix + 12, iy + 4, 2, 1, '#1bff23') + r(ix + 12, iy + 6, 3, 1, '#3ef2ff') + r(ix + 12, iy + 8, 2, 1, '#f5d547') + r(ix + 4, iy + 10, 6, 1, '#7dff9a66');
+  o += r(ix, iy + 13, 18, 2, '#74998b') + r(ix + 1, iy + 13, 16, 1, '#99bcae') + r(ix - 0, iy + 15, 18, 1, '#40594f');
+  for (let k = 0; k < 6; k++) o += r(ix + 2 + k * 2 + (k > 2 ? 1 : 0), iy + 14, 1, 1, '#40594f');
+  o += r(ix + 8, iy + 15, 3, 1, '#59746a') + r(ix + 2, iy + 1, 14, 1, '#7dff9a22');
   return o;
 })();
 // 4) musique : vinyle avec sillons, étiquette, reflet et notes
 const p4 = (() => {
   const ix = 324, iy = 68;
-  let o = r(ix, iy, 18, 17, '#3a0f22') + r(ix, iy + 11, 18, 6, '#4a1430');
-  o += disc(ix + 9, iy + 9, 7, '#07040f') + disc(ix + 9, iy + 9, 6, '#15131c');
-  for (let k = 3; k < 6; k += 1) o += `<circle cx="${ix + 9.5}" cy="${iy + 9.5}" r="${k}" fill="none" stroke="#28243a" stroke-width=".5"/>`;
-  o += disc(ix + 9, iy + 9, 2, '#ff3ea5') + r(ix + 8, iy + 8, 1, 1, '#ffd6ee') + r(ix + 9, iy + 9, 1, 1, '#07040f');
+  let o = r(ix, iy, 18, 17, '#0e370e') + r(ix, iy + 11, 18, 6, '#134514');
+  o += disc(ix + 9, iy + 9, 7, '#040f0a') + disc(ix + 9, iy + 9, 6, '#121b18');
+  for (let k = 3; k < 6; k += 1) o += `<circle cx="${ix + 9.5}" cy="${iy + 9.5}" r="${k}" fill="none" stroke="#22362f" stroke-width=".5"/>`;
+  o += disc(ix + 9, iy + 9, 2, '#1bff23') + r(ix + 8, iy + 8, 1, 1, '#c8ffcb') + r(ix + 9, iy + 9, 1, 1, '#040f0a');
   o += line(ix + 11, iy + 4, ix + 14, iy + 7, '#ffffff40') + line(ix + 4, iy + 12, ix + 6, iy + 14, '#ffffff22');
-  o += sprite(['.##', '.#.', '##.'], { '#': '#ffd6ee' }, ix + 14, iy + 1) + sprite(['.#', '.#', '##'], { '#': '#ff8fd0' }, ix + 1, iy + 2);
+  o += sprite(['.##', '.#.', '##.'], { '#': '#c8ffcb' }, ix + 14, iy + 1) + sprite(['.#', '.#', '##'], { '#': '#71ff79' }, ix + 1, iy + 2);
   return o;
 })();
 const polaroids =
   pola(288, 22, p1, { pin: '#3ef2ff', seed: 3 }) +
-  pola(314, 30, p2, { tape: '#ff8fd0aa', seed: 5 }) +
+  pola(314, 30, p2, { tape: '#71ff79aa', seed: 5 }) +
   pola(296, 58, p3, { tape: '#7dff9a99', seed: 8 }) +
   pola(322, 66, p4, { pin: '#f5d547', seed: 13 });
 
 // ---------- Téléphone rétro (contact) ----------
 const phone =
-  rr(320, 176, 58, 30, '#0a0814', 4) + rr(320, 174, 56, 30, '#e2558f', 4) + r(324, 175, 48, 1, '#ff9cc4') +
-  rr(316, 166, 64, 12, '#0a0814', 4) + rr(316, 164, 62, 12, '#ff6ba0', 4) + r(320, 165, 54, 1, '#ffc2dc') +
-  disc(348, 190, 9, '#b8336c') + disc(348, 190, 6, '#f2e9ee') + disc(348, 190, 2, '#b8336c') +
-  [0, 1, 2, 3, 4, 5, 6, 7].map((i) => r(Math.round(348 + Math.cos(i * 0.75 - 2.4) * 8), Math.round(190 + Math.sin(i * 0.75 - 2.4) * 8), 1, 1, '#4a1029')).join('') +
-  line(318, 176, 308, 200, '#b8336c') + line(308, 200, 314, 212, '#b8336c');
+  rr(320, 176, 58, 30, '#08140f', 4) + rr(320, 174, 56, 30, '#3add37', 4) + r(324, 175, 48, 1, '#83ff80') +
+  rr(316, 166, 64, 12, '#08140f', 4) + rr(316, 164, 62, 12, '#51ff49', 4) + r(320, 165, 54, 1, '#afffae') +
+  disc(348, 190, 9, '#2ea22d') + disc(348, 190, 6, '#e1ede2') + disc(348, 190, 2, '#2ea22d') +
+  [0, 1, 2, 3, 4, 5, 6, 7].map((i) => r(Math.round(348 + Math.cos(i * 0.75 - 2.4) * 8), Math.round(190 + Math.sin(i * 0.75 - 2.4) * 8), 1, 1, '#10450f')).join('') +
+  line(318, 176, 308, 200, '#2ea22d') + line(308, 200, 314, 212, '#2ea22d');
 
 // ================= Le bazar : plein de petits objets =================
 // guirlande lumineuse en haut de la fenêtre
 let fairy = '';
 const fy = (x) => 7 + Math.round(6 * Math.sin(Math.PI * (((x - 8) % 92) / 92)));
-for (let x = 8; x < 376; x++) fairy += r(x, fy(x), 1, 1, '#07040f');
-const bulbs = ['#ff3ea5', '#f5d547', '#3ef2ff', '#7dff9a', '#ff8fd0'];
+for (let x = 8; x < 376; x++) fairy += r(x, fy(x), 1, 1, '#040f0a');
+const bulbs = ['#1bff23', '#f5d547', '#3ef2ff', '#7dff9a', '#71ff79'];
 for (let x = 14, k = 0; x < 372; x += 11, k++) {
   const c = bulbs[k % bulbs.length], y = fy(x) + 1;
   fairy += r(x - 1, y - 1, 4, 5, c + '33') + r(x, y, 2, 3, c) + r(x, y, 1, 1, '#ffffff');
@@ -623,99 +623,99 @@ for (let x = 14, k = 0; x < 372; x += 11, k++) {
 // photos scotchées sur les stores
 const tapedPhoto = (x, y, bg, fg) => r(x, y, 12, 10, '#efe9dc') + r(x + 1, y + 1, 10, 7, bg) + r(x + 3, y + 3, 4, 4, fg) + r(x + 4, y - 1, 4, 2, '#f5d54799');
 const blindsStuff =
-  tapedPhoto(10, 40, '#2c1a4a', '#ff8fd0') + tapedPhoto(13, 54, '#0b2026', '#7dff9a') + tapedPhoto(9, 68, '#3a0f22', '#f5d547') +
+  tapedPhoto(10, 40, '#184530', '#71ff79') + tapedPhoto(13, 54, '#0b2026', '#7dff9a') + tapedPhoto(9, 68, '#0e370e', '#f5d547') +
   r(250, 60, 10, 10, '#f5d547') + r(251, 62, 8, 1, '#b39a1e') + r(251, 65, 6, 1, '#b39a1e') + // post-it sur la vitre
-  r(262, 66, 9, 9, '#ff8fd0') + text('<3', 263, 68, '#7a1f55');
+  r(262, 66, 9, 9, '#71ff79') + text('<3', 263, 68, '#1c6e21');
 // chat endormi sur l'écran
 const cat =
-  rr(186, 2, 32, 9, '#07040f', 3) + rr(187, 2, 30, 8, '#e0782f', 3) + r(190, 2, 24, 1, '#ffb070') + r(196, 5, 3, 4, '#b35a1e') + r(204, 4, 3, 5, '#b35a1e') + r(211, 5, 2, 4, '#b35a1e') + r(187, 9, 30, 1, '#8a3a12') +
-  rr(178, 3, 12, 8, '#e0782f', 2) + r(179, 1, 3, 3, '#e0782f') + r(186, 1, 3, 3, '#e0782f') + r(180, 2, 1, 1, '#ff8fd0') + r(187, 2, 1, 1, '#ff8fd0') +
-  r(181, 7, 2, 1, '#5a2a10') + r(185, 7, 2, 1, '#5a2a10') + r(183, 9, 1, 1, '#ff8fd0') +
+  rr(186, 2, 32, 9, '#040f0a', 3) + rr(187, 2, 30, 8, '#e0782f', 3) + r(190, 2, 24, 1, '#ffb070') + r(196, 5, 3, 4, '#b35a1e') + r(204, 4, 3, 5, '#b35a1e') + r(211, 5, 2, 4, '#b35a1e') + r(187, 9, 30, 1, '#8a3a12') +
+  rr(178, 3, 12, 8, '#e0782f', 2) + r(179, 1, 3, 3, '#e0782f') + r(186, 1, 3, 3, '#e0782f') + r(180, 2, 1, 1, '#71ff79') + r(187, 2, 1, 1, '#71ff79') +
+  r(181, 7, 2, 1, '#5a2a10') + r(185, 7, 2, 1, '#5a2a10') + r(183, 9, 1, 1, '#71ff79') +
   line(216, 8, 219, 14, '#e0782f', 2) + line(219, 14, 217, 24, '#e0782f', 2) + r(217, 24, 2, 1, '#efe9dc');
-const catZ = text('Z', 170, -1, '#8f86c9') + r(165, 2, 2, 1, '#8f86c9');
+const catZ = text('Z', 170, -1, '#6ebea2') + r(165, 2, 2, 1, '#6ebea2');
 // petit robot en figurine : antenne, visière, boulons, panneau de commande, pinces
 const robot =
-  r(331, 88, 1, 4, '#8f88a8') + disc(331, 87, 1, '#ff3ea5') + r(331, 86, 1, 1, '#ffd6ee') +
-  r(326, 95, 1, 3, '#d1284f') + r(337, 95, 1, 3, '#d1284f') +
-  rr(327, 92, 11, 9, '#07040f', 1) + rr(327, 92, 10, 8, '#c9c4d6', 1) + r(328, 92, 8, 1, '#efe9dc') + r(336, 93, 1, 6, '#8f88a8') +
+  r(331, 88, 1, 4, '#74998b') + disc(331, 87, 1, '#1bff23') + r(331, 86, 1, 1, '#c8ffcb') +
+  r(326, 95, 1, 3, '#33b823') + r(337, 95, 1, 3, '#33b823') +
+  rr(327, 92, 11, 9, '#040f0a', 1) + rr(327, 92, 10, 8, '#b3cac1', 1) + r(328, 92, 8, 1, '#efe9dc') + r(336, 93, 1, 6, '#74998b') +
   r(328, 94, 8, 3, '#0b2026') + r(329, 95, 2, 1, '#3ef2ff') + r(333, 95, 2, 1, '#3ef2ff') + r(329, 94, 1, 1, '#a6fbff') +
-  r(329, 98, 1, 1, '#4d4763') + r(331, 98, 1, 1, '#4d4763') + r(333, 98, 1, 1, '#4d4763') + r(335, 98, 1, 1, '#4d4763') +
-  r(330, 100, 4, 2, '#4d4763') +
-  r(327, 102, 10, 9, '#07040f') + r(327, 102, 9, 8, '#e2558f') + r(327, 102, 2, 8, '#ff8fd0') + r(335, 102, 1, 8, '#a8306a') +
-  r(329, 104, 5, 4, '#2b2540') + r(330, 105, 1, 1, '#7dff9a') + r(332, 105, 1, 1, '#f5d547') + r(330, 107, 3, 1, '#3ef2ff') +
-  r(324, 103, 3, 2, '#b4adc9') + r(323, 105, 2, 4, '#b4adc9') + r(322, 109, 1, 2, '#8f88a8') + r(325, 109, 1, 2, '#8f88a8') +
-  r(337, 103, 3, 2, '#b4adc9') + r(339, 99, 2, 5, '#b4adc9') + r(338, 98, 1, 2, '#8f88a8') + r(341, 98, 1, 2, '#8f88a8') +
-  r(329, 110, 2, 4, '#4d4763') + r(333, 110, 2, 4, '#4d4763') + r(328, 114, 4, 2, '#2b2540') + r(332, 114, 4, 2, '#2b2540') + r(328, 114, 3, 1, '#8f88a8') + r(333, 114, 3, 1, '#8f88a8');
+  r(329, 98, 1, 1, '#40594f') + r(331, 98, 1, 1, '#40594f') + r(333, 98, 1, 1, '#40594f') + r(335, 98, 1, 1, '#40594f') +
+  r(330, 100, 4, 2, '#40594f') +
+  r(327, 102, 10, 9, '#040f0a') + r(327, 102, 9, 8, '#3add37') + r(327, 102, 2, 8, '#71ff79') + r(335, 102, 1, 8, '#2a942c') +
+  r(329, 104, 5, 4, '#223c32') + r(330, 105, 1, 1, '#7dff9a') + r(332, 105, 1, 1, '#f5d547') + r(330, 107, 3, 1, '#3ef2ff') +
+  r(324, 103, 3, 2, '#99bcae') + r(323, 105, 2, 4, '#99bcae') + r(322, 109, 1, 2, '#74998b') + r(325, 109, 1, 2, '#74998b') +
+  r(337, 103, 3, 2, '#99bcae') + r(339, 99, 2, 5, '#99bcae') + r(338, 98, 1, 2, '#74998b') + r(341, 98, 1, 2, '#74998b') +
+  r(329, 110, 2, 4, '#40594f') + r(333, 110, 2, 4, '#40594f') + r(328, 114, 4, 2, '#223c32') + r(332, 114, 4, 2, '#223c32') + r(328, 114, 3, 1, '#74998b') + r(333, 114, 3, 1, '#74998b');
 // petit alien : grosse tête, yeux brillants, antennes, combinaison, pistolet à rayons
 const alien =
-  r(343, 99, 1, 3, '#7dff9a') + r(349, 99, 1, 3, '#7dff9a') + disc(343, 98, 1, '#ff3ea5') + disc(349, 98, 1, '#ff3ea5') +
-  rr(340, 101, 13, 10, '#07040f', 3) + rr(340, 101, 12, 9, '#7dff9a', 3) + r(342, 101, 6, 1, '#c4ffd2') + r(350, 103, 1, 5, '#3fbf6e') +
-  r(342, 104, 3, 3, '#07040f') + r(347, 104, 3, 3, '#07040f') + r(342, 104, 1, 1, '#ffffff') + r(347, 104, 1, 1, '#ffffff') + r(344, 106, 1, 1, '#3ef2ff') + r(349, 106, 1, 1, '#3ef2ff') +
-  r(345, 108, 2, 1, '#2f8a5c') + r(341, 107, 1, 1, '#ff8fd0') + r(350, 107, 1, 1, '#ff8fd0') +
-  r(343, 111, 6, 4, '#07040f') + r(343, 111, 5, 3, '#6b2fb3') + r(343, 111, 5, 1, '#8f5ad9') + r(345, 112, 1, 1, '#f5d547') +
-  r(341, 111, 2, 3, '#7dff9a') + r(348, 111, 2, 2, '#7dff9a') + r(350, 110, 4, 2, '#b4adc9') + r(353, 110, 1, 1, '#ff3ea5') +
+  r(343, 99, 1, 3, '#7dff9a') + r(349, 99, 1, 3, '#7dff9a') + disc(343, 98, 1, '#1bff23') + disc(349, 98, 1, '#1bff23') +
+  rr(340, 101, 13, 10, '#040f0a', 3) + rr(340, 101, 12, 9, '#7dff9a', 3) + r(342, 101, 6, 1, '#c4ffd2') + r(350, 103, 1, 5, '#3fbf6e') +
+  r(342, 104, 3, 3, '#040f0a') + r(347, 104, 3, 3, '#040f0a') + r(342, 104, 1, 1, '#ffffff') + r(347, 104, 1, 1, '#ffffff') + r(344, 106, 1, 1, '#3ef2ff') + r(349, 106, 1, 1, '#3ef2ff') +
+  r(345, 108, 2, 1, '#2f8a5c') + r(341, 107, 1, 1, '#71ff79') + r(350, 107, 1, 1, '#71ff79') +
+  r(343, 111, 6, 4, '#040f0a') + r(343, 111, 5, 3, '#299e64') + r(343, 111, 5, 1, '#3ed28b') + r(345, 112, 1, 1, '#f5d547') +
+  r(341, 111, 2, 3, '#7dff9a') + r(348, 111, 2, 2, '#7dff9a') + r(350, 110, 4, 2, '#99bcae') + r(353, 110, 1, 1, '#1bff23') +
   r(343, 114, 2, 2, '#2f8a5c') + r(346, 114, 2, 2, '#2f8a5c');
 // canard en plastique sur la pellicule de gauche
 const duck =
-  r(316, 129, 9, 5, '#07040f') + r(316, 129, 8, 4, '#f5d547') + r(317, 129, 5, 1, '#fff3a0') + r(316, 132, 8, 1, '#c9a62a') +
-  r(319, 125, 5, 5, '#07040f') + r(319, 125, 4, 4, '#f5d547') + r(320, 125, 2, 1, '#fff3a0') + r(321, 126, 1, 1, '#07040f') +
+  r(316, 129, 9, 5, '#040f0a') + r(316, 129, 8, 4, '#f5d547') + r(317, 129, 5, 1, '#fff3a0') + r(316, 132, 8, 1, '#c9a62a') +
+  r(319, 125, 5, 5, '#040f0a') + r(319, 125, 4, 4, '#f5d547') + r(320, 125, 2, 1, '#fff3a0') + r(321, 126, 1, 1, '#040f0a') +
   r(323, 127, 3, 1, '#ff8a2a') + r(323, 128, 2, 1, '#d1621a') + r(316, 128, 1, 2, '#f5d547');
 // boîte de céréales (mascotte maison) derrière les livres, en 3D avec rabat ouvert
 let cereal =
-  r(36, 63, 33, 62, '#07040f') +
+  r(36, 63, 33, 62, '#040f0a') +
   // côté droit (en perspective) avec texte nutritionnel
-  r(63, 64, 5, 60, '#3f1a6e') + r(63, 63, 4, 1, '#55258f') + r(64, 62, 4, 1, '#55258f') + r(67, 63, 1, 61, '#2a1049');
-for (let y = 70; y < 118; y += 3) cereal += r(64, y, 2 + ((y * 7) % 3), 1, '#7a54b0');
-cereal += r(64, 96, 3, 6, '#e9e2d0') + r(64, 97, 3, 1, '#1a1426') + r(64, 99, 3, 1, '#1a1426'); // code-barres
+  r(63, 64, 5, 60, '#18643f') + r(63, 63, 4, 1, '#218051') + r(64, 62, 4, 1, '#218051') + r(67, 63, 1, 61, '#0f442a');
+for (let y = 70; y < 118; y += 3) cereal += r(64, y, 2 + ((y * 7) % 3), 1, '#489d74');
+cereal += r(64, 96, 3, 6, '#e9e2d0') + r(64, 97, 3, 1, '#13241d') + r(64, 99, 3, 1, '#13241d'); // code-barres
 cereal +=
   // face avant
-  r(34, 63, 29, 61, '#6b2fb3') + r(34, 63, 29, 2, '#8f5ad9') + r(34, 63, 2, 61, '#8f5ad9') + r(61, 63, 2, 61, '#4f2090') +
+  r(34, 63, 29, 61, '#299e64') + r(34, 63, 29, 2, '#3ed28b') + r(34, 63, 2, 61, '#3ed28b') + r(61, 63, 2, 61, '#1d8150') +
   // rabat du dessus ouvert, penché vers l'arrière + intérieur sombre + sachet plastique qui dépasse
-  r(35, 58, 27, 5, '#55258f') + r(36, 57, 25, 1, '#6b2fb3') + r(35, 62, 27, 1, '#2a1049') +
-  r(40, 59, 12, 4, '#c9c4d6') + r(41, 58, 9, 1, '#efe9dc') + r(43, 60, 2, 1, '#ffffff') + r(47, 60, 4, 1, '#8f88a8') +
+  r(35, 58, 27, 5, '#218051') + r(36, 57, 25, 1, '#299e64') + r(35, 62, 27, 1, '#0f442a') +
+  r(40, 59, 12, 4, '#b3cac1') + r(41, 58, 9, 1, '#efe9dc') + r(43, 60, 2, 1, '#ffffff') + r(47, 60, 4, 1, '#74998b') +
   // bandeau jaune derrière le logo
   r(35, 65, 27, 14, '#f5d547') + r(35, 65, 27, 1, '#fff3a0') + r(35, 78, 27, 1, '#b39a1e') +
   r(35, 66, 1, 12, '#ffb02e') + r(61, 66, 1, 12, '#ffb02e') +
   // logo ZAP en gros avec ombre
-  text('ZAP', 38, 68, '#7a1f3a', 2) + text('ZAP', 37, 67, '#d1284f', 2) + r(37, 67, 2, 1, '#ff8fa8') + r(45, 67, 2, 1, '#ff8fa8') + r(53, 67, 2, 1, '#ff8fa8') +
+  text('ZAP', 38, 68, '#226e1c', 2) + text('ZAP', 37, 67, '#33b823', 2) + r(37, 67, 2, 1, '#80ff71') + r(45, 67, 2, 1, '#80ff71') + r(53, 67, 2, 1, '#80ff71') +
   // pastille « ! » dans le coin
-  disc(59, 83, 4, '#07040f') + disc(59, 83, 3, '#3ef2ff') + r(57, 81, 2, 1, '#a6fbff') + text('!', 58, 81, '#0b2026') +
-  // mascotte : blob rose avec antenne, joues et bras
-  line(44, 81, 41, 79, '#ff8fd0') + r(39, 78, 2, 2, '#f5d547') +
-  disc(47, 88, 8, '#07040f') + disc(47, 88, 7, '#ff8fd0') + disc(46, 87, 5, '#ffb3d9') + r(43, 83, 3, 1, '#ffd6ee') +
-  r(43, 85, 3, 4, '#07040f') + r(49, 85, 3, 4, '#07040f') + r(43, 85, 1, 1, '#ffffff') + r(49, 85, 1, 1, '#ffffff') + r(45, 88, 1, 1, '#7dff9a') + r(51, 88, 1, 1, '#7dff9a') +
-  r(41, 90, 2, 1, '#ff3ea5') + r(52, 90, 2, 1, '#ff3ea5') +
-  r(45, 91, 5, 1, '#07040f') + r(44, 90, 1, 1, '#07040f') + r(50, 90, 1, 1, '#07040f') + r(46, 92, 3, 1, '#d1284f') +
-  r(38, 90, 3, 2, '#ff8fd0') + r(37, 88, 2, 2, '#ffb3d9') +
-  r(54, 89, 3, 2, '#ff8fd0') + r(57, 88, 2, 2, '#ffb3d9');
+  disc(59, 83, 4, '#040f0a') + disc(59, 83, 3, '#3ef2ff') + r(57, 81, 2, 1, '#a6fbff') + text('!', 58, 81, '#0b2026') +
+  // mascotte : blob vert avec antenne, joues et bras
+  line(44, 81, 41, 79, '#71ff79') + r(39, 78, 2, 2, '#f5d547') +
+  disc(47, 88, 8, '#040f0a') + disc(47, 88, 7, '#71ff79') + disc(46, 87, 5, '#9bff9e') + r(43, 83, 3, 1, '#c8ffcb') +
+  r(43, 85, 3, 4, '#040f0a') + r(49, 85, 3, 4, '#040f0a') + r(43, 85, 1, 1, '#ffffff') + r(49, 85, 1, 1, '#ffffff') + r(45, 88, 1, 1, '#7dff9a') + r(51, 88, 1, 1, '#7dff9a') +
+  r(41, 90, 2, 1, '#1bff23') + r(52, 90, 2, 1, '#1bff23') +
+  r(45, 91, 5, 1, '#040f0a') + r(44, 90, 1, 1, '#040f0a') + r(50, 90, 1, 1, '#040f0a') + r(46, 92, 3, 1, '#33b823') +
+  r(38, 90, 3, 2, '#71ff79') + r(37, 88, 2, 2, '#9bff9e') +
+  r(54, 89, 3, 2, '#71ff79') + r(57, 88, 2, 2, '#9bff9e');
 cereal +=
   // étoiles et bulles décoratives
   sprite(['.#.', '###', '.#.'], { '#': '#f5d547' }, 58, 88) + sprite(['.#.', '###', '.#.'], { '#': '#3ef2ff' }, 57, 94) +
-  r(39, 96, 2, 2, '#ff3ea5') + r(55, 86, 1, 1, '#ffffff') +
+  r(39, 96, 2, 2, '#1bff23') + r(55, 86, 1, 1, '#ffffff') +
   // petit texte en bas de la boîte et coin abîmé
-  r(37, 116, 8, 1, '#d6b6ff') + r(47, 116, 12, 1, '#d6b6ff') + r(37, 119, 14, 1, '#a17ad9') +
-  r(34, 63, 1, 2, '#07040f') + r(62, 64, 1, 2, '#2a1049');
+  r(37, 116, 8, 1, '#9fffd0') + r(47, 116, 12, 1, '#9fffd0') + r(37, 119, 14, 1, '#5fd19a') +
+  r(34, 63, 1, 2, '#040f0a') + r(62, 64, 1, 2, '#0f442a');
 // céréales tombées sur les livres
-cereal += disc(32, 119, 1, '#ff3ea5') + disc(36, 118, 1, '#f5d547') + r(40, 119, 1, 1, '#d8a64a') + r(29, 120, 1, 1, '#3ef2ff');
+cereal += disc(32, 119, 1, '#1bff23') + disc(36, 118, 1, '#f5d547') + r(40, 119, 1, 1, '#d8a64a') + r(29, 120, 1, 1, '#3ef2ff');
 // manette d'arcade : socle en 3D, boutons avec reflets, levier, câble, vis
-const btn = (x, y, c, hi) => r(x - 1, y - 1, 5, 4, '#07040f') + r(x, y, 3, 2, c) + r(x, y, 1, 1, hi);
+const btn = (x, y, c, hi) => r(x - 1, y - 1, 5, 4, '#040f0a') + r(x, y, 3, 2, c) + r(x, y, 1, 1, hi);
 const joystick =
-  line(95, 160, 103, 166, '#07040f') + line(96, 160, 104, 166, '#2b2540') +
-  r(70, 155, 27, 14, '#07040f') + r(70, 155, 26, 6, '#2b2540') + r(70, 155, 26, 1, '#4a4166') + r(70, 161, 26, 6, '#16121f') + r(70, 167, 26, 1, '#07040f') +
-  r(71, 162, 24, 1, '#ff3ea5') + r(71, 163, 24, 1, '#d1284f88') +
-  r(71, 156, 1, 1, '#8f88a8') + r(94, 156, 1, 1, '#8f88a8') + r(71, 165, 1, 1, '#4d4763') + r(94, 165, 1, 1, '#4d4763') +
-  btn(73, 157, '#ff3ea5', '#ffd6ee') + btn(77, 157, '#3ef2ff', '#d6fdff') + btn(81, 157, '#f5d547', '#fff7c2') +
-  text('1P', 74, 164, '#8f88a8') + r(82, 164, 2, 1, '#7dff9a') +
+  line(95, 160, 103, 166, '#040f0a') + line(96, 160, 104, 166, '#223c32') +
+  r(70, 155, 27, 14, '#040f0a') + r(70, 155, 26, 6, '#223c32') + r(70, 155, 26, 1, '#3a5c4e') + r(70, 161, 26, 6, '#111e19') + r(70, 167, 26, 1, '#040f0a') +
+  r(71, 162, 24, 1, '#1bff23') + r(71, 163, 24, 1, '#33b82388') +
+  r(71, 156, 1, 1, '#74998b') + r(94, 156, 1, 1, '#74998b') + r(71, 165, 1, 1, '#40594f') + r(94, 165, 1, 1, '#40594f') +
+  btn(73, 157, '#1bff23', '#c8ffcb') + btn(77, 157, '#3ef2ff', '#d6fdff') + btn(81, 157, '#f5d547', '#fff7c2') +
+  text('1P', 74, 164, '#74998b') + r(82, 164, 2, 1, '#7dff9a') +
   // levier : rondelle anti-poussière, tige, boule avec reflet
-  r(85, 157, 7, 2, '#07040f') + r(86, 157, 5, 1, '#4d4763') +
-  r(87, 144, 3, 13, '#07040f') + r(87, 144, 2, 13, '#8f88a8') + r(87, 144, 1, 13, '#d6d0e6') +
-  disc(88, 141, 5, '#07040f') + disc(88, 141, 4, '#d1284f') + disc(87, 140, 3, '#ff4a6a') + disc(87, 139, 1, '#ff8fa8') + r(86, 138, 1, 1, '#ffffff') + r(90, 144, 2, 1, '#8a1030');
+  r(85, 157, 7, 2, '#040f0a') + r(86, 157, 5, 1, '#40594f') +
+  r(87, 144, 3, 13, '#040f0a') + r(87, 144, 2, 13, '#74998b') + r(87, 144, 1, 13, '#c1ded2') +
+  disc(88, 141, 5, '#040f0a') + disc(88, 141, 4, '#33b823') + disc(87, 140, 3, '#42ff27') + disc(87, 139, 1, '#80ff71') + r(86, 138, 1, 1, '#ffffff') + r(90, 144, 2, 1, '#187d0e');
 // donut sur les disquettes
-const donut = disc(252, 152, 6, '#c98a4a') + disc(252, 151, 5, '#ff8fd0') + disc(252, 151, 1, '#1a1430') + r(249, 148, 1, 1, '#f5d547') + r(255, 150, 1, 1, '#3ef2ff') + r(251, 154, 1, 1, '#ffffff') + r(254, 147, 1, 1, '#7dff9a');
+const donut = disc(252, 152, 6, '#c98a4a') + disc(252, 151, 5, '#71ff79') + disc(252, 151, 1, '#132e23') + r(249, 148, 1, 1, '#f5d547') + r(255, 150, 1, 1, '#3ef2ff') + r(251, 154, 1, 1, '#ffffff') + r(254, 147, 1, 1, '#7dff9a');
 // tapis de bureau sous le clavier
-let mat = rr(98, 170, 226, 46, '#07040f', 3) + rr(99, 169, 224, 46, '#2d1840', 3);
-for (let x = 102; x < 320; x += 3) mat += r(x, 171, 1, 1, '#ff3ea566');
-for (let y = 174; y < 214; y += 3) mat += r(101, y, 1, 1, '#ff3ea566') + r(320, y, 1, 1, '#ff3ea566');
+let mat = rr(98, 170, 226, 46, '#040f0a', 3) + rr(99, 169, 224, 46, '#173c28', 3);
+for (let x = 102; x < 320; x += 3) mat += r(x, 171, 1, 1, '#1bff2366');
+for (let y = 174; y < 214; y += 3) mat += r(101, y, 1, 1, '#1bff2366') + r(320, y, 1, 1, '#1bff2366');
 // taches de café
 let stains = '';
 [[232, 186, 7], [118, 205, 6], [210, 160, 5]].forEach(([cx, cy, rad]) => {
@@ -724,54 +724,54 @@ let stains = '';
 // bol de nouilles instantanées avec baguettes
 const noodles =
   line(290, 156, 302, 138, '#d8b27a', 1) + line(293, 156, 306, 141, '#c99a5a', 1) +
-  r(282, 155, 17, 3, '#07040f') + r(282, 154, 16, 2, '#c9c4d6') + r(283, 156, 15, 16, '#07040f') + r(283, 156, 14, 15, '#efe9dc') +
-  r(283, 160, 14, 4, '#d1284f') + r(286, 161, 8, 2, '#f5d547') + r(284, 157, 2, 13, '#ffffff') + r(295, 157, 2, 14, '#c9c4d6');
+  r(282, 155, 17, 3, '#040f0a') + r(282, 154, 16, 2, '#b3cac1') + r(283, 156, 15, 16, '#040f0a') + r(283, 156, 14, 15, '#efe9dc') +
+  r(283, 160, 14, 4, '#33b823') + r(286, 161, 8, 2, '#f5d547') + r(284, 157, 2, 13, '#ffffff') + r(295, 157, 2, 14, '#b3cac1');
 const noodleSteam = line(287, 152, 285, 146, '#ffffff33') + line(285, 146, 288, 140, '#ffffff22');
 // téléphone portable posé
 const smartphone =
-  rr(225, 161, 12, 19, '#07040f', 2) + rr(225, 160, 11, 18, '#2b2540', 2) + r(226, 162, 9, 13, '#0b2026') +
-  r(227, 163, 7, 2, '#3ef2ff') + r(227, 166, 5, 1, '#3ef2ff88') + r(227, 168, 6, 1, '#ff8fd088') + r(227, 170, 4, 1, '#3ef2ff88') + r(229, 176, 3, 1, '#4a4166');
+  rr(225, 161, 12, 19, '#040f0a', 2) + rr(225, 160, 11, 18, '#223c32', 2) + r(226, 162, 9, 13, '#0b2026') +
+  r(227, 163, 7, 2, '#3ef2ff') + r(227, 166, 5, 1, '#3ef2ff88') + r(227, 168, 6, 1, '#71ff7988') + r(227, 170, 4, 1, '#3ef2ff88') + r(229, 176, 3, 1, '#3a5c4e');
 // manette de jeu jetée sur le clavier
 const controller =
-  rr(264, 194, 34, 14, '#07040f', 4) + rr(264, 193, 33, 13, '#5b3d8a', 4) + rr(262, 197, 10, 12, '#5b3d8a', 3) + rr(289, 197, 10, 12, '#5b3d8a', 3) +
-  r(268, 194, 25, 1, '#8a6bc4') + r(268, 198, 6, 2, '#1a1426') + r(270, 196, 2, 6, '#1a1426') +
-  r(287, 196, 2, 2, '#ff3ea5') + r(290, 198, 2, 2, '#3ef2ff') + r(284, 198, 2, 2, '#f5d547') + r(287, 200, 2, 2, '#7dff9a') + r(277, 199, 3, 1, '#2b2540') + r(281, 199, 2, 1, '#2b2540');
+  rr(264, 194, 34, 14, '#040f0a', 4) + rr(264, 193, 33, 13, '#367a5a', 4) + rr(262, 197, 10, 12, '#367a5a', 3) + rr(289, 197, 10, 12, '#367a5a', 3) +
+  r(268, 194, 25, 1, '#52ba8b') + r(268, 198, 6, 2, '#13241d') + r(270, 196, 2, 6, '#13241d') +
+  r(287, 196, 2, 2, '#1bff23') + r(290, 198, 2, 2, '#3ef2ff') + r(284, 198, 2, 2, '#f5d547') + r(287, 200, 2, 2, '#7dff9a') + r(277, 199, 3, 1, '#223c32') + r(281, 199, 2, 1, '#223c32');
 // boulettes de papier, pièces, clé USB, trombones, gomme
-const paperBall = (x, y) => disc(x, y, 3, '#c9c4d6') + r(x - 2, y - 2, 3, 1, '#efe9dc') + r(x - 1, y, 1, 1, '#8f88a8') + r(x + 1, y + 1, 2, 1, '#8f88a8') + r(x, y - 1, 1, 1, '#ffffff');
+const paperBall = (x, y) => disc(x, y, 3, '#b3cac1') + r(x - 2, y - 2, 3, 1, '#efe9dc') + r(x - 1, y, 1, 1, '#74998b') + r(x + 1, y + 1, 2, 1, '#74998b') + r(x, y - 1, 1, 1, '#ffffff');
 const bits =
   paperBall(101, 209) + paperBall(92, 212) + paperBall(304, 212) + paperBall(150, 166) +
   disc(160, 166, 2, '#b39a1e') + disc(160, 166, 1, '#f5d547') + disc(164, 168, 2, '#b39a1e') + disc(164, 168, 1, '#f5d547') +
-  r(170, 162, 10, 4, '#07040f') + r(170, 161, 7, 4, '#3ef2ff') + r(177, 162, 3, 2, '#c9c4d6') + r(171, 162, 2, 1, '#a6fbff') +
-  r(186, 165, 5, 3, '#b4adc9') + r(187, 166, 3, 1, '#4d4763') + r(193, 163, 6, 3, '#ff8fd0') + r(193, 163, 2, 3, '#efe9dc') +
-  r(206, 162, 1, 9, '#f5d547') + r(206, 161, 1, 1, '#ff8fd0') + r(206, 171, 1, 1, '#1a1426') +
-  r(102, 158, 4, 2, '#c9c4d6') + r(103, 159, 2, 1, '#4d4763');
+  r(170, 162, 10, 4, '#040f0a') + r(170, 161, 7, 4, '#3ef2ff') + r(177, 162, 3, 2, '#b3cac1') + r(171, 162, 2, 1, '#a6fbff') +
+  r(186, 165, 5, 3, '#99bcae') + r(187, 166, 3, 1, '#40594f') + r(193, 163, 6, 3, '#71ff79') + r(193, 163, 2, 3, '#efe9dc') +
+  r(206, 162, 1, 9, '#f5d547') + r(206, 161, 1, 1, '#71ff79') + r(206, 171, 1, 1, '#13241d') +
+  r(102, 158, 4, 2, '#b3cac1') + r(103, 159, 2, 1, '#40594f');
 // jeux en cartouches empilés à côté de la cassette
 const carts =
-  r(146, 165, 12, 9, '#07040f') + r(146, 164, 11, 8, '#7d7696') + r(148, 165, 7, 4, '#ff3ea5') +
-  r(147, 160, 12, 6, '#07040f') + r(147, 159, 11, 5, '#4d4763') + r(149, 160, 7, 3, '#3ef2ff');
+  r(146, 165, 12, 9, '#040f0a') + r(146, 164, 11, 8, '#668679') + r(148, 165, 7, 4, '#1bff23') +
+  r(147, 160, 12, 6, '#040f0a') + r(147, 159, 11, 5, '#40594f') + r(149, 160, 7, 3, '#3ef2ff');
 
 // Étiquette au survol, en police pixel
 function tag(cx, y, label) {
   const w = textWidth(label) + 8;
   const x = Math.max(VX + 1, Math.min(Math.round(cx - w / 2), VX + VW - w - 1)); // reste dans le cadre
-  return `<g class="tag" aria-hidden="true">${r(x, y, w, 11, '#ff3ea5')}${r(x + 1, y + 1, w - 2, 9, '#07060f')}${text(label, x + 4, y + 4, '#fff3a0')}</g>`;
+  return `<g class="tag" aria-hidden="true">${r(x, y, w, 11, '#1bff23')}${r(x + 1, y + 1, w - 2, 9, '#060f0c')}${text(label, x + 4, y + 4, '#fff3a0')}</g>`;
 }
 const spark = (x, y, d = 0) =>
   `<g class="spark" style="animation-delay:${d}s" aria-hidden="true">${sprite(['.#.', '###', '.#.'], { '#': '#fff6a8' }, x, y)}</g>`;
-const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#ff3ea5' });
+const cursor = sprite(['#..', '##.', '###', '##.', '#..'], { '#': '#1bff23' });
 ---
 
 <div class="scene desk-stack" data-desk>
   <!-- 1) Le dessin : affiché tel quel, puis peint en 384 x 216 sur le canvas pour des gros pixels -->
   <svg class="desk-art" data-art xmlns="http://www.w3.org/2000/svg" viewBox={`${VX} ${VY} ${VW} ${VH}`} width={VW} height={VH} shape-rendering="crispEdges" aria-hidden="true">
     <defs>
-      <radialGradient id="glowPink"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".35" /><stop offset="1" stop-color="#ff3ea5" stop-opacity="0" /></radialGradient>
-      <radialGradient id="glowScreen"><stop offset="0" stop-color="#b04bff" stop-opacity=".28" /><stop offset="1" stop-color="#b04bff" stop-opacity="0" /></radialGradient>
-      <radialGradient id="screenFill" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a0f3e" /><stop offset="1" stop-color="#0d0418" /></radialGradient>
+      <radialGradient id="glowPink"><stop offset="0" stop-color="#1bff23" stop-opacity=".35" /><stop offset="1" stop-color="#1bff23" stop-opacity="0" /></radialGradient>
+      <radialGradient id="glowScreen"><stop offset="0" stop-color="#28ff89" stop-opacity=".28" /><stop offset="1" stop-color="#28ff89" stop-opacity="0" /></radialGradient>
+      <radialGradient id="screenFill" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#0e3b22" /><stop offset="1" stop-color="#04180e" /></radialGradient>
       <pattern id="dDark" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#000" /><rect x="1" y="1" width="1" height="1" fill="#000" /></pattern>
       <pattern id="dLight" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" /><rect x="1" y="1" width="1" height="1" fill="#fff" /></pattern>
-      <pattern id="dPink" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#ff3ea5" /><rect x="1" y="1" width="1" height="1" fill="#ff3ea5" /></pattern>
-      <pattern id="dPurple" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#b04bff" /><rect x="1" y="1" width="1" height="1" fill="#b04bff" /></pattern>
+      <pattern id="dPink" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#1bff23" /><rect x="1" y="1" width="1" height="1" fill="#1bff23" /></pattern>
+      <pattern id="dPurple" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#28ff89" /><rect x="1" y="1" width="1" height="1" fill="#28ff89" /></pattern>
       <filter id="phos" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".45" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       <filter id="neon" x="-20%" y="-50%" width="140%" height="200%">
         <feGaussianBlur stdDeviation="1.6" result="b" />

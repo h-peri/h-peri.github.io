@@ -34,7 +34,7 @@ const t = fr
 <style>
   .boot {
     position: fixed; inset: 0; z-index: 9999;
-    background: radial-gradient(ellipse at 50% 55%, #0c280f 0%, #061008 55%, #030806 100%);
+    background: radial-gradient(ellipse at 50% 55%, #2a0c22 0%, #10060f 55%, #050308 100%);
     overflow: hidden; cursor: pointer;
     font-family: var(--body);
     animation: boot-on .35s steps(6) both;
@@ -60,13 +60,13 @@ const t = fr
   .boot-reboot { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; }
   .boot-frame {
     width: min(560px, 100%);
-    border: 3px solid #2cff30; outline: 3px solid #2cff30; outline-offset: 7px;
-    box-shadow: 0 0 18px #1bff23, inset 0 0 18px #1bff2380, 0 0 60px #1bff2340;
+    border: 3px solid #ff4fa8; outline: 3px solid #ff4fa8; outline-offset: 7px;
+    box-shadow: 0 0 18px #ff3ea5, inset 0 0 18px #ff3ea580, 0 0 60px #ff3ea540;
     padding: 22px 26px 26px; text-align: center;
   }
   .boot-title {
     margin: 0; font: clamp(1.9rem, 6vw, 2.9rem) var(--body); letter-spacing: .06em;
-    color: #c3ffc5; text-shadow: 0 0 6px #1bff23, 0 0 18px #1bff23;
+    color: #ffd2ea; text-shadow: 0 0 6px #ff3ea5, 0 0 18px #ff3ea5;
     animation: boot-flick 2.2s infinite steps(1);
   }
   .boot-pct {
@@ -88,8 +88,8 @@ const t = fr
   .boot-warns { position: absolute; inset: 0; }
   .boot-warns :global(div) {
     position: absolute; padding: .3em 1em; text-align: center; white-space: nowrap;
-    font: clamp(1rem, 2.6vw, 1.7rem)/1.05 var(--pixel); color: #42ba5a;
-    background: #0f1a11; border: 3px solid #388a47;
+    font: clamp(1rem, 2.6vw, 1.7rem)/1.05 var(--pixel); color: #c45ab8;
+    background: #1b1019; border: 3px solid #9c3f8f;
     animation: boot-pop .08s steps(2) both;
   }
   @keyframes boot-pop { from { transform: scale(.85); opacity: 0 } to { transform: none; opacity: 1 } }
@@ -97,9 +97,9 @@ const t = fr
   .boot-granted { position: absolute; inset: 0; display: none; place-items: center; padding: 16px; }
   .boot-granted p {
     margin: 0; padding: .5em 1em; max-width: 100%;
-    font: clamp(1.6rem, 7vw, 4rem) var(--pixel); color: #3cff5b; white-space: nowrap;
-    background: #111c14; border: 5px solid #3cff5b;
-    box-shadow: 0 0 22px #3cff5baa, 0 0 0 8px #0008;
+    font: clamp(1.6rem, 7vw, 4rem) var(--pixel); color: #ff5fe0; white-space: nowrap;
+    background: #1d121c; border: 5px solid #ff5fe0;
+    box-shadow: 0 0 22px #ff5fe0aa, 0 0 0 8px #0008;
     animation: boot-slam .25s steps(4) both, boot-blink .5s .3s 2 steps(1);
   }
   @keyframes boot-slam { from { transform: scale(1.6); opacity: 0 } to { transform: none; opacity: 1 } }

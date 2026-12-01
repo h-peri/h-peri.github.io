@@ -12,7 +12,7 @@ const rect = (x, y, w, h, fill, extra = '') =>
 export const r = rect;
 
 // Dessine un sprite à partir de lignes de texte. "." = transparent.
-// palette : { 'a': '#00e016', ... }
+// palette : { 'a': '#ff00aa', ... }
 export function sprite(rows, palette, ox = 0, oy = 0, s = 1) {
   let out = '';
   rows.forEach((row, y) => {

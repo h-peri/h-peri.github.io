@@ -97,11 +97,11 @@ function pixelate(ctx, w, h) {
   const d = img.data, step = 20;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 4, t = (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.5) * step;
-    // lumière : forte au centre (l'écran), sombre sur les bords, verte à droite (néon)
+    // lumière : forte au centre (l'écran), sombre sur les bords, rose à droite (néon)
     const dx = (x - w / 2) / (w * 0.62), dy = (y - h * 0.43) / (h * 0.8);
     const f = Math.max(0.32, Math.min(1.05, 1.08 - 0.8 * (dx * dx + dy * dy)));
-    const glow = Math.max(0, (x - w * 0.72) / (w * 0.28)) * 34;
-    const rgb = [d[i] * f + glow * 0.15, d[i + 1] * f + glow, d[i + 2] * f + glow * 0.3];
+    const pink = Math.max(0, (x - w * 0.72) / (w * 0.28)) * 34;
+    const rgb = [d[i] * f + pink, d[i + 1] * f, d[i + 2] * f + pink * 0.7];
     for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, Math.round((rgb[c] + t) / step) * step));
   }
   ctx.putImageData(img, 0, 0);
